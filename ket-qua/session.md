@@ -22,7 +22,7 @@
 
 | Phần việc | Tác giả / máy | Sáu frame đúng thứ tự | Task / r0 |
 | --- | --- | --- | --- |
-| L1 | HAI / máy Hải | s05f05 s05f43 s04f17 s01f48 s03f02 s02f04 | Task 88, Job 77; [r0_L1.csv](snapshots/r0_L1.csv), 166 cuboid; [T](snapshots/r1_L1_T.csv) và [K1](snapshots/r1_L1_K1.csv), mỗi bản 92 cuboid |
+| L1 | HAI / máy Hải | s05f05 s05f43 s04f17 s01f48 s03f02 s02f04 | Task 88, Job 77; [r0_L1.csv](snapshots/r0_L1.csv), 166 cuboid; [T](snapshots/r1_L1_T.csv), [K1](snapshots/r1_L1_K1.csv), [K2](snapshots/r1_L1_K2.csv), mỗi bản 92 cuboid |
 | L2 | DUONG / máy tác giả | s01f05 s02f06 s03f41 s01f46 s02f26 s03f06 | PENDING |
 | L3 | HUNG / máy tác giả | s03f24 s01f57 s03f37 s04f29 s04f26 s05f03 | PENDING |
 | L4 | HA / máy tác giả | s04f55 s01f08 s05f42 s05f10 s04f18 s02f55 | PENDING |
@@ -35,7 +35,7 @@ Bản T 93 hộp tiếp theo có receipt `2026-12-10T10:17:17.723185+00:00`, SHA
 
 Lead xác nhận Hải còn xóa một Pedestrian và chỉnh tâm/hướng một Cyclist ở s01f48 trước K1. Bản hiện hành [T](snapshots/r1_L1_T.csv) và [K1](snapshots/r1_L1_K1.csv) cùng đủ sáu frame, **92 cuboid**, SHA256 `5f28866f9aedc9dfe2673a7178de64c4020ee29d8684572a7de9f1eb0a0320ee`. Hai bản dùng cùng dữ liệu đã xuất bằng script chính thức sau K1, receipt `2026-12-10T17:08:26.647280+00:00` (00:08:26 ngày 11/12/2026 UTC+7), sau khi Lead làm rõ các thay đổi thuộc tác giả và K1 không sửa nhãn; không lùi thời điểm xuất. [Manifest lịch sử](snapshot_history/L1_T_revisions.json) lưu các revision.
 
-K1: **DUONG**, thời điểm chốt Lead cung cấp **5h37**, không phát hiện lỗi; 0 sửa nhãn và 0 lỗi tồn đọng được ghi nhận. Xem [ghi nhận K1](review_records/r1_L1_K1.md). Không tạo dòng audit lỗi từ nháp hoặc cờ script. Lượt kế tiếp: **HUNG / K2** trên máy Hải; snapshot K2 chưa xuất.
+K1: **DUONG**, thời điểm chốt Lead đính chính **17h37**, không phát hiện lỗi; 0 sửa nhãn và 0 lỗi tồn đọng được ghi nhận. Xem [ghi nhận K1](review_records/r1_L1_K1.md). Không tạo dòng audit lỗi từ nháp hoặc cờ script. Lead báo **HUNG đã hoàn tất K2 lúc 12h20**; [snapshot K2](snapshots/r1_L1_K2.csv) đã xuất chính thức, đủ 92 hộp và sáu frame, hash bằng K1. Đối chiếu không thêm/xóa/đổi hộp; xem [ghi nhận K2](review_records/r1_L1_K2.md). L1 đủ ba snapshot vòng 1; không đồng nghĩa hoàn thành vòng 1 của cả nhóm hay QC5/Gold.
 
 Khóa v1 / QC5 / frame sweep / Decision / Gold: PENDING. Validation export chỉ kiểm cấu trúc, không phải xác nhận nhãn đúng hoặc nghiệm thu toàn bộ phần việc.
 
