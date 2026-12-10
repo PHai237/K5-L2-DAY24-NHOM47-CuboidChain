@@ -16,4 +16,4 @@ Lead Phạm Hải đã xác nhận mã nhóm, Level L2 và thứ tự HAI, DUONG
 | HUNG | Audit lead |
 | HA | QA lead |
 
-Vai phụ trách và guideline chờ nhóm xác nhận. **T1 PENDING**: chưa gán thử hai frame và chưa thống nhất guideline. Mỗi thành viên vẫn thực hiện đủ T/K1/K2; lịch không chứng minh các lượt đã diễn ra. Phần việc nằm trên máy tác giả; K1/K2 đến máy tác giả kiểm trực tiếp. Việc đã làm và tự đánh giá do từng thành viên ghi sau thực hành, hiện PENDING.
+Vai phụ trách chờ nhóm xác nhận. Lead xác nhận nhóm áp dụng guideline Day 14 làm chuẩn căn nhãn ngày 10/12/2026. **T1 PENDING**: chưa ghi nhận hoàn thành gán thử hai frame. Mỗi thành viên vẫn thực hiện đủ T/K1/K2; lịch không chứng minh các lượt đã diễn ra. Phần việc nằm trên máy tác giả; K1/K2 đến máy tác giả kiểm trực tiếp. Việc đã làm và tự đánh giá do từng thành viên ghi sau thực hành, hiện PENDING.

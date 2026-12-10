@@ -32,7 +32,7 @@ def render(source,out):
             if line.startswith('# '):rows.append('<h1>'+inline(line[2:])+'</h1>')
             elif line.strip():rows.append('<p>'+inline(line)+'</p>')
     if in_table:rows.append('</table>')
-    page='''<!doctype html><html lang="vi"><meta charset="utf-8"><title>Guideline v0 — bản nháp</title><style>@page{size:A4 portrait;margin:11mm}*{box-sizing:border-box}body{font:10pt/1.2 Arial,sans-serif;color:#111;max-width:188mm;margin:0 auto}h1{font-size:15pt;margin:0 0 7pt}p{margin:6pt 0}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:9.6pt}td,th{border:1px solid #777;padding:5pt;vertical-align:top;overflow-wrap:anywhere}th{background:#e9edf2;text-align:left}.rule{width:17%}.criterion{width:52%}.error{width:31%}tr{break-inside:avoid}code{font:9pt Arial,sans-serif}strong{font-weight:700}</style>'''+''.join(rows)+'</html>'
+    page='''<!doctype html><html lang="vi"><meta charset="utf-8"><title>Guideline v0</title><style>@page{size:A4 portrait;margin:11mm}*{box-sizing:border-box}body{font:10pt/1.2 Arial,sans-serif;color:#111;max-width:188mm;margin:0 auto}h1{font-size:15pt;margin:0 0 7pt}p{margin:6pt 0}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:9.6pt}td,th{border:1px solid #777;padding:5pt;vertical-align:top;overflow-wrap:anywhere}th{background:#e9edf2;text-align:left}.rule{width:17%}.criterion{width:52%}.error{width:31%}tr{break-inside:avoid}code{font:9pt Arial,sans-serif}strong{font-weight:700}</style>'''+''.join(rows)+'</html>'
     out.parent.mkdir(parents=True,exist_ok=True)
     with out.open('x',encoding='utf-8') as handle:handle.write(page)
     return out

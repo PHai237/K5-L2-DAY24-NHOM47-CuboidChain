@@ -1,6 +1,6 @@
 # Session · NHOM47 · L2
 
-Đã khóa phân bổ. Guideline v0 chưa chốt, chưa gán thử hai frame; T1 và các snapshot lượt T/K1/K2 chưa chốt.
+Đã khóa phân bổ. Lead xác nhận nhóm áp dụng guideline Day 14 làm chuẩn căn nhãn; chưa ghi nhận hoàn thành gán thử hai frame. T1 và các snapshot lượt T/K1/K2 chưa chốt.
 
 | Mục | Giá trị / bằng chứng |
 | --- | --- |
@@ -15,7 +15,8 @@
 | Revision code Day14 | `d86c24f47036ef0d261c02e0b45ce086ce37c525` |
 | Revision upstream PointPillars | `620e6b0d07e4cb37b7b0114f26b934e8be92a0ba` |
 | AI | Coach cho phép synthetic theo xác nhận Lead; không gửi VF cho AI ngoài |
-| Hai frame thử / thống nhất guideline / T1 | PENDING |
+| Chuẩn căn nhãn | Guideline Day 14, Lead xác nhận nhóm áp dụng ngày 10/12/2026; tóm tắt Rule ID trong guideline_v0.md |
+| Hai frame thử / T1 | Task 89 / Job 78, s01f47 và s05f40; thực hành và ghi nhận kết quả PENDING |
 | CR phút 145 / guideline v1 / luật chính thức | PENDING; thay đổi phải được Coach duyệt |
 | Deadline Coach/LMS | Mốc riêng PENDING; mặc định SUBMISSION.md là 23:59 UTC+7 ngày lab nếu Coach không thông báo khác |
 

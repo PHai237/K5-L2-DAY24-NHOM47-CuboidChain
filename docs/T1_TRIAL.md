@@ -29,7 +29,7 @@ Sau khi mở job thử:
 1. Xem tên frame trên CVAT; index được sắp từ điển nên có thể khác thứ tự đề xuất. Dùng `frames_api_order` trong receipt.
 2. Dương cùng nhóm đọc sáu Rule ID; gán thử trên cả hai frame, kiểm Top/Side/Front và camera. Dùng Car/Truck để bàn ranh giới công năng; Pedestrian/Cyclist để bàn người dắt xe/người lái; xem occlusion và thưa điểm bằng ảnh thật. Không suy nhãn đúng từ số prediction.
 3. Mỗi thành viên nêu ý kiến thật; điền `templates/t1_trial_record.md` hoặc bản riêng đã điền Task/Job. Ghi ca mơ hồ, Rule ID, quy tắc thống nhất và thời điểm chốt UTC+7. Những mục chưa quan sát vẫn PENDING.
-4. Save nhãn thử sau thao tác của nhóm. Chỉ bỏ “BẢN NHÁP” và chốt T1 khi nhóm đã thực hành và xác nhận. Không tự chuyển nhãn thử vào Task 88.
+4. Save nhãn thử sau thao tác của nhóm. Nội dung căn nhãn đã được Lead xác nhận áp dụng Day 14; phần thực hành vẫn cần ghi nhận thật trước khi chốt T1. Không tự chuyển nhãn thử vào Task 88.
 
 Bản in guideline một trang:
 
