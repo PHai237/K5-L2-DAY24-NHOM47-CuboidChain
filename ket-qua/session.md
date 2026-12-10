@@ -22,7 +22,7 @@
 
 | Phần việc | Tác giả / máy | Sáu frame đúng thứ tự | Task / r0 |
 | --- | --- | --- | --- |
-| L1 | HAI / máy Hải | s05f05 s05f43 s04f17 s01f48 s03f02 s02f04 | Task 88, Job 77; [r0_L1.csv](snapshots/r0_L1.csv), 166 cuboid; [r1_L1_T.csv](snapshots/r1_L1_T.csv), 93 cuboid |
+| L1 | HAI / máy Hải | s05f05 s05f43 s04f17 s01f48 s03f02 s02f04 | Task 88, Job 77; [r0_L1.csv](snapshots/r0_L1.csv), 166 cuboid; [T](snapshots/r1_L1_T.csv) và [K1](snapshots/r1_L1_K1.csv), mỗi bản 92 cuboid |
 | L2 | DUONG / máy tác giả | s01f05 s02f06 s03f41 s01f46 s02f26 s03f06 | PENDING |
 | L3 | HUNG / máy tác giả | s03f24 s01f57 s03f37 s04f29 s04f26 s05f03 | PENDING |
 | L4 | HA / máy tác giả | s04f55 s01f08 s05f42 s05f10 s04f18 s02f55 | PENDING |
@@ -31,7 +31,11 @@
 
 L1 xuất bản T đầu tiên ngày 10/12/2026, receipt UTC `2026-12-10T09:11:20.948744+00:00` (16:11:20 UTC+7), sau khi tác giả xác nhận Save. Bản này được giữ nguyên tại [lịch sử T](snapshot_history/r1_L1_T_20261210T091120Z.csv), SHA256 `55a9d214db6f11f958dff4120de888d89dca839cfb083f5a79bed53c8e293dc4`.
 
-Trước K1, Lead xác nhận dùng bản tác giả đã bổ sung chỉnh sửa và Save làm đầu vào: [r1_L1_T.csv](snapshots/r1_L1_T.csv), xuất bằng script chính thức lúc `2026-12-10T10:17:17.723185+00:00` theo receipt (17:17:17 UTC+7), SHA256 `03666526f2f5174e070d6facaa9fc15837b5227e8389d512c9191256298d5508`. Đủ sáu frame và 93 cuboid Shape; sáu hộp thay đổi, không thêm/xóa hộp. [Manifest lịch sử](snapshot_history/L1_T_revisions.json) nối bản cũ và bản hiện hành. Đây là thay đổi của tác giả trước K1, không phải audit của người kiểm. Lượt kế tiếp: DUONG kiểm K1 trên máy Hải, sau đó HUNG kiểm K2. K1/K2 chưa thực hiện thì không tạo snapshot hoặc audit thay người kiểm.
+Bản T 93 hộp tiếp theo có receipt `2026-12-10T10:17:17.723185+00:00`, SHA256 `03666526f2f5174e070d6facaa9fc15837b5227e8389d512c9191256298d5508`, được giữ nguyên tại [lịch sử T lần hai](snapshot_history/r1_L1_T_20261210T101717Z.csv).
+
+Lead xác nhận Hải còn xóa một Pedestrian và chỉnh tâm/hướng một Cyclist ở s01f48 trước K1. Bản hiện hành [T](snapshots/r1_L1_T.csv) và [K1](snapshots/r1_L1_K1.csv) cùng đủ sáu frame, **92 cuboid**, SHA256 `5f28866f9aedc9dfe2673a7178de64c4020ee29d8684572a7de9f1eb0a0320ee`. Hai bản dùng cùng dữ liệu đã xuất bằng script chính thức sau K1, receipt `2026-12-10T17:08:26.647280+00:00` (00:08:26 ngày 11/12/2026 UTC+7), sau khi Lead làm rõ các thay đổi thuộc tác giả và K1 không sửa nhãn; không lùi thời điểm xuất. [Manifest lịch sử](snapshot_history/L1_T_revisions.json) lưu các revision.
+
+K1: **DUONG**, thời điểm chốt Lead cung cấp **5h37**, không phát hiện lỗi; 0 sửa nhãn và 0 lỗi tồn đọng được ghi nhận. Xem [ghi nhận K1](review_records/r1_L1_K1.md). Không tạo dòng audit lỗi từ nháp hoặc cờ script. Lượt kế tiếp: **HUNG / K2** trên máy Hải; snapshot K2 chưa xuất.
 
 Khóa v1 / QC5 / frame sweep / Decision / Gold: PENDING. Validation export chỉ kiểm cấu trúc, không phải xác nhận nhãn đúng hoặc nghiệm thu toàn bộ phần việc.
 
