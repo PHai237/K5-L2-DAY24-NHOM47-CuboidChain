@@ -1,6 +1,6 @@
 # Guideline v0 · NHOM47 · Chuẩn Day 14
 
-**Nhóm áp dụng guideline Day 14 theo xác nhận Lead ngày 10/12/2026.** Nội dung căn nhãn đã chọn; thực hành hai frame s05f40, s01f47 trên task thử riêng vẫn chờ ghi nhận, nên T1 CHƯA hoàn thành.
+**Nhóm áp dụng guideline Day 14; T1 hoàn thành theo xác nhận Lead ngày 10/12/2026.** Hải thao tác gán thử s05f40 và s01f47 trên task riêng; cả nhóm cùng bàn bạc và áp dụng guideline.
 
 Phạm vi: tâm vật ≤50 m theo mặt phẳng ngang; đúng 5 class Car, Truck, Bus, Pedestrian, Cyclist. Mỗi vật một cuboid **Shape**, đứng thẳng; đơn vị mét/radian, VF x trái/y sau/z lên. Xem Top/Side/Front và camera trước khi Save.
 
@@ -15,6 +15,6 @@ Phạm vi: tâm vật ≤50 m theo mặt phẳng ngang; đúng 5 class Car, Truc
 
 Tiêu chí căn nhãn Day 13/14 khác ngưỡng phân loại lỗi Day 24. Giữ E1–E8; chưa thêm mã riêng. Ca thiếu bằng chứng ghi loại nghi vấn, frame và quan sát, không tự kết luận lỗi.
 
-Quyết định áp dụng nguồn: Lead xác nhận nhóm đã dùng Day 14 và tiếp tục dùng làm chuẩn. Gán thử, quan sát và ý kiến riêng từng thành viên: **PENDING**, dùng `templates/t1_trial_record.md`. Thay đổi vòng 2 ghi riêng theo CR.
+Ghi nhận gán thử và xác nhận của Lead: `t1_record.md`. Ca cụ thể và ý kiến riêng chưa được cung cấp thì không tự điền. Thay đổi vòng 2 ghi riêng theo CR.
 
 Nguồn chuẩn: https://github.com/VinUni-AI20k/K5-L23-Day14-PointPillars-Prelabel/blob/main/docs/GUIDELINE.md . E1–E8 và mức lỗi theo Day 24 mục 8.1; không dùng ngưỡng lỗi thay tiêu chí căn nhãn.

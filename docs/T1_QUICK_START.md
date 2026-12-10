@@ -1,6 +1,6 @@
 # Chốt guideline và gán thử hai frame
 
-Lead đã xác nhận nhóm áp dụng guideline Day 14; sáu Rule ID được tóm tắt trong `ket-qua/guideline_v0.md`. Còn phần gán thử hai frame và ghi kết quả thực tế. Các bước dưới đây là hướng dẫn làm tiếp, không phải biên bản hoàn thành.
+Lead đã xác nhận nhóm hoàn thành T1: Hải trực tiếp gán thử hai frame, cả nhóm cùng bàn bạc và áp dụng guideline Day 14. Ghi nhận ở `ket-qua/t1_record.md`; sáu Rule ID trong `ket-qua/guideline_v0.md`. Các bước dưới đây giữ làm hướng dẫn thao tác tham khảo.
 
 1. Dương cùng nhóm đối chiếu sáu quy tắc đã chọn từ Day 14: occlusion, thưa điểm, hướng đầu, đáy, lớp và độ khít. Phân biệt tiêu chí căn nhãn với ngưỡng phân loại lỗi E1–E8 của Day 24.
 2. Dùng task thử riêng cho hai frame s05f40 và s01f47 ngoài bộ 24, đã được Lead xác nhận. Cùng mở pre-label tạm và gán thử để phát hiện chỗ mơ hồ. Đối chiếu point cloud qua Top/Side/Front và camera. Không dùng Task 88 để thử, không nạp lại pre-label lên task chính, không ghi đè r0. Nếu Coach cấp frame thử riêng thì dùng danh sách đó sau khi Lead xác nhận.

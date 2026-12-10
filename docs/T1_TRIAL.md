@@ -21,7 +21,7 @@ Trong thư mục riêng:
 
 - `plan.json`, `frames_proposed.txt`, `camera_preview.html`: frame đã đề xuất; tạo plan không tự xác nhận frame.
 - `prediction.json`, thư mục `cpu_*`: output model và đo tài nguyên thật.
-- `task_receipt.json`: Task/Job/URL và kết quả xác minh; trường thực hành/guideline còn PENDING.
+- `task_receipt.json`: Task/Job/URL và kết quả xác minh tại thời điểm máy chuẩn bị task; thực hành lúc đó còn PENDING. Xác nhận thực hành sau này ghi riêng trong `ket-qua/t1_record.md`, giữ nguyên receipt ban đầu.
 - `trial_prelabel_initial.csv`: snapshot thử ban đầu; không ghi đè, không đưa vào bộ snapshot lượt chính thức.
 
 Sau khi mở job thử:
