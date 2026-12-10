@@ -1,6 +1,9 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const fields = ['reviewer','frame','box_id','class','ma_loi','muc','nguon_loi','da_sua','rule_id','co_bi_script_co','evidence'];
+const fields = ['reviewer','frame','box_id','class','ma_loi','muc','nguon_loi','da_sua','rule_id','co_bi_script_co','evidence','object_number','object_url'];
+const names={HAI:'Hải',DUONG:'Dương',HUNG:'Hùng',HA:'Hạ'};
+const people=['HAI','DUONG','HUNG','HA'];
+function human(code){return names[code]||code;}
 const token = document.querySelector('meta[name="audit-token"]').content;
 let view = null, active = null, editId = null, timer = null, chain = Promise.resolve(), switching = false;
 function cacheKey(){return 'day24-audit-draft-'+view.context.key;}
@@ -19,12 +22,23 @@ function boxOptions() {
     const option=document.createElement('option'); option.value=b.id; option.label=b.class; $('boxes').append(option);
   }
 }
-function fill(data={}) { for(const k of fields) $(k).value=data[k]||''; $('confirmed').checked=false; boxOptions(); }
+function fill(data={}) { for(const k of fields) $(k).value=data[k]||''; $('confirmed').checked=false; $('open_object').hidden=true; boxOptions(); }
+function resolveObject(){
+  if(!view||view.context.boxes===null)throw Error('Chưa có snapshot trước lượt kiểm.');
+  const u=new URL($('object_url').value.trim());
+  if(!['http:','https:'].includes(u.protocol)||!['localhost','127.0.0.1'].includes(u.hostname)||u.username||u.password||!/^\/tasks\/\d+\/jobs\/\d+\/?$/.test(u.pathname)||u.searchParams.get('type')!=='shape')throw Error('Dán Copy object URL của cuboid Shape từ CVAT local.');
+  const id=u.searchParams.get('serverID');
+  const matches=view.context.boxes.filter(b=>b.id===id);
+  if(matches.length!==1)throw Error('Hộp trong link không có duy nhất trong snapshot trước lượt này. Kiểm lại phần việc và link; E5 chưa có hộp thì để trống.');
+  const b=matches[0];$('box_id').value=b.id;$('frame').value=b.frame;$('class').value=b.class;boxOptions();
+  $('open_object').href=u.href;$('open_object').textContent=$('object_number').value?`Mở Objects #${$('object_number').value} trong CVAT`:'Mở hộp đã chọn trong CVAT';$('open_object').hidden=false;
+  $('object_hint').textContent=`Đã đối chiếu ${$('object_number').value?'Objects #'+$('object_number').value:'hộp từ link CVAT'} · ${b.class} · ${b.frame} với bản trước lượt. Số Objects do người kiểm đọc trực tiếp trong CVAT.`;
+}
 function renderEntries() {
   $('entries').replaceChildren(); $('count').textContent=`${view.entries.length} lỗi đã xác nhận trong lượt này`;
   for(const item of [...view.entries].reverse()) {
     const tr=document.createElement('tr'); for(const key of ['frame','box_id','ma_loi','muc','ghi_chu']) {
-      const td=document.createElement('td'); td.textContent=item.row[key]; tr.append(td);
+      const td=document.createElement('td'); td.textContent=key==='box_id'?(item.form.object_number?'Objects #'+item.form.object_number:item.row.box_id?'Hộp trong bản trước lượt':'Chưa có hộp (E5)'):item.row[key]; tr.append(td);
     }
     const td=document.createElement('td'), button=document.createElement('button'); button.type='button'; button.textContent='Sửa';
     button.onclick=()=>{editId=item.id;fill(item.form);$('record').textContent='Lưu sửa · Ctrl+Enter';$('evidence').focus();scheduleDraft();};
@@ -55,6 +69,8 @@ async function load() {
     $('flag_field').hidden=c.round!==2;$('co_bi_script_co').required=c.round===2;
     $('rules').replaceChildren();for(const id of c.rule_ids){const o=document.createElement('option');o.value=id;$('rules').append(o);}
     $('context').textContent=`${c.part} · vòng ${c.round} · ${c.role}: ${c.reviewer} · máy tác giả ${c.author} · nguồn ${c.snapshot} (${c.boxes===null?'CHƯA CÓ':c.boxes.length+' hộp'}). Sau Save: ${c.next_snapshot}`;
+    const authorIndex=people.indexOf(c.author),k1=people[(authorIndex+(c.round===1?1:2))%4],k2=people[(authorIndex+(c.round===1?2:1))%4];
+    $('assignment').textContent=`Đang kiểm ${c.part} — bài của ${human(c.author)} | K1: ${human(k1)} | K2: ${human(k2)} | Người kiểm lượt này: ${human(c.reviewer)}`;
     $('record').disabled=c.boxes===null;$('snapshot').disabled=c.boxes===null;
     $('command').textContent=`& .venv/Scripts/python.exe -X utf8 prep/snapshot_quick.py --part ${c.part} --round ${c.round} --role ${c.role} --operator ${c.reviewer} --saved`;
     renderEntries();status(c.boxes===null?`Chờ ${c.snapshot}. Không dùng r0 hoặc K2 thay bản trước lượt.`:'Sẵn sàng. Chọn tên người đang kiểm và xác nhận từng bằng chứng.',c.boxes===null);
@@ -63,15 +79,17 @@ async function load() {
 }
 function clearRow() {
   const keep={reviewer:$('reviewer').value,frame:$('frame').value,rule_id:$('rule_id').value};
-  editId=null;fill(keep);$('record').textContent='Ghi lỗi · Ctrl+Enter';$('box_id').focus();
+  editId=null;fill(keep);$('record').textContent='Ghi lỗi · Ctrl+Enter';$('object_number').focus();
 }
 $('load').onclick=()=>enqueue(load).catch(()=>{});
 for(const id of ['part','round','turn']) $(id).onchange=()=>enqueue(load).catch(()=>{});
 $('audit').addEventListener('input',scheduleDraft);
-$('frame').addEventListener('change',()=>{$('box_id').value='';boxOptions();});
+$('frame').addEventListener('change',()=>{for(const id of ['box_id','object_number','object_url'])$(id).value='';$('open_object').hidden=true;boxOptions();});
+$('resolve_object').onclick=()=>{try{resolveObject();scheduleDraft();status('Đã chọn đúng hộp từ link; tiếp tục ghi bằng chứng.');}catch(error){$('box_id').value='';$('open_object').hidden=true;status(error.message,true);}};
+$('object_url').addEventListener('input',()=>{$('box_id').value='';$('open_object').hidden=true;});
 $('box_id').addEventListener('input',()=>{const b=(view?.context.boxes||[]).find(b=>b.frame===$('frame').value&&b.id===$('box_id').value);if(b)$('class').value=b.class;});
-$('ma_loi').addEventListener('change',()=>{if($('ma_loi').value==='E5'){$('box_id').value='';status('E5: mô tả vật/vị trí và bằng chứng; không tạo ID giả cho vật chưa có hộp.');}});
-$('audit').onsubmit=event=>{event.preventDefault();clearTimeout(timer);const data=form(),id=editId;
+$('ma_loi').addEventListener('change',()=>{if($('ma_loi').value==='E5'){for(const id of ['box_id','object_number','object_url'])$(id).value='';$('open_object').hidden=true;status('E5: mô tả vật/vị trí và bằng chứng; không tạo ID giả cho vật chưa có hộp.');}});
+$('audit').onsubmit=event=>{event.preventDefault();clearTimeout(timer);try{if($('object_url').value)resolveObject();else if($('ma_loi').value!=='E5'&&!editId)throw Error('Dán Copy object URL để đối chiếu hộp trước khi ghi. Không nhập số Objects vào mã nguồn.');}catch(error){status(error.message,true);return;}const data=form(),id=editId;
   enqueue(async()=>{view=await api('record',request({form:data,entry_id:id,snapshot_sha256:view.context.snapshot_sha256}));localStorage.removeItem(cacheKey());renderEntries();clearRow();await saveDraft();status('Đã ghi bằng chứng. Tiếp tục hộp tiếp theo.');}).catch(()=>{});
 };
 $('new').onclick=()=>{clearRow();scheduleDraft();};
@@ -83,7 +101,7 @@ $('export').onclick=()=>{clearTimeout(timer);enqueue(async()=>{await saveDraft()
 $('snapshot').onclick=()=>{$('command').parentElement.open=true;$('command').scrollIntoView({block:'center'});};
 document.addEventListener('keydown',event=>{
   if(event.ctrlKey&&event.key==='Enter'){event.preventDefault();$('audit').requestSubmit();}
-  if(event.altKey){const key=event.key.toLowerCase(),map={'1':'box_id','2':'frame','3':'evidence'};
+  if(event.altKey){const key=event.key.toLowerCase(),map={'1':'object_number','2':'frame','3':'evidence'};
     if(map[key]){event.preventDefault();$(map[key]).focus();}if(key==='n'){event.preventDefault();$('new').click();}if(key==='x'){event.preventDefault();$('export').click();}}
 });
 window.addEventListener('pagehide',()=>{if(!view||switching)return;const data=form();data._entry_id=editId;
