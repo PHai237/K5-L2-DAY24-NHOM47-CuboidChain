@@ -1,12 +1,6 @@
-# TEAM · Day 24
+# TEAM · Day 24 · NHOM47 · L2
 
-- Mã nhóm: NHOM47 — Lead đã xác nhận ngày 10/12/2026.
-- Lớp: L2 — Lead đã xác nhận.
-- Lead: Phạm Hải (mã vai HAI).
-- Thứ tự: HAI, DUONG, HUNG, HA — Lead đã xác nhận.
-- Trạng thái thực hành: PENDING; chưa có SEED/frame/task.
-
-Vai theo thứ tự đã chốt và quy tắc vòng tròn của `session.py`; lịch chứa frame chỉ sinh khi Coach cấp đề. Bảng này không chứng minh các lượt đã diễn ra.
+Lead Phạm Hải đã xác nhận mã nhóm, Level L2 và thứ tự HAI, DUONG, HUNG, HA ngày 10/12/2026. Frame được nhóm tự phân bổ theo quyền Lead cấp ở Phase 2; xem [allocation](allocation.md) trong ket-qua.
 
 | Phần việc | T | K1 vòng 1 | K2 vòng 1 | K1 vòng 2 | K2 vòng 2 |
 | --- | --- | --- | --- | --- | --- |
@@ -15,11 +9,11 @@ Vai theo thứ tự đã chốt và quy tắc vòng tròn của `session.py`; l�
 | L3 | HUNG | HA | HAI | HAI | HA |
 | L4 | HA | HAI | DUONG | DUONG | HAI |
 
-| Trách nhiệm | Thành viên được giao |
+| Thành viên | Vai phụ trách đề xuất |
 | --- | --- |
-| Guideline và mã lỗi | DUONG — đề xuất, chờ nhóm xác nhận |
-| Gom audit và snapshot | HUNG — đề xuất, chờ nhóm xác nhận |
-| Sprint script và điều phối | HAI — đề xuất, chờ nhóm xác nhận |
-| Nghiệm thu QC5 | HA — đề xuất, chờ nhóm xác nhận |
+| HAI | Script lead và điều phối |
+| DUONG | Guideline owner |
+| HUNG | Audit lead |
+| HA | QA lead |
 
-Mỗi người làm đủ T/K1/K2. Phần việc ở máy tác giả; K1 rồi K2 đến kiểm trực tiếp. Việc đã làm và tự đánh giá của từng người: PENDING, do thành viên tự ghi sau thực hành.
+Vai phụ trách và guideline chờ nhóm xác nhận. **T1 PENDING**: chưa gán thử hai frame và chưa thống nhất guideline. Mỗi thành viên vẫn thực hiện đủ T/K1/K2; lịch không chứng minh các lượt đã diễn ra. Phần việc nằm trên máy tác giả; K1/K2 đến máy tác giả kiểm trực tiếp. Việc đã làm và tự đánh giá do từng thành viên ghi sau thực hành, hiện PENDING.

@@ -1,3 +1,5 @@
+> Lưu vết Phase 0/1. Phase 2 đã được Lead cho phép tự phân bổ và push; dùng [workflow hiện hành](PHASE2_WORKFLOW.md). Các bước chờ frame Coach trong tài liệu cũ đã được thay thế.
+
 # Day 24 — bàn giao Phase 1 — 10/12/2026
 
 Đã bootstrap CVAT/PointPillars CPU và chuẩn bị công cụ local. T1 và thực hành nhãn chưa hoàn thành: chưa nhận SEED/24 frame Coach cấp; không tạo task, session, snapshot, audit thực hành hoặc kết quả Gold. Nhánh giữ `prep/phase0`, không push/merge.

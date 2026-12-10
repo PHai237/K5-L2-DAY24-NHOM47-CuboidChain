@@ -1,3 +1,5 @@
+> Lưu vết Phase 0/1. Phase 2 đã được Lead cho phép tự phân bổ và push; dùng [workflow hiện hành](PHASE2_WORKFLOW.md). Các bước chờ frame Coach trong tài liệu cũ đã được thay thế.
+
 # Day 24 — workflow hiện hành sau bootstrap Phase 1
 
 NHOM47 · L2 · **HAI, DUONG, HUNG, HA** (đúng thứ tự). Vai phụ trách đề xuất: HAI script/điều phối, DUONG guideline, HUNG audit, HA QA; chờ nhóm xác nhận. T1 vẫn PENDING: cần hai frame thử và nhóm chốt guideline.

@@ -65,6 +65,13 @@ class Phase2Test(unittest.TestCase):
                 run_cpu.monitor(["never-launch"], ROOT, Path(td) / "logs")
             start.assert_not_called()
 
+    def test_stale_conversion_with_same_box_count_is_rejected(self):
+        prediction = {"s01f00": [dict(label="Car", x=1, y=2, z=3, length=4, width=2, height=1, yaw=0)]}
+        csv = [dict(frame="s01f00", **{"class": "Car"}, x=1, y=2, z=3, l=4, w=2, h=1, yaw=0, occluded=0)]
+        c.verify_prediction(prediction, ["s01f00"], csv)
+        with self.assertRaises(ValueError):
+            c.verify_prediction(prediction, ["s01f00"], [dict(csv[0], x=2)])
+
     def test_git_preserves_snapshot_and_schedule_bytes_with_autocrlf(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -73,6 +80,10 @@ class Phase2Test(unittest.TestCase):
             git("init", "-q")
             git("config", "core.autocrlf", "true")
             (root / ".gitattributes").write_bytes((ROOT / ".gitattributes").read_bytes())
+            (root / ".gitignore").write_bytes((ROOT / ".gitignore").read_bytes())
+            private = ["ket-qua/pp_L1.json", "ket-qua/private/pred_A.json", "ket-qua/calib.json"]
+            ignored = git("check-ignore", "--", *private, "ket-qua/allocation_manifest.json").decode().splitlines()
+            self.assertEqual(ignored, private)
             fixtures = {"ket-qua/snapshots/r0_L1.csv": b"frame,id\r\ns01f00,1\r\n",
                         "ket-qua/schedule.csv": b"lat,frames\nL1,s01f00\n",
                         "ket-qua/frames.txt": b"s01f00\ns01f01\n"}

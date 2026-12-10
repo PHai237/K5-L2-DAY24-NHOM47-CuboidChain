@@ -27,6 +27,14 @@ def signature(rows):
                     round(float(r["yaw"]) % math.tau, 5), str(int(r["occluded"]))) for r in rows)
 
 
+def verify_prediction(source, frames, expected):
+    rows = [dict(frame=frame, **{"class": b["label"]}, x=b["x"], y=b["y"], z=b["z"],
+                 l=b["length"], w=b["width"], h=b["height"], yaw=b["yaw"], occluded=0)
+            for frame, boxes in source.items() for b in boxes]
+    if set(source) != set(frames) or signature(rows) != signature(expected):
+        raise ValueError("Prediction/conversion khác frame, class hoặc hình học; không nạp CSV cũ")
+
+
 def verify_media(task):
     from PIL import Image
     result = []
@@ -61,8 +69,7 @@ def bootstrap(a):
         h.cmd_convert(NS(part=a.part, input=h.LOCAL / f"pp_{a.part}.json"))
     expected = h.snapshot_rows(pre, frames)
     source = json.loads((h.LOCAL / f"pp_{a.part}.json").read_text(encoding="utf-8"))["frames"]
-    if set(source) != set(frames) or len(expected) != sum(map(len, source.values())):
-        raise ValueError("Prediction/conversion không đủ sáu frame hoặc bị mất hộp")
+    verify_prediction(source, frames, expected)
     a.user = input("Tên đăng nhập CVAT local: ").strip()
     password = getpass.getpass("Mật khẩu (chỉ trong RAM, không lưu): ")
     old = os.environ.get("CVAT_PASSWORD")

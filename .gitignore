@@ -78,3 +78,9 @@ secrets*.json
 /ket-qua/**/[Gg][Oo][Ll][Dd]*.csv
 /ket-qua/**/[Gg][Oo][Ll][Dd]*.json
 /ket-qua/**/snapshots/*PENDING*
+
+# Inference JSON and raw calibration must stay private even inside ket-qua.
+/ket-qua/**/pp_*.json
+/ket-qua/**/pred*.json
+/ket-qua/**/calib.json
+/ket-qua/**/Data-VF/

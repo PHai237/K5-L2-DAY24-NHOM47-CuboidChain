@@ -1,6 +1,6 @@
 # Guideline v0 · NHOM47 · BẢN NHÁP T1
 
-**Chờ nhóm xác nhận và gán thử hai frame Coach cấp; T1 CHƯA hoàn thành.** DUONG phụ trách theo đề xuất. Nguồn: [guideline Day 14](https://github.com/VinUni-AI20k/K5-L23-Day14-PointPillars-Prelabel/blob/main/docs/GUIDELINE.md) (tra nhanh Day 13), Day 24 mục 4 và 8.1. Phạm vi ban đầu: tâm ≤50 m ngang; Car/Truck/Bus/Pedestrian/Cyclist; Shape; mét/radian, VF x trái/y sau/z lên, yaw từ +x ngược chiều kim đồng hồ.
+**Chờ nhóm xác nhận và gán thử hai frame trong phân bổ nhóm đã khóa; T1 CHƯA hoàn thành.** DUONG phụ trách theo đề xuất. Nguồn: [guideline Day 14](https://github.com/VinUni-AI20k/K5-L23-Day14-PointPillars-Prelabel/blob/main/docs/GUIDELINE.md) (tra nhanh Day 13), Day 24 mục 4 và 8.1. Phạm vi ban đầu: tâm ≤50 m ngang; Car/Truck/Bus/Pedestrian/Cyclist; Shape; mét/radian, VF x trái/y sau/z lên, yaw từ +x ngược chiều kim đồng hồ.
 
 | Rule ID | Căn nhãn theo Day 13/14 và thao tác kiểm | Phân loại lỗi Day 24 (không phải mức sai số để căn hộp) |
 | --- | --- | --- |

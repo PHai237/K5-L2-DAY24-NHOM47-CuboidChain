@@ -1,3 +1,5 @@
+> Lưu vết Phase 0/1. Phase 2 đã được Lead cho phép tự phân bổ và push; dùng [workflow hiện hành](PHASE2_WORKFLOW.md). Các bước chờ frame Coach trong tài liệu cũ đã được thay thế.
+
 # Day 24 — lệnh chuẩn bị và chạy khi Coach phát đề
 
 > Lưu lịch sử Phase 0. Từ Phase 1 dùng [workflow hiện hành](PHASE1_WORKFLOW.md): mã vai HAI/DUONG/HUNG/HA, data-check, prelabel CPU và QC gate mới. Các trạng thái chưa cài/không đọc được API bên dưới là ghi nhận cũ. PDF PENDING đã chuyển ra local, không commit.

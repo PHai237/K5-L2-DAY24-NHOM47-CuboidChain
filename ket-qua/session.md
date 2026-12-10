@@ -1,29 +1,33 @@
 # Session · NHOM47 · L2
 
-Trạng thái: PENDING — chưa nhận đề, chưa tạo lịch hoặc task.
+Phase 2: đã khóa phân bổ; chưa hoàn thành T1 hoặc các lượt gán/kiểm bằng mắt.
 
 | Mục | Giá trị / bằng chứng |
 | --- | --- |
 | Thành viên theo thứ tự Lead xác nhận | HAI – DUONG – HUNG – HA |
-| Ngày / giờ phiên thật | PENDING |
-| SEED Coach cấp | PENDING |
-| Nguồn và giờ nhận danh sách frame | PENDING |
-| SHA256 danh sách chuẩn hóa do session.py in | PENDING |
-| Dấu vết gói Data-VF / xác nhận đúng bản Coach | PENDING |
-| Config PointPillars chung / hash / lý do chọn | PENDING |
-| AI trên synthetic | Lead xác nhận Coach cho phép, 10/12/2026 |
-| Phạm vi và điều kiện AI khác | PENDING; không gửi VF cho AI bên ngoài |
-| Deadline Coach/LMS công bố | PENDING |
+| Phân bổ lúc | 2026-12-10T04:38:38.079460+00:00 (UTC), 10/12/2026 |
+| SEED nhóm tự chọn | `NHOM47-DAY24-20261210`; không phải Coach cấp |
+| Nguồn danh sách | Lead cho phép nhóm lấy ngẫu nhiên 24/300 ở Phase 2 |
+| Thuật toán, thứ tự và revision Data-VF | [allocation.md](allocation.md), [manifest](allocation_manifest.json) |
+| SHA256 danh sách chuẩn LF | `aca897ef43811ff30c5b7abeb3b0d35e910a37270fafb201f86f6739a6323a0b` |
+| Cấu hình PointPillars | `Config()` mặc định chính thức Day14; chưa có best_config được nhóm thống nhất |
+| Config chính | CPU, passes=4, score_thr=0.1, nms_thr=0.01, merge_nms_thr=0.1, min_points=0, range_m=50 |
+| Revision code Day14 | `d86c24f47036ef0d261c02e0b45ce086ce37c525` |
+| Revision upstream PointPillars | `620e6b0d07e4cb37b7b0114f26b934e8be92a0ba` |
+| AI | Coach cho phép synthetic theo xác nhận Lead; không gửi VF cho AI ngoài |
+| Hai frame thử / thống nhất guideline / T1 | PENDING |
+| CR phút 145 / guideline v1 / luật chính thức | PENDING; thay đổi phải được Coach duyệt |
+| Deadline Coach/LMS | Mốc riêng PENDING; mặc định SUBMISSION.md là 23:59 UTC+7 ngày lab nếu Coach không thông báo khác |
 
-| Phần việc | Tác giả / máy tác giả | 6 frame đúng thứ tự | CVAT task ID / URL local | Pre-label và r0 |
-| --- | --- | --- | --- | --- |
-| L1 | HAI / PENDING | PENDING | PENDING | PENDING |
-| L2 | DUONG / PENDING | PENDING | PENDING | PENDING |
-| L3 | HUNG / PENDING | PENDING | PENDING | PENDING |
-| L4 | HA / PENDING | PENDING | PENDING | PENDING |
+| Phần việc | Tác giả / máy | Sáu frame đúng thứ tự | Task / r0 |
+| --- | --- | --- | --- |
+| L1 | HAI / máy Hải | s05f05 s05f43 s04f17 s01f48 s03f02 s02f04 | Task 88, Job 77; [r0_L1.csv](snapshots/r0_L1.csv), 166 cuboid |
+| L2 | DUONG / máy tác giả | s01f05 s02f06 s03f41 s01f46 s02f26 s03f06 | PENDING |
+| L3 | HUNG / máy tác giả | s03f24 s01f57 s03f37 s04f29 s04f26 s05f03 | PENDING |
+| L4 | HA / máy tác giả | s04f55 s01f08 s05f42 s05f10 s04f18 s02f55 | PENDING |
 
-Lịch vòng 1: PENDING — đính bảng từ `schedule.csv` sau khi nhận đúng 24 frame. Lịch vòng 2: PENDING — giữ T/frame và đổi K1/K2 theo `schedule_r2.csv`.
+[Lịch vòng 1](schedule.csv) và [lịch dự kiến vòng 2](schedule_r2.csv) do session.py chính thức sinh. Giữ T và frame, đổi K1/K2 ở vòng 2. Vai phụ trách xem TEAM.md, còn chờ nhóm xác nhận. Không tạo task L2–L4 trên máy Hải.
 
-Phân vai đề xuất: HAI script/điều phối, DUONG guideline, HUNG audit, HA QA; chờ nhóm xác nhận. Thay đổi yêu cầu phút 145 / CR được duyệt / thời điểm áp dụng: PENDING. Phạm vi thay đổi phải được Coach xác nhận; không tự chọn đơn A/B.
+Khóa v1 / QC5 / frame sweep / Decision / Gold: PENDING. Không có snapshot T/K1/K2 hoặc kết quả nghiệm thu trước khi thành viên thực hiện thật.
 
-Khóa v1: PENDING. Ghi tên và SHA256 từng `r2_L<n>_K2.csv`, guideline v1, lịch, danh sách frame và commit được Lead cho phép. Dùng cùng bộ CSV cho QC5 và Coach so Gold.
+Job L1 local: http://localhost:8080/tasks/88/jobs/77. r0 SHA256 `7104c3d19687d125eb9be0159fe05c6a7bc97171dd363720937f8da6756dc20d`; prediction/import/export = 166/166/166. [Báo cáo pre-label](prelabel_L1_report.md). Các task L2–L4 chờ tạo trên máy tương ứng; không tạo trên máy Hải.

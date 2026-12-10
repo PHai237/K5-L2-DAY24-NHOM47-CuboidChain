@@ -1,6 +1,6 @@
 # Checklist rubric · NHOM47
 
-Tất cả ô chưa đánh dấu là PENDING. Phase 0 không chứng minh thực hành hoàn tất. Tổng rubric 100 điểm.
+Tất cả ô chưa đánh dấu là PENDING. Phase 2 mới hoàn thành phân bổ và pre-label L1, chưa chứng minh thực hành hoàn tất. Tổng rubric 100 điểm.
 
 | Mục | Điểm | Bằng chứng cần đủ |
 | --- | ---: | --- |
@@ -13,7 +13,7 @@ Tất cả ô chưa đánh dấu là PENDING. Phase 0 không chứng minh thực
 | Present | 8 | PDF đủ 5 slide, kết luận có số; không ảnh dữ liệu riêng |
 | Exit ticket | 7 | Từng người làm 3 câu, Coach chấm |
 
-- [ ] Nhận đúng 24 frame, SEED và dấu vết nguồn; không tự chọn frame.
+- [x] Lead cho phép nhóm tự chọn 24/300; SEED nhóm, thuật toán và hash đã khóa trong allocation.md (không phải Coach cấp).
 - [ ] Bốn máy tác giả / SDK/API/data/PointPillars đã kiểm; task 3D đúng 6 frame và camera mở được.
 - [ ] TEAM và session chốt vai; lịch hai vòng do session.py sinh, vòng 2 chỉ đổi K1/K2.
 - [ ] T1: năm chủ đề guideline; E1–E8; tối đa hai mã riêng chốt ở T1; thử hai frame được cấp.
@@ -37,6 +37,6 @@ Tất cả ô chưa đánh dấu là PENDING. Phase 0 không chứng minh thực
 - [ ] Chạy checkpoint round-1/qc/submit thật và đọc lỗi; pass chỉ là cấu trúc.
 - [ ] Public fork đúng parent/tên; kiểm collaborator và từng người clone đúng fork.
 - [ ] Soát file staged: không BIN/PCD/camera/BEV/CVAT screenshot/Gold/weights/credentials; PDF chỉ bảng/biểu đồ/sơ đồ.
-- [ ] Lead duyệt báo cáo trước commit/push/merge; từng thành viên nộp link LMS, kiểm public bằng ẩn danh; deadline theo Coach.
+- [ ] Lead đã cho phép commit/push chuẩn bị Phase 2; merge main vẫn cần Lead duyệt. Từng thành viên nộp link LMS, kiểm public bằng ẩn danh; deadline theo Coach.
 
 Trừ điểm cần tránh: kết luận thiếu số −5/câu tối đa −10; đổi quy tắc ngoài quy trình −5; xếp hạng người kiểm −5; Gold ngoài nguồn buổi bị loại phần so Gold. Không tự điền điểm hoặc chứng nhận hoàn tất.

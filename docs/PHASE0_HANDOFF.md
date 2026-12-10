@@ -1,3 +1,5 @@
+> Lưu vết Phase 0/1. Phase 2 đã được Lead cho phép tự phân bổ và push; dùng [workflow hiện hành](PHASE2_WORKFLOW.md). Các bước chờ frame Coach trong tài liệu cũ đã được thay thế.
+
 # Bàn giao Day 24 — Phase 0 — 10/12/2026
 
 > Báo cáo lịch sử trước Phase 1; trạng thái môi trường hiện hành xem `PHASE1_HANDOFF.md`. PDF PENDING trong báo cáo này đã chuyển sang `local/templates/present_PENDING.pdf`; không đưa vào commit hồ sơ.
