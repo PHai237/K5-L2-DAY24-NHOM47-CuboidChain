@@ -93,6 +93,7 @@ class Phase2Test(unittest.TestCase):
                 path.write_bytes(content)
                 git("add", "--", name)
                 self.assertEqual(git("show", f":{name}"), content)
+            git("diff", "--cached", "--check")
 
     @unittest.skipUnless(os.name == "nt", "Windows process-tree accounting")
     def test_windows_venv_real_interpreter_is_in_monitored_tree(self):

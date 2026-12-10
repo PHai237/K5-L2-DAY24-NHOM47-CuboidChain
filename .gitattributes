@@ -2,4 +2,4 @@
 ket-qua/frames.txt -text
 ket-qua/schedule.csv -text
 ket-qua/schedule_r2.csv -text
-ket-qua/snapshots/*.csv -text
+ket-qua/snapshots/*.csv -text whitespace=cr-at-eol
