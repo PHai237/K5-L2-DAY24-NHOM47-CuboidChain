@@ -1,13 +1,13 @@
 # Session · NHOM47 · L2
 
-Phase 2: đã khóa phân bổ; chưa hoàn thành T1 hoặc các lượt gán/kiểm bằng mắt.
+Đã khóa phân bổ. Guideline v0 chưa chốt, chưa gán thử hai frame; T1 và các snapshot lượt T/K1/K2 chưa chốt.
 
 | Mục | Giá trị / bằng chứng |
 | --- | --- |
 | Thành viên theo thứ tự Lead xác nhận | HAI – DUONG – HUNG – HA |
 | Phân bổ lúc | 2026-12-10T04:38:38.079460+00:00 (UTC), 10/12/2026 |
 | SEED nhóm tự chọn | `NHOM47-DAY24-20261210`; không phải Coach cấp |
-| Nguồn danh sách | Lead cho phép nhóm lấy ngẫu nhiên 24/300 ở Phase 2 |
+| Nguồn danh sách | Nhóm chủ động lấy ngẫu nhiên 24/300 theo quyết định Lead ở Phase 2; theo thông tin Lead, khi chuẩn bị nhóm chưa nhận danh sách frame hoặc SEED từ Coach |
 | Thuật toán, thứ tự và revision Data-VF | [allocation.md](allocation.md), [manifest](allocation_manifest.json) |
 | SHA256 danh sách chuẩn LF | `aca897ef43811ff30c5b7abeb3b0d35e910a37270fafb201f86f6739a6323a0b` |
 | Cấu hình PointPillars | `Config()` mặc định chính thức Day14; chưa có best_config được nhóm thống nhất |

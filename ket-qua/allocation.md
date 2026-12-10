@@ -1,6 +1,6 @@
 # Phân bổ frame · NHOM47 · 10/12/2026
 
-Lead cho phép nhóm tự chọn ngẫu nhiên 24 frame từ Data-VF ở Phase 2. SEED **NHOM47-DAY24-20261210** do nhóm tự chọn, **không phải Coach cấp**. Chỉ lấy mẫu một lần trước khi chạy model; không thay frame vì ít vật hoặc dự đoán kém.
+Theo thông tin Lead, khi chuẩn bị nhóm chưa nhận danh sách frame hoặc SEED từ Coach. Nhóm chủ động chọn ngẫu nhiên 24 frame từ Data-VF theo quyết định Lead ở Phase 2. SEED **NHOM47-DAY24-20261210** do nhóm tự chọn, **không phải Coach cấp**. Chỉ lấy mẫu một lần trước khi chạy model; không thay frame vì ít vật hoặc dự đoán kém.
 
 Đã kiểm lại toàn bộ 300 BIN hữu hạn, 2100 ảnh khớp timestamp, 35 calibration. Pool theo sequence 01–05, chỉ số 00–59 (đánh số từ 0 theo timestamp BIN được sắp từ điển như công cụ chính thức).
 
