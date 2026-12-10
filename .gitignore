@@ -46,3 +46,35 @@ __pycache__/
 !/docs/assets/cvat-demo/top-xoay.png
 !/docs/assets/cvat-demo/side-ha.png
 !/docs/assets/cvat-demo/front-noi.png
+
+# Phase 0: model artifacts and private snapshots never belong to the public fork.
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.safetensors
+/ket-qua/**/*.xml
+/ket-qua/**/bev/
+/ket-qua/**/camera/
+/ket-qua/**/credentials*
+
+# Additional venv/raw media/secret formats. Text-only Gold report remains allowed.
+.venv*/
+venv/
+*.ply
+*.las
+*.laz
+*.tif
+*.tiff
+*.webp
+*.bmp
+*.mp4
+*.avi
+*.pem
+*.key
+credentials*.json
+secrets*.json
+/ket-qua/**/[Gg][Oo][Ll][Dd]/
+/ket-qua/**/[Gg][Oo][Ll][Dd]*.csv
+/ket-qua/**/[Gg][Oo][Ll][Dd]*.json
+/ket-qua/**/snapshots/*PENDING*

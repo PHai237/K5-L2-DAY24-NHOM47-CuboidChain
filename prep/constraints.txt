@@ -1,0 +1,2 @@
+# Existing WSL CVAT checkout is v2.83.0. Verify live API before task work.
+cvat-sdk==2.83.0
