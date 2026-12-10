@@ -70,8 +70,8 @@ def bootstrap(a):
     expected = h.snapshot_rows(pre, frames)
     source = json.loads((h.LOCAL / f"pp_{a.part}.json").read_text(encoding="utf-8"))["frames"]
     verify_prediction(source, frames, expected)
-    a.user = input("Tên đăng nhập CVAT local: ").strip()
-    password = getpass.getpass("Mật khẩu (chỉ trong RAM, không lưu): ")
+    a.user = getattr(a, "user", None) or input("Tên đăng nhập CVAT local: ").strip()
+    password = os.environ.get("CVAT_PASSWORD") or getpass.getpass("Mật khẩu (chỉ trong RAM, không lưu): ")
     old = os.environ.get("CVAT_PASSWORD")
     os.environ["CVAT_PASSWORD"] = password
     del password

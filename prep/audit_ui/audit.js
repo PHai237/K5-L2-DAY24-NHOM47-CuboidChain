@@ -1,0 +1,94 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const fields = ['reviewer','frame','box_id','class','ma_loi','muc','nguon_loi','da_sua','rule_id','co_bi_script_co','evidence'];
+const token = document.querySelector('meta[name="audit-token"]').content;
+let view = null, active = null, editId = null, timer = null, chain = Promise.resolve(), switching = false;
+function cacheKey(){return 'day24-audit-draft-'+view.context.key;}
+function cacheDraft(){if(view&&!switching)localStorage.setItem(cacheKey(),JSON.stringify({draft:{...form(),_entry_id:editId},snapshot:view.context.snapshot_sha256,dirty:true}));}
+function status(message, error=false) { $('status').textContent=message; $('status').className=error?'error':''; }
+function form() { return Object.fromEntries([...fields.map(k=>[k,$(k).value]),['confirmed',$('confirmed').checked]]); }
+function enqueue(fn) { const work=chain.then(fn); chain=work.catch(e=>status(e.message,true)); return work; }
+async function api(action, body) {
+  const response=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Audit-Token':token},body:JSON.stringify(body)});
+  const result=await response.json(); if(!response.ok) throw Error(result.error); return result;
+}
+function request(extra={}) { return {...active,revision:view.revision,...extra}; }
+function boxOptions() {
+  $('boxes').replaceChildren(); if(!view) return;
+  for(const b of view.context.boxes||[]) if(b.frame===$('frame').value) {
+    const option=document.createElement('option'); option.value=b.id; option.label=b.class; $('boxes').append(option);
+  }
+}
+function fill(data={}) { for(const k of fields) $(k).value=data[k]||''; $('confirmed').checked=false; boxOptions(); }
+function renderEntries() {
+  $('entries').replaceChildren(); $('count').textContent=`${view.entries.length} lỗi đã xác nhận trong lượt này`;
+  for(const item of [...view.entries].reverse()) {
+    const tr=document.createElement('tr'); for(const key of ['frame','box_id','ma_loi','muc','ghi_chu']) {
+      const td=document.createElement('td'); td.textContent=item.row[key]; tr.append(td);
+    }
+    const td=document.createElement('td'), button=document.createElement('button'); button.type='button'; button.textContent='Sửa';
+    button.onclick=()=>{editId=item.id;fill(item.form);$('record').textContent='Lưu sửa · Ctrl+Enter';$('evidence').focus();scheduleDraft();};
+    td.append(button);tr.append(td);$('entries').append(tr);
+  }
+}
+async function saveDraft() {
+  if(!view||switching) return;
+  const data=form(); data._entry_id=editId;
+  const result=await api('draft',request({form:data}));view.revision=result.revision;
+  if(JSON.stringify({...form(),_entry_id:editId})===JSON.stringify(data))localStorage.removeItem(cacheKey());
+  status('Đã lưu nháp trên máy này. Nháp chưa xác nhận không được export thành lỗi.');
+}
+function scheduleDraft() { cacheDraft();clearTimeout(timer);timer=setTimeout(()=>enqueue(saveDraft).catch(()=>{}),400); }
+async function load() {
+  clearTimeout(timer);
+  try {
+    if(view) await saveDraft();
+    switching=true;
+    const next={part:$('part').value,round:$('round').value,turn:$('turn').value};
+    const loaded=await api('context',next);active=next;view=loaded;const c=view.context;
+    localStorage.setItem('day24-audit-context',JSON.stringify(active));
+    $('frame').replaceChildren();for(const name of c.frames) {const o=document.createElement('option');o.value=o.textContent=name;$('frame').append(o);}
+    let draft=view.draft;
+    try{const cached=JSON.parse(localStorage.getItem(cacheKey()));if(cached?.dirty&&cached.snapshot===c.snapshot_sha256)draft=cached.draft;}catch{}
+    fill(draft);if(!$('frame').value)$('frame').value=c.frames[0];boxOptions();editId=draft._entry_id||null;
+    $('record').textContent=editId?'Lưu sửa · Ctrl+Enter':'Ghi lỗi · Ctrl+Enter';
+    $('flag_field').hidden=c.round!==2;$('co_bi_script_co').required=c.round===2;
+    $('rules').replaceChildren();for(const id of c.rule_ids){const o=document.createElement('option');o.value=id;$('rules').append(o);}
+    $('context').textContent=`${c.part} · vòng ${c.round} · ${c.role}: ${c.reviewer} · máy tác giả ${c.author} · nguồn ${c.snapshot} (${c.boxes===null?'CHƯA CÓ':c.boxes.length+' hộp'}). Sau Save: ${c.next_snapshot}`;
+    $('record').disabled=c.boxes===null;$('snapshot').disabled=c.boxes===null;
+    $('command').textContent=`& .venv/Scripts/python.exe -X utf8 prep/snapshot_quick.py --part ${c.part} --round ${c.round} --role ${c.role} --operator ${c.reviewer} --saved`;
+    renderEntries();status(c.boxes===null?`Chờ ${c.snapshot}. Không dùng r0 hoặc K2 thay bản trước lượt.`:'Sẵn sàng. Chọn tên người đang kiểm và xác nhận từng bằng chứng.',c.boxes===null);
+  } catch(error) {if(active)for(const key of ['part','round','turn'])$(key).value=active[key];throw error;
+  } finally {switching=false;}
+}
+function clearRow() {
+  const keep={reviewer:$('reviewer').value,frame:$('frame').value,rule_id:$('rule_id').value};
+  editId=null;fill(keep);$('record').textContent='Ghi lỗi · Ctrl+Enter';$('box_id').focus();
+}
+$('load').onclick=()=>enqueue(load).catch(()=>{});
+for(const id of ['part','round','turn']) $(id).onchange=()=>enqueue(load).catch(()=>{});
+$('audit').addEventListener('input',scheduleDraft);
+$('frame').addEventListener('change',()=>{$('box_id').value='';boxOptions();});
+$('box_id').addEventListener('input',()=>{const b=(view?.context.boxes||[]).find(b=>b.frame===$('frame').value&&b.id===$('box_id').value);if(b)$('class').value=b.class;});
+$('ma_loi').addEventListener('change',()=>{if($('ma_loi').value==='E5'){$('box_id').value='';status('E5: mô tả vật/vị trí và bằng chứng; không tạo ID giả cho vật chưa có hộp.');}});
+$('audit').onsubmit=event=>{event.preventDefault();clearTimeout(timer);const data=form(),id=editId;
+  enqueue(async()=>{view=await api('record',request({form:data,entry_id:id,snapshot_sha256:view.context.snapshot_sha256}));localStorage.removeItem(cacheKey());renderEntries();clearRow();await saveDraft();status('Đã ghi bằng chứng. Tiếp tục hộp tiếp theo.');}).catch(()=>{});
+};
+$('new').onclick=()=>{clearRow();scheduleDraft();};
+$('export').onclick=()=>{clearTimeout(timer);enqueue(async()=>{await saveDraft();const result=await api('export',request());
+  const blob=new Blob([result.csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=result.filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status(`Đã export ${result.rows} dòng. Bản gốc local: ${result.path}\nSHA256 ${result.sha256}`);
+}).catch(()=>{});};
+$('snapshot').onclick=()=>{$('command').parentElement.open=true;$('command').scrollIntoView({block:'center'});};
+document.addEventListener('keydown',event=>{
+  if(event.ctrlKey&&event.key==='Enter'){event.preventDefault();$('audit').requestSubmit();}
+  if(event.altKey){const key=event.key.toLowerCase(),map={'1':'box_id','2':'frame','3':'evidence'};
+    if(map[key]){event.preventDefault();$(map[key]).focus();}if(key==='n'){event.preventDefault();$('new').click();}if(key==='x'){event.preventDefault();$('export').click();}}
+});
+window.addEventListener('pagehide',()=>{if(!view||switching)return;const data=form();data._entry_id=editId;
+  cacheDraft();
+  fetch('/api/draft',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-Audit-Token':token},body:JSON.stringify(request({form:data}))}).catch(()=>{});
+});
+try {const previous=JSON.parse(localStorage.getItem('day24-audit-context'));if(previous)for(const key of ['part','round','turn'])$(key).value=previous[key];}catch{}
+enqueue(load).catch(()=>{});

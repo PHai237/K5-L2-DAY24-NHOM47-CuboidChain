@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="audit-token" content="__AUDIT_TOKEN__"><title>NHOM47 · Audit local</title><link rel="stylesheet" href="/audit.css"><script defer src="/audit.js"></script></head>
+<body><main><h1>Audit local · NHOM47</h1><p>Ghi bằng chứng sau khi kiểm trên CVAT. Cờ script chỉ gợi ý kiểm; mỗi lỗi cần người kiểm xác nhận.</p>
+<section class="grid"><label>Phần việc<select id="part"><option>L1</option><option>L2</option><option>L3</option><option>L4</option></select></label><label>Vòng<select id="round"><option>1</option><option>2</option></select></label><label>Lượt<select id="turn"><option value="2">2 · K1 kiểm bản T</option><option value="3">3 · K2 kiểm bản K1</option></select></label><button id="load" type="button">Mở lượt / tải lại</button></section>
+<p id="context" role="status"></p><p id="status" role="status" aria-live="polite"></p>
+<form id="audit"><section class="grid">
+<label>Người đang kiểm<select id="reviewer" required><option value="">Chọn tên của mình</option><option>HAI</option><option>DUONG</option><option>HUNG</option><option>HA</option></select></label>
+<label>Frame<select id="frame" required></select></label><label>Box ID trước lượt<input id="box_id" list="boxes" autocomplete="off"><datalist id="boxes"></datalist></label>
+<label>Class<select id="class" required><option value="">Chọn class</option><option>Car</option><option>Truck</option><option>Bus</option><option>Cyclist</option><option>Pedestrian</option></select></label>
+<label>Mã lỗi<select id="ma_loi" required><option value="">Chọn mã</option><option value="E1">E1 · Hướng</option><option value="E2">E2 · Đáy</option><option value="E3">E3 · Kích thước</option><option value="E4">E4 · Class</option><option value="E5">E5 · Thiếu vật</option><option value="E6">E6 · Thừa/trùng</option><option value="E7">E7 · Tâm</option><option value="E8">E8 · Thuộc tính</option></select></label>
+<label>Mức độ<select id="muc" required><option value="">Chọn mức</option><option value="nang">Nặng</option><option value="chinh">Chính</option><option value="nhe">Nhẹ</option></select></label>
+<label>Nguồn lỗi<select id="nguon_loi" required><option value="">Chọn nguồn</option><option value="T">T · tác giả</option><option value="K1">K1 · người kiểm 1 gây ra</option><option value="PL">PL · pre-label chưa sửa</option></select></label>
+<label>Đã sửa<select id="da_sua" required><option value="">Chọn</option><option value="co">Có</option><option value="khong">Không</option></select></label>
+<label>Rule ID<input id="rule_id" list="rules" required maxlength="120" placeholder="R-NHOM47-04"><datalist id="rules"></datalist></label>
+<label id="flag_field" hidden>Có bị script cờ (vòng 2)<select id="co_bi_script_co"><option value="">Chọn theo quan sát</option><option value="co">Có</option><option value="khong">Không</option></select></label>
+</section><label>Bằng chứng quan sát<textarea id="evidence" required maxlength="4000" rows="3" placeholder="View nào, vật/vị trí nào, sai lệch quan sát được; E5 mô tả vật chưa có hộp."></textarea></label>
+<label class="confirm"><input id="confirmed" type="checkbox" required> Tôi là người kiểm đúng lịch và đã trực tiếp xác nhận bằng chứng này.</label>
+<div class="actions"><button id="record" type="submit">Ghi lỗi · Ctrl+Enter</button><button id="new" type="button">Dòng mới · Alt+N</button><button id="export" type="button">Export CSV · Alt+X</button><button id="snapshot" type="button">Lệnh snapshot sau Save</button></div></form>
+<p>Alt+1: box ID · Alt+2: frame · Alt+3: bằng chứng. E5 chưa có hộp: để trống Box ID. Rule ID được ghép vào ghi_chu, không thêm cột CSV.</p>
+<details><summary>Lệnh snapshot</summary><pre id="command"></pre><p>Chạy lệnh trong terminal trên máy tác giả sau Save thật. Vòng 2 cần QC gate đã được duyệt. Giao diện audit không sửa hoặc export annotation.</p></details>
+<h2 id="count">Chưa có dòng</h2><div class="scroll"><table><thead><tr><th>Frame</th><th>Box</th><th>Lỗi</th><th>Mức</th><th>Bằng chứng</th><th></th></tr></thead><tbody id="entries"></tbody></table></div>
+<p>Nháp được lưu vào local/audit trên máy này; đóng trình duyệt rồi mở lại để tiếp tục. Export tạo file mới, không sửa audit tổng hoặc snapshot. K1/K2 ghi trên máy tác giả.</p></main></body></html>

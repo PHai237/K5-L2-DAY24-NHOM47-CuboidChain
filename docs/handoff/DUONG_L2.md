@@ -1,5 +1,7 @@
 # DUONG · L2 · NHOM47
 
+Luồng chạy nhanh Windows và form audit: [FAST_AUDIT](../FAST_AUDIT.md). Chạy `powershell -NoProfile -ExecutionPolicy Bypass -File .\member-ready.ps1`, chọn L2/DUONG trên máy Dương; tool tái dùng task/prediction/r0 đã có. Lịch/frame bên dưới giữ nguyên.
+
 Tác giả: **DUONG**, thực hiện trên CVAT local của chính mình. Vai phụ trách đề xuất: **Guideline owner**, chờ nhóm xác nhận. Guideline v0 còn là bản nháp; T1 cần nhóm gán thử hai frame và thống nhất.
 
 Sáu frame theo thứ tự phân bổ, không đổi hoặc lấy mẫu lại:

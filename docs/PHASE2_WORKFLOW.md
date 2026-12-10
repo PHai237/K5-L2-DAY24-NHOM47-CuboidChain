@@ -1,5 +1,7 @@
 # Phase 2 · NHOM47 · workflow hiện hành
 
+> Phase 2.1: dùng [entrypoint thành viên, snapshot nhanh và form audit local](FAST_AUDIT.md) để tái dùng trạng thái đã có. Các lệnh thủ công dưới đây vẫn hợp lệ cho lần đầu; không chạy lại inference L1 hoặc ghi đè r0.
+
 Lead cho phép tự phân bổ 24 frame và push lên fork Public ngày 10/12/2026. Phân bổ đã khóa tại [allocation](../ket-qua/allocation.md); SEED nhóm `NHOM47-DAY24-20261210`, không phải Coach cấp. Không lấy mẫu lại. Mỗi người dùng CVAT local trên máy của mình; K1/K2 đến máy tác giả. T1 vẫn cần hai frame thử và nhóm chốt guideline/vai phụ trách.
 
 ## Dựng môi trường trên máy thành viên

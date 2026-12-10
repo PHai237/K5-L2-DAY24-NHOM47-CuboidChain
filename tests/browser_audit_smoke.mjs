@@ -1,0 +1,83 @@
+// Synthetic UI smoke through Chrome DevTools; Node >=22, no npm dependencies.
+// Usage: node tests/browser_audit_smoke.mjs <python.exe> [chrome.exe]
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {once} from 'node:events';
+
+const python=process.argv[2],chrome=process.argv[3]||'C:/Program Files/Google/Chrome/Application/chrome.exe';
+if(!python)throw Error('Pass the Python executable path');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const profile=await mkdtemp(path.join(tmpdir(),'day24-SYNTHETIC-chrome-'));
+const fixture=spawn(python,['-X','utf8','tests/serve_audit_fixture.py'],{stdio:['ignore','pipe','inherit'],env:{...process.env,PYTHONUTF8:'1'}});
+let browser,ws,base,session;const pending=new Map();let sequence=0;
+const fixtureClosed=once(fixture,'close');
+function call(method,params={},sessionId){const id=++sequence;return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout '+method));},15000);
+  pending.set(id,{resolve:value=>{clearTimeout(timer);resolve(value);},reject:error=>{clearTimeout(timer);reject(error);}});
+  ws.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));
+});}
+async function evaluate(expression){const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},session);
+  if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
+async function waitFor(expression){for(let i=0;i<100;i++){if(await evaluate(expression))return;await sleep(100);}throw Error('UI timeout: '+expression);}
+async function set(id,value){await evaluate(`(()=>{const e=document.getElementById(${JSON.stringify(id)});e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));})()`);}
+async function click(id){await evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);}
+try{
+  base=await new Promise((resolve,reject)=>{let output='';fixture.stdout.on('data',d=>{output+=d;const m=output.match(/http:\/\/127\.0\.0\.1:\d+/);if(m)resolve(m[0]);});fixture.on('exit',c=>reject(Error('Fixture exited '+c)));setTimeout(()=>reject(Error('Fixture startup timeout')),15000).unref();});
+  browser=spawn(chrome,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-extensions','--remote-debugging-port=0','--remote-debugging-address=127.0.0.1',`--user-data-dir=${profile}`],{stdio:'ignore'});
+  let endpoint;for(let i=0;i<100;i++){try{const text=await readFile(path.join(profile,'DevToolsActivePort'),'utf8');const [port,route]=text.trim().split('\n');endpoint=`ws://127.0.0.1:${port}${route}`;break;}catch{await sleep(100);}}
+  if(!endpoint)throw Error('Chrome debugging port not ready');
+  ws=new WebSocket(endpoint);await once(ws,'open');
+  ws.addEventListener('message',event=>{const msg=JSON.parse(event.data);if(!msg.id)return;const request=pending.get(msg.id);if(!request)return;pending.delete(msg.id);msg.error?request.reject(Error(JSON.stringify(msg.error))):request.resolve(msg.result);});
+  ws.addEventListener('close',()=>{for(const request of pending.values())request.reject(Error('CDP closed'));pending.clear();});
+  await call('Browser.setDownloadBehavior',{behavior:'deny'}); // Never create a synthetic CSV in user's Downloads.
+  const target=await call('Target.createTarget',{url:base});session=(await call('Target.attachToTarget',{targetId:target.targetId,flatten:true})).sessionId;
+  await call('Runtime.enable',{},session);await call('Page.enable',{},session);
+  await waitFor(`document.getElementById('context')?.textContent.includes('K1: DUONG')`);
+  await set('part','L2');await waitFor(`document.getElementById('context').textContent.includes('K1: HUNG')`);
+  assert.equal(await evaluate(`document.getElementById('boxes').options[0].value`),'101');
+  await call('Input.dispatchKeyEvent',{type:'keyDown',modifiers:1,key:'1',code:'Digit1'},session);
+  await call('Input.dispatchKeyEvent',{type:'keyUp',modifiers:1,key:'1',code:'Digit1'},session);
+  assert.equal(await evaluate('document.activeElement.id'),'box_id');
+  for(const [key,value] of Object.entries({reviewer:'HUNG',frame:'s01f06',box_id:'101',ma_loi:'E2',muc:'chinh',nguon_loi:'T',da_sua:'co',rule_id:'R-SYNTHETIC-04',evidence:'SYNTHETIC: đáy cao 0,45 m ở Side.'}))await set(key,value);
+  await click('record');assert.equal(await evaluate(`document.querySelectorAll('#entries tr').length`),0);
+  await click('confirmed');await evaluate(`document.dispatchEvent(new KeyboardEvent('keydown',{ctrlKey:true,key:'Enter',bubbles:true}))`);
+  await waitFor(`document.querySelectorAll('#entries tr').length===1`);
+  assert.equal(await evaluate(`document.getElementById('confirmed').checked`),false);
+  console.log('PASS UI: correct reviewer/box lookup, human confirmation, Ctrl+Enter');
+  await evaluate(`(()=>{const original=window.fetch;window.fetch=(url,options)=>{if(url==='/api/context'){window.fetch=original;return Promise.resolve(new Response(JSON.stringify({error:'SYNTHETIC context failed'}),{status:400,headers:{'Content-Type':'application/json'}}));}return original(url,options);};})()`);
+  await set('part','L3');await waitFor(`document.getElementById('status').textContent.includes('SYNTHETIC context failed')`);
+  assert.equal(await evaluate(`document.getElementById('part').value`),'L2');
+  assert.equal(await evaluate(`document.querySelectorAll('#entries tr').length`),1);
+  console.log('PASS UI: failed context switch preserves correct part and existing rows');
+  await set('evidence','SYNTHETIC nháp cuối trước khi đóng — không phải lỗi đã xác nhận');
+  await call('Page.reload',{},session);
+  await waitFor(`document.getElementById('evidence')?.value.includes('nháp cuối trước khi đóng')`);
+  assert.equal(await evaluate(`document.querySelectorAll('#entries tr').length`),1);
+  console.log('PASS UI: last draft survives immediate reload, no extra audit row');
+  await evaluate(`document.querySelector('#entries button').click()`);
+  await set('evidence','SYNTHETIC sửa bằng chứng "Side", không thêm dòng trùng.');await click('confirmed');await click('record');
+  await waitFor(`document.querySelector('#entries tr')?.textContent.includes('sửa bằng chứng')`);
+  assert.equal(await evaluate(`document.querySelectorAll('#entries tr').length`),1);
+  await click('export');await waitFor(`document.getElementById('status').textContent.includes('Đã export 1 dòng')`);
+  console.log('PASS UI: edit one record and export UTF-8 official CSV');
+  await set('round','2');await waitFor(`document.getElementById('context').textContent.includes('vòng 2')`);
+  await set('turn','3');await waitFor(`document.getElementById('context').textContent.includes('K2: HUNG')`);
+  assert.equal(await evaluate(`document.getElementById('flag_field').hidden`),false);
+  for(const [key,value] of Object.entries({reviewer:'HUNG',frame:'s01f11',ma_loi:'E5',class:'Pedestrian',muc:'nang',nguon_loi:'PL',da_sua:'khong',rule_id:'R-SYNTHETIC-02',co_bi_script_co:'co',evidence:'SYNTHETIC vật chưa có hộp: vị trí x=10,y=2 ở Top.'}))await set(key,value);
+  await click('record');assert.equal(await evaluate(`document.querySelectorAll('#entries tr').length`),0);
+  await click('confirmed');await click('record');await waitFor(`document.querySelectorAll('#entries tr').length===1`);
+  assert.equal(await evaluate(`document.querySelector('#entries tr td:nth-child(2)').textContent`),'');
+  console.log('PASS UI: round 2 K2 + E5 empty ID, script flag never bypasses human confirmation');
+  console.log('BROWSER SYNTHETIC SMOKE PASS');
+}finally{
+  if(ws?.readyState===WebSocket.OPEN){try{await call('Browser.close');}catch{}ws.close();}
+  if(browser){await sleep(400);if(browser.exitCode===null)browser.kill();}
+  if(base){try{await fetch(base+'/__test_stop',{method:'POST'});}catch{}}
+  await Promise.race([fixtureClosed,sleep(5000)]);if(fixture.exitCode===null)fixture.kill();
+  assert.equal(path.dirname(path.resolve(profile)),path.resolve(tmpdir()));
+  assert.ok(path.basename(profile).startsWith('day24-SYNTHETIC-chrome-'));
+  for(let i=0;i<10;i++){try{await rm(profile,{recursive:true,force:true});break;}catch{await sleep(200);}}
+}
