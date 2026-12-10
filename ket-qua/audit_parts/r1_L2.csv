@@ -1,10 +1,7 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
-1,L2,s02f06,,Bus,DUONG,HUNG,2,E5,nang,khong,T,[Rule ID: R-NHOM47-02] Bus ở phía sau Box 32 chưa được label
+1,L2,s02f06,,Bus,DUONG,HUNG,2,E5,nang,khong,T,[Rule ID: R-NHOM47-02] Bus ở phía sau Box 74 chưa được label
 1,L2,s02f06,,Bus,DUONG,HUNG,2,E5,nang,khong,T,[Rule ID: R-NHOM47-02] Bus ở phía sau Box 44 chưa được label
-1,L2,s02f06,78,Car,DUONG,HUNG,2,E8,nhe,khong,T,[Rule ID: R-NHOM47-01] nên để thuộc tính là occluded
-1,L2,s02f06,80,Car,DUONG,HUNG,2,E8,nhe,khong,T,[Rule ID: R-NHOM47-01] nên để thuộc tính là occluded
 1,L2,s02f26,,Car,DUONG,HUNG,2,E5,chinh,khong,T,[Rule ID: R-NHOM47-02] thiếu label xe sau xe iD 45
-1,L2,s03f06,145,Truck,DUONG,HUNG,2,E8,nhe,khong,T,[Rule ID: R-NHOM47-01] Nên để thuộc tính occluded
 1,L2,s01f05,460,Truck,DUONG,HA,3,E8,nhe,co,T,"[Rule ID: R-NHOM47-01] xe tải phía sau hàng rào, chưa bật occluded"
 1,L2,s02f06,75,Car,DUONG,HA,3,E8,nhe,co,T,[Rule ID: R-NHOM47-01] xe phía bên kia đường bị che bởi dải phân cách
 1,L2,s02f06,81,Car,DUONG,HA,3,E8,nhe,co,T,[Rule ID: R-NHOM47-01] xe bị che bởi cây nhưng chưa gán occluded
