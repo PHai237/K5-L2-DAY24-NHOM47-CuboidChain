@@ -31,6 +31,10 @@ try{
  await call('Runtime.enable',{},session);await call('Page.enable',{},session);
  await wait(`document.getElementById('loading').textContent.startsWith('Sẵn sàng')`);
  assert.equal(await evaluate(`document.getElementById('box').value`),'101');
+ assert.ok(await evaluate(`document.getElementById('boxTitle').textContent.startsWith('QC01 · Car · CVAT frame 0')`));
+ assert.ok(await evaluate(`!document.getElementById('box').selectedOptions[0].textContent.includes('101')`));
+ assert.ok(await evaluate(`document.getElementById('queue').rows[0].cells[0].textContent==='QC01'`));
+ assert.ok(await evaluate(`document.getElementById('queue').rows[0].cells[2].textContent.includes('x 0.0, y 0.0')`));
  assert.equal(await evaluate(`document.getElementById('frame').options.length`),1);
  assert.ok(await evaluate(`document.getElementById('facts').textContent.includes('3 điểm trong hộp')`));
  assert.ok(await evaluate(`document.getElementById('reasons').textContent.includes('SYNTHETIC visual case')`));
@@ -41,6 +45,7 @@ try{
  assert.equal(await evaluate(`document.getElementById('review').value`),'question');
  assert.equal(await evaluate(`document.getElementById('note').value`),'SYNTHETIC ghi chú riêng, không phải audit');
  await set('version','r0');await wait(`document.getElementById('loading').textContent.startsWith('Sẵn sàng')`);
+ assert.ok(await evaluate(`document.getElementById('boxTitle').textContent.startsWith('R0-01')`));
  assert.equal(await evaluate(`document.getElementById('review').value`),'pending');
  assert.equal(await evaluate(`document.getElementById('cvat').hidden`),true);
  await set('filter','E3');assert.equal(await evaluate(`document.getElementById('box').options.length`),0);
