@@ -5,6 +5,8 @@
 <section class="grid"><label>Phần việc<select id="part"><option value="L1">L1 — Hải</option><option value="L2">L2 — Dương</option><option value="L3">L3 — Hùng</option><option value="L4">L4 — Hạ</option></select></label><label>Vòng<select id="round"><option>1</option><option>2</option></select></label><label>Lượt<select id="turn"><option value="2">2 · K1 kiểm bản T</option><option value="3">3 · K2 kiểm bản K1</option></select></label><button id="load" type="button">Mở lượt / tải lại</button></section>
 <p id="assignment"></p>
 <details><summary>Xem tên snapshot và thông tin kỹ thuật</summary><p id="context" role="status"></p></details><p id="status" role="status" aria-live="polite"></p>
+<section id="candidate_panel" class="help" hidden><h2>Gợi ý từ script — chờ người kiểm xác nhận</h2><p id="candidate_text"></p><p>Lượt kiểm có tham khảo script. Chỉ ghi audit sau khi trực tiếp xem hộp và mô tả bằng chứng. Không tự đánh dấu mọi cờ là lỗi.</p><button id="use_candidate" type="button">Nạp hộp này vào phiếu</button></section>
+<input id="candidate_source" type="hidden">
 <form id="audit"><fieldset><legend>1. Đang kiểm hộp nào?</legend><section class="grid">
 <label>Người đang kiểm<select id="reviewer" required><option value="">Chọn tên của mình</option><option value="HAI">Hải</option><option value="DUONG">Dương</option><option value="HUNG">Hùng</option><option value="HA">Hạ</option></select></label>
 <label>Frame VF<select id="frame" required></select></label>

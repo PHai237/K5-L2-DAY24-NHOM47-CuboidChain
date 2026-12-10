@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const fields = ['reviewer','frame','box_id','class','ma_loi','muc','nguon_loi','da_sua','rule_id','co_bi_script_co','evidence','object_number','object_url'];
+const fields = ['reviewer','frame','box_id','class','ma_loi','muc','nguon_loi','da_sua','rule_id','co_bi_script_co','evidence','object_number','object_url','candidate_source'];
 const names={HAI:'Hải',DUONG:'Dương',HUNG:'Hùng',HA:'Hạ'};
 const people=['HAI','DUONG','HUNG','HA'];
 function human(code){return names[code]||code;}
@@ -17,6 +17,22 @@ const errorHelp={
 function explainError(){$('error_help').textContent=errorHelp[$('ma_loi').value]||'Chọn mô tả lỗi để xem tiêu chí Day 24. Đối chiếu camera và các view trong CVAT trước khi kết luận.';}
 const token = document.querySelector('meta[name="audit-token"]').content;
 let view = null, active = null, editId = null, timer = null, chain = Promise.resolve(), switching = false;
+let candidate=null;
+function readCandidate(){
+  const value=new URLSearchParams(location.hash.slice(1)).get('candidate');
+  candidate=value?JSON.parse(value):null;
+  if(candidate&&(!['L1','L2','L3','L4'].includes(candidate.part)||![1,2].includes(candidate.round)||![2,3].includes(candidate.turn)))throw Error('Sai lượt của gợi ý.');
+  return candidate;
+}
+function showCandidate(){
+  $('candidate_panel').hidden=true;
+  if(!candidate||!view)return;
+  const c=view.context,b=(c.boxes||[]).find(b=>b.frame===candidate.frame&&b.id===candidate.box_id);
+  if(c.part!==candidate.part||c.round!==candidate.round||Number(c.turn)!==candidate.turn||c.snapshot_sha256!==candidate.snapshot_sha256||!b||b.class!==candidate.cls||!/^E[1-8]$/.test(candidate.code)||candidate.source!=='checks_starter.py')throw Error('Gợi ý không khớp snapshot/lượt hiện tại; không nạp.');
+  if(new URL(candidate.object_url).searchParams.get('serverID')!==candidate.box_id)throw Error('Link gợi ý trỏ sai hộp; không nạp.');
+  $('candidate_text').textContent=`CVAT frame ${candidate.frame_index} (${candidate.frame}) · ${candidate.cls} · ${candidate.code}: ${candidate.reason}`;
+  $('candidate_panel').hidden=false;
+}
 function cacheKey(){return 'day24-audit-draft-'+view.context.key;}
 function cacheDraft(){if(view&&!switching)localStorage.setItem(cacheKey(),JSON.stringify({draft:{...form(),_entry_id:editId},snapshot:view.context.snapshot_sha256,dirty:true}));}
 function status(message, error=false) { $('status').textContent=message; $('status').className=error?'error':''; }
@@ -85,7 +101,7 @@ async function load() {
     $('assignment').textContent=`Đang kiểm ${c.part} — bài của ${human(c.author)} | K1: ${human(k1)} | K2: ${human(k2)} | Người kiểm lượt này: ${human(c.reviewer)}`;
     $('record').disabled=c.boxes===null;$('snapshot').disabled=c.boxes===null;
     $('command').textContent=`& .venv/Scripts/python.exe -X utf8 prep/snapshot_quick.py --part ${c.part} --round ${c.round} --role ${c.role} --operator ${c.reviewer} --saved`;
-    renderEntries();status(c.boxes===null?`Chờ ${c.snapshot}. Không dùng r0 hoặc K2 thay bản trước lượt.`:'Sẵn sàng. Chọn tên người đang kiểm và xác nhận từng bằng chứng.',c.boxes===null);
+    renderEntries();showCandidate();status(c.boxes===null?`Chờ ${c.snapshot}. Không dùng r0 hoặc K2 thay bản trước lượt.`:'Sẵn sàng. Chọn tên người đang kiểm và xác nhận từng bằng chứng.',c.boxes===null);
   } catch(error) {if(active)for(const key of ['part','round','turn'])$(key).value=active[key];throw error;
   } finally {switching=false;}
 }
@@ -94,6 +110,12 @@ function clearRow() {
   editId=null;fill(keep);$('record').textContent='Ghi lỗi · Ctrl+Enter';$('object_number').focus();
 }
 $('load').onclick=()=>enqueue(load).catch(()=>{});
+$('use_candidate').onclick=()=>{try{
+  showCandidate();if(!candidate)throw Error('Chưa có gợi ý.');
+  if(editId||$('evidence').value||$('box_id').value||$('ma_loi').value)throw Error('Phiếu đang có nội dung. Ghi xong dòng hiện tại rồi bấm Dòng mới trước khi nạp gợi ý khác.');
+  fill({reviewer:view.context.reviewer,frame:candidate.frame,class:candidate.cls,ma_loi:candidate.code,object_url:candidate.object_url,candidate_source:'checks_starter.py'});
+  resolveObject();scheduleDraft();$('evidence').focus();status('Đã nạp gợi ý. Tự xem hộp, nhập số Objects và bằng chứng; chọn mức/nguồn/đã sửa, rồi xác nhận.');
+}catch(error){status(error.message,true);}};
 for(const id of ['part','round','turn']) $(id).onchange=()=>enqueue(load).catch(()=>{});
 $('audit').addEventListener('input',scheduleDraft);
 $('frame').addEventListener('change',()=>{for(const id of ['box_id','object_number','object_url'])$(id).value='';$('open_object').hidden=true;boxOptions();});
@@ -102,6 +124,8 @@ $('object_url').addEventListener('input',()=>{$('box_id').value='';$('open_objec
 $('box_id').addEventListener('input',()=>{const b=(view?.context.boxes||[]).find(b=>b.frame===$('frame').value&&b.id===$('box_id').value);if(b)$('class').value=b.class;});
 $('ma_loi').addEventListener('change',()=>{explainError();if($('ma_loi').value==='E5'){for(const id of ['box_id','object_number','object_url'])$(id).value='';$('open_object').hidden=true;status('E5: mô tả vật/vị trí và bằng chứng; không tạo ID giả cho vật chưa có hộp.');}});
 $('audit').onsubmit=event=>{event.preventDefault();clearTimeout(timer);try{if($('object_url').value)resolveObject();else if($('ma_loi').value!=='E5'&&!editId)throw Error('Dán Copy object URL để đối chiếu hộp trước khi ghi. Không nhập số Objects vào mã nguồn.');}catch(error){status(error.message,true);return;}const data=form(),id=editId;
+  const originTag='[Gợi ý script: checks_starter.py; người kiểm xác nhận trực tiếp] ';
+  if(data.candidate_source==='checks_starter.py'&&!data.evidence.startsWith(originTag))data.evidence=originTag+data.evidence;
   enqueue(async()=>{view=await api('record',request({form:data,entry_id:id,snapshot_sha256:view.context.snapshot_sha256}));localStorage.removeItem(cacheKey());renderEntries();clearRow();await saveDraft();status('Đã ghi bằng chứng. Tiếp tục hộp tiếp theo.');}).catch(()=>{});
 };
 $('new').onclick=()=>{clearRow();scheduleDraft();};
@@ -121,4 +145,6 @@ window.addEventListener('pagehide',()=>{if(!view||switching)return;const data=fo
   fetch('/api/draft',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-Audit-Token':token},body:JSON.stringify(request({form:data}))}).catch(()=>{});
 });
 try {const previous=JSON.parse(localStorage.getItem('day24-audit-context'));if(previous)for(const key of ['part','round','turn'])$(key).value=previous[key];}catch{}
+try{readCandidate();if(candidate)for(const key of ['part','round','turn'])$(key).value=candidate[key];}catch(error){status(error.message,true);candidate=null;}
+window.addEventListener('hashchange',()=>enqueue(async()=>{readCandidate();if(candidate){for(const key of ['part','round','turn'])$(key).value=candidate[key];await load();}else $('candidate_panel').hidden=true;}).catch(()=>{}));
 enqueue(load).catch(()=>{});

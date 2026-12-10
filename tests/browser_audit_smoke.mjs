@@ -93,6 +93,28 @@ try{
   await click('confirmed');await click('record');await waitFor(`document.querySelectorAll('#entries tr').length===1`);
   assert.equal(await evaluate(`document.querySelector('#entries tr td:nth-child(2)').textContent`),'Chưa có hộp (E5)');
   console.log('PASS UI: round 2 K2 + E5 empty ID, script flag never bypasses human confirmation');
+  await set('part','L1');await set('round','1');await set('turn','2');
+  await waitFor(`document.getElementById('context').textContent.includes('L1 · vòng 1 · K1: DUONG')`);
+  await evaluate(`(()=>{const b=view.context.boxes[0];window.syntheticCandidate={part:'L1',round:1,turn:2,snapshot_sha256:view.context.snapshot_sha256,frame:b.frame,frame_index:0,box_id:b.id,cls:b.class,code:'E2',source:'checks_starter.py',reason:'SYNTHETIC ground estimate; needs direct observation',object_url:'http://localhost:8080/tasks/1/jobs/1?frame=0&type=shape&serverID='+b.id};location.hash='candidate='+encodeURIComponent(JSON.stringify(window.syntheticCandidate));})()`);
+  await waitFor(`!document.getElementById('candidate_panel').hidden`);
+  await click('use_candidate');
+  assert.equal(await evaluate(`document.getElementById('reviewer').value`),'DUONG');
+  assert.equal(await evaluate(`document.getElementById('confirmed').checked`),false);
+  assert.equal(await evaluate(`document.getElementById('evidence').value`),'');
+  assert.equal(await evaluate(`document.getElementById('muc').value`),'');
+  assert.equal(await evaluate(`document.querySelectorAll('#entries tr').length`),0);
+  await set('evidence','SYNTHETIC direct Side observation, not an automatic finding');
+  await click('use_candidate');
+  assert.ok(await evaluate(`document.getElementById('status').textContent.includes('Phiếu đang có nội dung')`));
+  for(const [key,value] of Object.entries({object_number:'42',muc:'chinh',nguon_loi:'T',da_sua:'khong',rule_id:'R-SYNTHETIC-04'}))await set(key,value);
+  await click('confirmed');await click('record');
+  await waitFor(`document.querySelectorAll('#entries tr').length===1`);
+  assert.ok(await evaluate(`document.querySelector('#entries tr').textContent.includes('Gợi ý script: checks_starter.py')`));
+  await evaluate(`location.hash='candidate='+encodeURIComponent(JSON.stringify({...window.syntheticCandidate,snapshot_sha256:'STALE'}))`);
+  await waitFor(`document.getElementById('status').textContent.includes('không khớp snapshot')`);
+  assert.equal(await evaluate(`document.getElementById('candidate_panel').hidden`),true);
+  assert.equal(await evaluate(`document.querySelectorAll('#entries tr').length`),1);
+  console.log('PASS UI: explicit candidate loading, no auto evidence/confirmation, preserve draft, provenance and stale-hash rejection');
   console.log('BROWSER SYNTHETIC SMOKE PASS');
 }finally{
   if(ws?.readyState===WebSocket.OPEN){try{await call('Browser.close');}catch{}ws.close();}
