@@ -1,0 +1,5 @@
+# Evidence hashes refer to exact bytes; Windows core.autocrlf must not change them.
+ket-qua/frames.txt -text
+ket-qua/schedule.csv -text
+ket-qua/schedule_r2.csv -text
+ket-qua/snapshots/*.csv -text

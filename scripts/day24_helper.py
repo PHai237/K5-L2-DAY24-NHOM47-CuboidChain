@@ -1,6 +1,6 @@
 """Day 24 local orchestration. Official scripts remain authoritative.
 
-No frame selection, model download, task replacement, annotation review or publication.
+No model download, task replacement, annotation review or publication.
 Run with the Day 24 venv and PYTHONUTF8=1 (see docs/PHASE0_WORKFLOW.md).
 """
 import argparse
@@ -150,7 +150,7 @@ def cmd_session(a):
     if a.members != MEMBERS:
         raise ValueError("Nhóm được Lead xác nhận theo thứ tự HAI DUONG HUNG HA")
     if not a.seed.strip() or a.seed.strip().upper() == "PENDING":
-        raise ValueError("Cần SEED thật do Coach cấp")
+        raise ValueError("Cần SEED đã xác nhận, kèm nguồn Coach hoặc nhóm")
     targets = [OUT / "schedule.csv", OUT / "schedule_r2.csv", LOCAL / "session_manifest.json"]
     if any(p.exists() for p in targets) or any((OUT / "snapshots").glob("*.csv")):
         raise ValueError("Phiên/lịch/snapshot đã tồn tại; không tự thay phiên")
@@ -166,7 +166,8 @@ def cmd_session(a):
             exclusive(OUT / filename, payload)
     frames = a.frames.read_text(encoding="utf-8-sig").split()
     manifest = dict(team="NHOM47", level="L2", members=a.members, seed=a.seed,
-                    coach_assignment_confirmed=True,
+                    coach_assignment_confirmed=not getattr(a, "group_allocated", False),
+                    allocation_source="group" if getattr(a, "group_allocated", False) else "coach",
                     frames_sha256=hashlib.sha256(("\n".join(frames) + "\n").encode()).hexdigest(),
                     schedule_sha256={p.name: digest(p) for p in targets[:2]})
     exclusive(LOCAL / "session_manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
@@ -467,7 +468,9 @@ def main():
     a.add_argument("--frames", required=True, type=Path)
     a.add_argument("--seed", required=True)
     a.add_argument("--members", nargs=4, required=True)
-    a.add_argument("--coach-assigned", required=True, action="store_true")
+    source = a.add_mutually_exclusive_group(required=True)
+    source.add_argument("--coach-assigned", action="store_true")
+    source.add_argument("--group-allocated", action="store_true", help="Lead cho phép nhóm tự phân bổ; SEED không phải Coach cấp")
     a.set_defaults(fn=cmd_session)
     a = subs.add_parser("data-check")
     a.add_argument("--data", type=Path, required=True)
