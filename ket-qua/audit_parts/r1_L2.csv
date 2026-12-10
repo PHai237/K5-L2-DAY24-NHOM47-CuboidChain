@@ -1,0 +1,7 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L2,s02f06,,Bus,DUONG,HUNG,2,E5,nang,khong,T,[Rule ID: R-NHOM47-02] Bus ở phía sau Box 32 chưa được label
+1,L2,s02f06,,Bus,DUONG,HUNG,2,E5,nang,khong,T,[Rule ID: R-NHOM47-02] Bus ở phía sau Box 44 chưa được label
+1,L2,s02f06,78,Car,DUONG,HUNG,2,E8,nhe,khong,T,[Rule ID: R-NHOM47-01] nên để thuộc tính là occluded
+1,L2,s02f06,80,Car,DUONG,HUNG,2,E8,nhe,khong,T,[Rule ID: R-NHOM47-01] nên để thuộc tính là occluded
+1,L2,s02f26,,Car,DUONG,HUNG,2,E5,chinh,khong,T,[Rule ID: R-NHOM47-02] thiếu label xe sau xe iD 45
+1,L2,s03f06,145,Truck,DUONG,HUNG,2,E8,nhe,khong,T,[Rule ID: R-NHOM47-01] Nên để thuộc tính occluded
