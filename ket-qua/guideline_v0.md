@@ -1,14 +1,20 @@
-# Guideline v0 · NHOM47 · BẢN NHÁP T1
+# Guideline v0 · NHOM47 · Chuẩn Day 14
 
-**Chờ nhóm xác nhận và gán thử hai frame trong phân bổ nhóm đã khóa; T1 CHƯA hoàn thành.** DUONG phụ trách theo đề xuất. Nguồn: [guideline Day 14](https://github.com/VinUni-AI20k/K5-L23-Day14-PointPillars-Prelabel/blob/main/docs/GUIDELINE.md) (tra nhanh Day 13), Day 24 mục 4 và 8.1. Phạm vi ban đầu: tâm ≤50 m ngang; Car/Truck/Bus/Pedestrian/Cyclist; Shape; mét/radian, VF x trái/y sau/z lên, yaw từ +x ngược chiều kim đồng hồ.
+**Nhóm áp dụng guideline Day 14; T1 hoàn thành theo xác nhận Lead ngày 10/12/2026.** Hải thao tác gán thử s05f40 và s01f47 trên task riêng; cả nhóm cùng bàn bạc và áp dụng guideline.
 
-| Rule ID | Căn nhãn theo Day 13/14 và thao tác kiểm | Phân loại lỗi Day 24 (không phải mức sai số để căn hộp) |
+Phạm vi: tâm vật ≤50 m theo mặt phẳng ngang; đúng 5 class Car, Truck, Bus, Pedestrian, Cyclist. Mỗi vật một cuboid **Shape**, đứng thẳng; đơn vị mét/radian, VF x trái/y sau/z lên. Xem Top/Side/Front và camera trước khi Save.
+
+| Rule ID | Căn nhãn / xử lý ca mơ hồ | Mã lỗi Day 24 |
 | --- | --- | --- |
-| R-NHOM47-01 · Occlusion | Bật `occluded` khi bị vật khác che một phần; hộp bao cả phần suy luận được. Đối chiếu camera và ba view. Không dùng tỷ lệ 15–20% làm ngưỡng bật thuộc tính. | E8 nhẹ nếu thuộc tính sai. |
-| R-NHOM47-02 · Thưa điểm | Quan sát khoảng 15–20% thể tích thì vẽ; ít hơn chỉ vẽ nếu camera rõ/hình dạng đủ suy luận. Thiếu bằng chứng ghi `UNCERTAIN_SCOPE`/`LOW_VISIBILITY`, báo Coach; không kết luận ma chỉ vì ít điểm. | E5 nếu thiếu vật đủ điều kiện: nặng khi ≤30 m, chính khi >30–50 m. E6 cần xác minh không có vật thật; cờ số điểm chỉ gợi ý kiểm. |
-| R-NHOM47-03 · Hướng đầu | Vạch đỏ +X theo hướng di chuyển; vật đứng yên theo đầu xe, người đứng theo hướng mặt. Top để căn, camera xác nhận đầu/đuôi. PCA chỉ là trục modulo 180°. | E1 chính khi lệch >30° đến 90°; nặng khi >90°. Đây là ngưỡng phân loại lỗi, không phải mục tiêu căn lệch 30°. |
-| R-NHOM47-04 · Đáy | Căn đáy chạm đường, không nổi/chìm; xem Side/Front và điểm nền, kiểm camera. Không chủ động để hở tới 0,30 m. | E2 chính khi lệch đáy >0,30 m. |
-| R-NHOM47-05 · Car/Truck | Car: xe chủ yếu chở người, gồm van/minivan chở người. Truck: bán tải, van chở hàng, xe tải/chuyên dụng; rơ-moóc vẽ riêng. Không rõ công năng ghi `UNCERTAIN_CLASS`, hỏi Coach. | E4 chính cho Car↔Truck; Pedestrian↔Cyclist nặng. Không suy lớp chỉ từ score model. |
-| R-NHOM47-06 · Độ khít | Bao trọn vật/phần suy luận, sáu mặt sát điểm. Căn sai số Car/Truck/Bus ±5%, Pedestrian/Cyclist ±10% trên ba view; Bảng 4.3 chỉ tham chiếu, không ép mọi xe về kích thước mẫu. | E3 chính khi lệch kích thước >15% hoặc ngoài khoảng Bảng 4.3 theo đề; ngưỡng này khác mức căn nhãn. E7 quan sát lệch cụm điểm (dấu hiệu >0,30 m); chấm Gold dùng IoU [0,50;0,70). |
+| R-NHOM47-01 | **Occlusion:** bật `occluded` khi bị vật khác che một phần; hộp bao cả phần suy luận được. Không dùng tỷ lệ 15–20% làm ngưỡng bật thuộc tính. | E8: sai thuộc tính, nhẹ. |
+| R-NHOM47-02 | **Thưa điểm:** thấy khoảng 15–20% thể tích thì vẽ; ít hơn chỉ vẽ khi camera/hình dạng đủ cơ sở suy luận. Không đủ cơ sở thì bỏ qua và ghi báo cáo. Ít điểm không chứng minh hộp ma. | E5: thiếu vật đủ điều kiện, nặng khi ≤30 m, chính khi >30–50 m. E6: phải xác minh không có vật thật. |
+| R-NHOM47-03 | **Hướng đầu:** vạch đỏ +X theo hướng di chuyển; vật đứng yên theo đầu xe/hướng mặt. Camera xác nhận đầu–đuôi; PCA chỉ cho trục modulo 180°. | E1: lệch >30° đến 90° là chính; >90° là nặng. Không căn hộp với mục tiêu cho phép lệch 30°. |
+| R-NHOM47-04 | **Đáy:** chạm đường, không nổi/chìm; căn bằng Side/Front, điểm nền và camera. Không chủ động để hở 0,30 m. | E2: lệch đáy >0,30 m, chính. |
+| R-NHOM47-05 | **Lớp:** xe chở người/van chở người → Car; bán tải/van hàng/xe tải → Truck; rơ-moóc riêng. Người dắt xe → Pedestrian; người lái hoặc ngồi xe hai bánh → Cyclist, bao cả người và xe. Xe hai bánh đỗ không người: không vẽ. | E4: Car↔Truck chính; Pedestrian↔Cyclist nặng. Bus gồm minibus chở khách. Chưa rõ công năng thì ghi nghi vấn, không đoán từ score. |
+| R-NHOM47-06 | **Độ khít:** bao vật/phần suy luận, gồm gương/thùng, sáu mặt sát điểm. Căn Car/Truck/Bus ±5%, Pedestrian/Cyclist ±10% trên ba view; Bảng 4.3 chỉ tham chiếu. | E3: lệch kích thước >15% hoặc ngoài khoảng tham chiếu theo đề. E7: xem lệch cụm điểm; chấm Gold dùng IoU [0,50;0,70). |
 
-Nhóm cần chốt tiêu chí ca mơ hồ/câu chữ trên, không tự thêm mã E9/E10. Hai frame thử, bất đồng, người chốt và thời điểm: **PENDING**. Chỉ áp dụng thay đổi sau v0 qua CR được Coach duyệt. Bản nháp giới hạn một trang khi trình bày.
+Tiêu chí căn nhãn Day 13/14 khác ngưỡng phân loại lỗi Day 24. Giữ E1–E8; chưa thêm mã riêng. Ca thiếu bằng chứng ghi loại nghi vấn, frame và quan sát, không tự kết luận lỗi.
+
+Ghi nhận gán thử và xác nhận của Lead: `t1_record.md`. Ca cụ thể và ý kiến riêng chưa được cung cấp thì không tự điền. Thay đổi vòng 2 ghi riêng theo CR.
+
+Nguồn chuẩn: https://github.com/VinUni-AI20k/K5-L23-Day14-PointPillars-Prelabel/blob/main/docs/GUIDELINE.md . E1–E8 và mức lỗi theo Day 24 mục 8.1; không dùng ngưỡng lỗi thay tiêu chí căn nhãn.

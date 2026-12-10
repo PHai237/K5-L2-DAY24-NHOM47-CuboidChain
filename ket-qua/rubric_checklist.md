@@ -1,6 +1,6 @@
 # Checklist rubric · NHOM47
 
-Tất cả ô chưa đánh dấu là PENDING. Phase 2 mới hoàn thành phân bổ và pre-label L1, chưa chứng minh thực hành hoàn tất. Tổng rubric 100 điểm.
+Tất cả ô chưa đánh dấu là PENDING. Đã có phân bổ, pre-label L1, xác nhận T1 và snapshot T của L1; các lượt kiểm và hồ sơ toàn nhóm chưa hoàn tất. Tổng rubric 100 điểm.
 
 | Mục | Điểm | Bằng chứng cần đủ |
 | --- | ---: | --- |
@@ -16,7 +16,7 @@ Tất cả ô chưa đánh dấu là PENDING. Phase 2 mới hoàn thành phân b
 - [x] Lead cho phép nhóm tự chọn 24/300; SEED nhóm, thuật toán và hash đã khóa trong allocation.md (không phải Coach cấp).
 - [ ] Bốn máy tác giả / SDK/API/data/PointPillars đã kiểm; task 3D đúng 6 frame và camera mở được.
 - [ ] TEAM và session chốt vai; lịch hai vòng do session.py sinh, vòng 2 chỉ đổi K1/K2.
-- [ ] T1: năm chủ đề guideline; E1–E8; tối đa hai mã riêng chốt ở T1; thử hai frame được cấp.
+- [x] T1: năm chủ đề guideline, E1–E8, không thêm mã riêng; Lead xác nhận nhóm gán thử hai frame đã chọn, Hải thao tác và cả nhóm bàn bạc. Xem t1_record.md.
 - [ ] T2: chung config PointPillars được chọn theo đề; r0 bất biến của từng L.
 - [ ] T3: r1 T/K1/K2 đủ mọi L; Save/export ngay mỗi lượt, audit ngay; K1/K2 kiểm trực tiếp trên máy tác giả.
 - [ ] T4: ≥6 luật có căn cứ audit; không chọn chỉ theo synthetic; tối đa 3 ví dụ đúng/2 nhầm có thật, thiếu thì ghi thật.

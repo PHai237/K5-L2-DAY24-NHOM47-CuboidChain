@@ -1,6 +1,6 @@
 # Session · NHOM47 · L2
 
-Đã khóa phân bổ. Guideline v0 chưa chốt, chưa gán thử hai frame; T1 và các snapshot lượt T/K1/K2 chưa chốt.
+Đã khóa phân bổ. T1 hoàn thành theo xác nhận Lead ngày 10/12/2026: Hải thao tác gán thử hai frame, cả nhóm cùng bàn bạc và áp dụng guideline Day 14. Các snapshot lượt chính thức được ghi theo thời điểm export thực tế.
 
 | Mục | Giá trị / bằng chứng |
 | --- | --- |
@@ -15,19 +15,22 @@
 | Revision code Day14 | `d86c24f47036ef0d261c02e0b45ce086ce37c525` |
 | Revision upstream PointPillars | `620e6b0d07e4cb37b7b0114f26b934e8be92a0ba` |
 | AI | Coach cho phép synthetic theo xác nhận Lead; không gửi VF cho AI ngoài |
-| Hai frame thử / thống nhất guideline / T1 | PENDING |
+| Chuẩn căn nhãn | Guideline Day 14, Lead xác nhận nhóm áp dụng ngày 10/12/2026; tóm tắt Rule ID trong guideline_v0.md |
+| Hai frame thử / T1 | Task 89 / Job 78, s01f47 và s05f40; Lead xác nhận hoàn thành, xem [t1_record.md](t1_record.md) |
 | CR phút 145 / guideline v1 / luật chính thức | PENDING; thay đổi phải được Coach duyệt |
 | Deadline Coach/LMS | Mốc riêng PENDING; mặc định SUBMISSION.md là 23:59 UTC+7 ngày lab nếu Coach không thông báo khác |
 
 | Phần việc | Tác giả / máy | Sáu frame đúng thứ tự | Task / r0 |
 | --- | --- | --- | --- |
-| L1 | HAI / máy Hải | s05f05 s05f43 s04f17 s01f48 s03f02 s02f04 | Task 88, Job 77; [r0_L1.csv](snapshots/r0_L1.csv), 166 cuboid |
+| L1 | HAI / máy Hải | s05f05 s05f43 s04f17 s01f48 s03f02 s02f04 | Task 88, Job 77; [r0_L1.csv](snapshots/r0_L1.csv), 166 cuboid; [r1_L1_T.csv](snapshots/r1_L1_T.csv), 93 cuboid |
 | L2 | DUONG / máy tác giả | s01f05 s02f06 s03f41 s01f46 s02f26 s03f06 | PENDING |
 | L3 | HUNG / máy tác giả | s03f24 s01f57 s03f37 s04f29 s04f26 s05f03 | PENDING |
 | L4 | HA / máy tác giả | s04f55 s01f08 s05f42 s05f10 s04f18 s02f55 | PENDING |
 
 [Lịch vòng 1](schedule.csv) và [lịch dự kiến vòng 2](schedule_r2.csv) do session.py chính thức sinh. Giữ T và frame, đổi K1/K2 ở vòng 2. Vai phụ trách xem TEAM.md, còn chờ nhóm xác nhận. Không tạo task L2–L4 trên máy Hải.
 
-Khóa v1 / QC5 / frame sweep / Decision / Gold: PENDING. Không có snapshot T/K1/K2 hoặc kết quả nghiệm thu trước khi thành viên thực hiện thật.
+L1 đã xuất snapshot T chính thức đầu tiên lúc **18:11:21 ngày 10/12/2026 (UTC+7)**, sau khi tác giả xác nhận Save. SHA256 `55a9d214db6f11f958dff4120de888d89dca839cfb083f5a79bed53c8e293dc4`. Đủ sáu frame, 93 cuboid Shape; validation export đạt. Lượt kế tiếp: DUONG kiểm K1 trên máy Hải, sau đó HUNG kiểm K2. K1/K2 chưa thực hiện thì không tạo snapshot hoặc audit thay người kiểm.
+
+Khóa v1 / QC5 / frame sweep / Decision / Gold: PENDING. Validation export chỉ kiểm cấu trúc, không phải xác nhận nhãn đúng hoặc nghiệm thu toàn bộ phần việc.
 
 Job L1 local: http://localhost:8080/tasks/88/jobs/77. r0 SHA256 `7104c3d19687d125eb9be0159fe05c6a7bc97171dd363720937f8da6756dc20d`; prediction/import/export = 166/166/166. [Báo cáo pre-label](prelabel_L1_report.md). Các task L2–L4 chờ tạo trên máy tương ứng; không tạo trên máy Hải.
