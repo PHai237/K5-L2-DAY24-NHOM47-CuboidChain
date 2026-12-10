@@ -29,7 +29,9 @@
 
 [Lịch vòng 1](schedule.csv) và [lịch dự kiến vòng 2](schedule_r2.csv) do session.py chính thức sinh. Giữ T và frame, đổi K1/K2 ở vòng 2. Vai phụ trách xem TEAM.md, còn chờ nhóm xác nhận. Không tạo task L2–L4 trên máy Hải.
 
-L1 đã xuất snapshot T chính thức đầu tiên lúc **18:11:21 ngày 10/12/2026 (UTC+7)**, sau khi tác giả xác nhận Save. SHA256 `55a9d214db6f11f958dff4120de888d89dca839cfb083f5a79bed53c8e293dc4`. Đủ sáu frame, 93 cuboid Shape; validation export đạt. Lượt kế tiếp: DUONG kiểm K1 trên máy Hải, sau đó HUNG kiểm K2. K1/K2 chưa thực hiện thì không tạo snapshot hoặc audit thay người kiểm.
+L1 xuất bản T đầu tiên ngày 10/12/2026, receipt UTC `2026-12-10T09:11:20.948744+00:00` (16:11:20 UTC+7), sau khi tác giả xác nhận Save. Bản này được giữ nguyên tại [lịch sử T](snapshot_history/r1_L1_T_20261210T091120Z.csv), SHA256 `55a9d214db6f11f958dff4120de888d89dca839cfb083f5a79bed53c8e293dc4`.
+
+Trước K1, Lead xác nhận dùng bản tác giả đã bổ sung chỉnh sửa và Save làm đầu vào: [r1_L1_T.csv](snapshots/r1_L1_T.csv), xuất bằng script chính thức lúc `2026-12-10T10:17:17.723185+00:00` theo receipt (17:17:17 UTC+7), SHA256 `03666526f2f5174e070d6facaa9fc15837b5227e8389d512c9191256298d5508`. Đủ sáu frame và 93 cuboid Shape; sáu hộp thay đổi, không thêm/xóa hộp. [Manifest lịch sử](snapshot_history/L1_T_revisions.json) nối bản cũ và bản hiện hành. Đây là thay đổi của tác giả trước K1, không phải audit của người kiểm. Lượt kế tiếp: DUONG kiểm K1 trên máy Hải, sau đó HUNG kiểm K2. K1/K2 chưa thực hiện thì không tạo snapshot hoặc audit thay người kiểm.
 
 Khóa v1 / QC5 / frame sweep / Decision / Gold: PENDING. Validation export chỉ kiểm cấu trúc, không phải xác nhận nhãn đúng hoặc nghiệm thu toàn bộ phần việc.
 

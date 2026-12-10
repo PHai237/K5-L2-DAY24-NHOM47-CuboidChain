@@ -31,6 +31,8 @@ Mở **nguyên URL có phần sau dấu `#`** được terminal in ra; giữ ter
 
 Cách kiểm nhanh:
 
+Giao diện dùng ký hiệu QC01… cho các hộp có cờ của bản hiện tại, R0-01… cho r0. Đây là ký hiệu của viewer, không phải số Objects trong CVAT. Ký hiệu giữ nguyên khi đổi bộ lọc; ID nguồn vẫn dùng bên trong link chọn đúng shape. Hộp được chọn có viền và vòng tròn vàng trên Top/Toàn cảnh, kèm lớp và tọa độ x/y trong bảng. Bấm “Mở và chọn hộp trong CVAT” rồi đọc số Objects tại CVAT; không đoán số Objects từ thứ tự API. Camera gốc chưa có overlay cuboid.
+
 1. Chọn **Hiện tại → frame → hộp có cờ**. Đối chiếu Top/Side, số điểm, đáy và ước lượng mặt đất, kích thước và lý do gắn cờ. **J/K** chuyển hộp, **[/]** chuyển frame. Có thể chọn tất cả hộp hoặc E-code riêng.
 2. Dùng link **Mở đúng hộp trong CVAT**, xác nhận bằng mắt và đối chiếu camera. Công cụ không tự đề xuất xóa/sửa. Ground heuristic có thể sai ở dốc/occlusion; ít điểm không chứng minh hộp ma. PCA không xác định đầu/đuôi 180°.
 3. Rà **toàn cảnh đủ sáu frame**, bao gồm các hộp không có cờ. Mặc định ±50 m; dùng **Toàn bộ LiDAR**, kéo và zoom để xem vùng khác. Chồng r0 nét đứt chỉ là tham khảo lịch sử, không chứng minh vật bị xóa là đúng/sai. Tắt mặt đất là bộ lọc hiển thị cố định z < −1,35 m, không phải phân đoạn ground; giữ hiện mặt đất khi rà E5.
