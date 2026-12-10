@@ -4,6 +4,17 @@ const fields = ['reviewer','frame','box_id','class','ma_loi','muc','nguon_loi','
 const names={HAI:'Hải',DUONG:'Dương',HUNG:'Hùng',HA:'Hạ'};
 const people=['HAI','DUONG','HUNG','HA'];
 function human(code){return names[code]||code;}
+const errorHelp={
+ E1:'Xem camera để xác định đầu–đuôi. Day 24: lệch hướng trên 30° đến 90° là lỗi chính; trên 90° là lỗi nặng. Không xác định đầu xe chỉ từ PCA.',
+ E2:'Xem Side/Front và mặt đường thực tế. Day 24: đáy nổi hoặc chìm quá 0,30 m là lỗi chính. Số đo mặt đất của script chỉ là gợi ý.',
+ E3:'Đối chiếu vật ở nhiều view: dài/rộng/cao lệch trên 15% hoặc ngoài khoảng tham chiếu theo đề là E3 chính. Căn nhãn theo guideline Day 14 của nhóm; không sửa hộp chỉ để vừa khoảng của checker.',
+ E4:'So camera và công năng xe. Car ↔ Truck: lỗi chính; Pedestrian ↔ Cyclist: lỗi nặng. Ghi lớp cũ và lớp đúng trong mô tả.',
+ E5:'Vật đủ bằng chứng trong phạm vi 50 m nhưng chưa có hộp. Khoảng cách ≤30 m: nặng; trên 30–50 m: chính. Để trống số Objects/link và mô tả vị trí vật.',
+ E6:'Xác minh hộp không có vật thật hoặc hai hộp cùng một vật. Ít điểm riêng lẻ chưa chứng minh hộp ma, nhất là khi bị che khuất. Mức chính.',
+ E7:'Xem Top: tâm lệch rõ khỏi vật/cụm điểm; lệch trên 0,30 m là dấu hiệu cần xem. Mức chính. Không coi dấu hiệu này là phép chấm Gold.',
+ E8:'Đối chiếu thuộc tính occluded với guideline nhóm đã chốt: bị vật khác che một phần thì bật. Không lấy tỷ lệ điểm ít làm ngưỡng bật occluded. Mức nhẹ.'
+};
+function explainError(){$('error_help').textContent=errorHelp[$('ma_loi').value]||'Chọn mô tả lỗi để xem tiêu chí Day 24. Đối chiếu camera và các view trong CVAT trước khi kết luận.';}
 const token = document.querySelector('meta[name="audit-token"]').content;
 let view = null, active = null, editId = null, timer = null, chain = Promise.resolve(), switching = false;
 function cacheKey(){return 'day24-audit-draft-'+view.context.key;}
@@ -22,7 +33,7 @@ function boxOptions() {
     const option=document.createElement('option'); option.value=b.id; option.label=b.class; $('boxes').append(option);
   }
 }
-function fill(data={}) { for(const k of fields) $(k).value=data[k]||''; $('confirmed').checked=false; $('open_object').hidden=true; boxOptions(); }
+function fill(data={}) { for(const k of fields) $(k).value=data[k]||''; $('confirmed').checked=false; $('open_object').hidden=true; boxOptions(); explainError(); }
 function resolveObject(){
   if(!view||view.context.boxes===null)throw Error('Chưa có snapshot trước lượt kiểm.');
   const u=new URL($('object_url').value.trim());
@@ -67,7 +78,8 @@ async function load() {
     fill(draft);if(!$('frame').value)$('frame').value=c.frames[0];boxOptions();editId=draft._entry_id||null;
     $('record').textContent=editId?'Lưu sửa · Ctrl+Enter':'Ghi lỗi · Ctrl+Enter';
     $('flag_field').hidden=c.round!==2;$('co_bi_script_co').required=c.round===2;
-    $('rules').replaceChildren();for(const id of c.rule_ids){const o=document.createElement('option');o.value=id;$('rules').append(o);}
+    const ruleNames={'R-NHOM47-01':'Che khuất','R-NHOM47-02':'Thưa điểm / thiếu vật','R-NHOM47-03':'Hướng đầu','R-NHOM47-04':'Đáy chạm đường','R-NHOM47-05':'Phân loại vật','R-NHOM47-06':'Độ khít / kích thước / tâm'};
+    $('rules').replaceChildren();for(const id of c.rule_ids){const o=document.createElement('option');o.value=id;o.label=ruleNames[id]||id;$('rules').append(o);}
     $('context').textContent=`${c.part} · vòng ${c.round} · ${c.role}: ${c.reviewer} · máy tác giả ${c.author} · nguồn ${c.snapshot} (${c.boxes===null?'CHƯA CÓ':c.boxes.length+' hộp'}). Sau Save: ${c.next_snapshot}`;
     const authorIndex=people.indexOf(c.author),k1=people[(authorIndex+(c.round===1?1:2))%4],k2=people[(authorIndex+(c.round===1?2:1))%4];
     $('assignment').textContent=`Đang kiểm ${c.part} — bài của ${human(c.author)} | K1: ${human(k1)} | K2: ${human(k2)} | Người kiểm lượt này: ${human(c.reviewer)}`;
@@ -88,7 +100,7 @@ $('frame').addEventListener('change',()=>{for(const id of ['box_id','object_numb
 $('resolve_object').onclick=()=>{try{resolveObject();scheduleDraft();status('Đã chọn đúng hộp từ link; tiếp tục ghi bằng chứng.');}catch(error){$('box_id').value='';$('open_object').hidden=true;status(error.message,true);}};
 $('object_url').addEventListener('input',()=>{$('box_id').value='';$('open_object').hidden=true;});
 $('box_id').addEventListener('input',()=>{const b=(view?.context.boxes||[]).find(b=>b.frame===$('frame').value&&b.id===$('box_id').value);if(b)$('class').value=b.class;});
-$('ma_loi').addEventListener('change',()=>{if($('ma_loi').value==='E5'){for(const id of ['box_id','object_number','object_url'])$(id).value='';$('open_object').hidden=true;status('E5: mô tả vật/vị trí và bằng chứng; không tạo ID giả cho vật chưa có hộp.');}});
+$('ma_loi').addEventListener('change',()=>{explainError();if($('ma_loi').value==='E5'){for(const id of ['box_id','object_number','object_url'])$(id).value='';$('open_object').hidden=true;status('E5: mô tả vật/vị trí và bằng chứng; không tạo ID giả cho vật chưa có hộp.');}});
 $('audit').onsubmit=event=>{event.preventDefault();clearTimeout(timer);try{if($('object_url').value)resolveObject();else if($('ma_loi').value!=='E5'&&!editId)throw Error('Dán Copy object URL để đối chiếu hộp trước khi ghi. Không nhập số Objects vào mã nguồn.');}catch(error){status(error.message,true);return;}const data=form(),id=editId;
   enqueue(async()=>{view=await api('record',request({form:data,entry_id:id,snapshot_sha256:view.context.snapshot_sha256}));localStorage.removeItem(cacheKey());renderEntries();clearRow();await saveDraft();status('Đã ghi bằng chứng. Tiếp tục hộp tiếp theo.');}).catch(()=>{});
 };

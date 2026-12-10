@@ -39,6 +39,7 @@ try{
   assert.equal(await evaluate(`document.querySelector('#part option[value="L1"]').textContent`),'L1 — Hải');
   assert.ok(await evaluate(`document.getElementById('assignment').textContent.includes('K1: Dương | K2: Hùng')`));
   assert.equal(await evaluate(`document.getElementById('box_id').type`),'hidden');
+  assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('legend'),e=>e.textContent)`),['1. Đang kiểm hộp nào?','2. Hộp sai ở đâu?','3. Đã xử lý thế nào?']);
   await set('part','L2');await waitFor(`document.getElementById('context').textContent.includes('K1: HUNG')`);
   assert.equal(await evaluate(`document.getElementById('boxes').options[0].value`),'101');
   await call('Input.dispatchKeyEvent',{type:'keyDown',modifiers:1,key:'1',code:'Digit1'},session);
@@ -52,6 +53,8 @@ try{
   for(const [key,value] of Object.entries({reviewer:'HUNG',frame:'s01f06',object_number:'48',object_url:'http://localhost:8080/tasks/2/jobs/2?frame=0&type=shape&serverID=101',ma_loi:'E2',muc:'chinh',nguon_loi:'T',da_sua:'co',rule_id:'R-SYNTHETIC-04',evidence:'SYNTHETIC: đáy cao 0,45 m ở Side.'}))await set(key,value);
   await click('resolve_object');
   assert.equal(await evaluate(`document.getElementById('box_id').value`),'101');
+  assert.ok(await evaluate(`document.getElementById('error_help').textContent.includes('0,30 m')`));
+  assert.equal(await evaluate(`document.getElementById('muc').value`),'chinh');
   assert.equal(await evaluate(`document.getElementById('object_number').value`),'48');
   assert.equal(await evaluate(`document.getElementById('open_object').textContent`),'Mở Objects #48 trong CVAT');
   assert.ok(await evaluate(`document.getElementById('open_object').href.endsWith('serverID=101')`));
@@ -85,6 +88,7 @@ try{
   assert.ok(await evaluate(`document.getElementById('assignment').textContent.includes('K1: Hạ | K2: Hùng')`));
   assert.equal(await evaluate(`document.getElementById('flag_field').hidden`),false);
   for(const [key,value] of Object.entries({reviewer:'HUNG',frame:'s01f11',ma_loi:'E5',class:'Pedestrian',muc:'nang',nguon_loi:'PL',da_sua:'khong',rule_id:'R-SYNTHETIC-02',co_bi_script_co:'co',evidence:'SYNTHETIC vật chưa có hộp: vị trí x=10,y=2 ở Top.'}))await set(key,value);
+  assert.ok(await evaluate(`document.getElementById('error_help').textContent.includes('≤30 m')`));
   await click('record');assert.equal(await evaluate(`document.querySelectorAll('#entries tr').length`),0);
   await click('confirmed');await click('record');await waitFor(`document.querySelectorAll('#entries tr').length===1`);
   assert.equal(await evaluate(`document.querySelector('#entries tr td:nth-child(2)').textContent`),'Chưa có hộp (E5)');
