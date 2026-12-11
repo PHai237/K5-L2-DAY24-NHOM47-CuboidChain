@@ -4,11 +4,11 @@
 
 Đã nhận thêm **`r2_L2_T.csv` của Dương từ PR #8**, 71 hộp, đủ sáu frame, hash khớp bản trong commit nguồn `0c6ca13413621254ec7d2704e21cf01f60104579`. CSV hiện tại của Hùng/Hạ đã nhận qua hai ZIP trong Downloads và gom vào thư mục local; hai bản khớp nguyên byte r1 K2 đã nộp, không tạo thêm snapshot trùng trong hồ sơ public.
 
-**L1 đã chốt `r2_L1_T.csv`: 92 hộp/sáu frame**, xuất bằng script chính thức sau khi Hải Save và gate chấp nhận quyết định tác giả. Receipt công khai chỉ chứa metadata/hash tại `review_records/r2_L1_T_export.json`; chi tiết cờ và quyết định giữ nằm local. Chưa tạo K1/K2 hoặc nghiệm thu QC5 cho nhãn mới.
+**L1 đã chốt r2 T/K1/K2: 92 hộp/sáu frame mỗi bản**, cùng SHA256 `8191e17ee67ff9e51d54037a6b6047e02e56958b728eef07743d4485f75e5b68`. Lead xác nhận Hùng kiểm K1, Dương kiểm K2, không phát hiện lỗi, không đổi nhãn và đồng ý giữ tám cờ. Gate từng lượt đã xử lý đủ tám cờ. Hai snapshot được xuất sau khi cả hai lượt kết thúc; không có capture K1 tại thời điểm kiểm, trạng thái K1 không đổi dựa trên xác nhận Lead. Receipt từng lượt giữ thời điểm xuất thực tế và nguồn xác nhận; chi tiết cờ nằm local. QC5 cho nhãn mới chưa nghiệm thu.
 
 | Máy tác giả | Phần việc | Đã có trong repo / máy Hải | Nguồn vòng 2 hiện được biết |
 | --- | --- | --- | --- |
-| HAI | L1 | r0, r1 T/K1/K2; r2_T 92 hộp/sáu frame và receipt đã đối chiếu | Đã chốt T vòng 2; tiếp theo HUNG K1 → DUONG K2 trên máy Hải |
+| HAI | L1 | r0, r1 T/K1/K2; r2 T/K1/K2 cùng 92 hộp/sáu frame và receipt đã đối chiếu | HUNG K1 và DUONG K2 hoàn tất theo xác nhận Lead; chờ QC5 trên bản cuối |
 | DUONG | L2 | r0, r1 T/K1/K2; r2_T 71 hộp, audit r1 | Đã nhận r2_T qua PR #8; chưa nhận r2_K1/K2. Lịch vòng 2: DUONG → HA → HUNG |
 | HUNG | L3 | r0, r1 T/K1/K2; ZIP current 92 hộp kèm manifest đã gom local | ZIP ghi rõ thiếu r2_T/K1/K2; current khớp r1_K2, chưa phải ba lượt vòng 2 |
 | HA | L4 | r0, r1 T/K1/K2; ZIP current 75 hộp kèm manifest đã gom local | ZIP ghi rõ thiếu r2_T/K1/K2; current khớp r1_K2, chưa phải ba lượt vòng 2 |
@@ -22,6 +22,6 @@ Nguồn mới đã kiểm: `current_L3_20261211T144613416.zip` và `handoff_L4_2
 | L3 current · khớp r1_K2 | 92 | `746cc718134996cfb9965f0fa71ef37f7472a924c7b7779fdb2a9a583bbaa1c0` |
 | L4 current · khớp r1_K2 | 75 | `0ebfa410d4a77fd0c083d590e61d4b453666e3cdd1eff5ed56da787e61ae477b` |
 
-Hiện đã nhận **2/12 snapshot vòng 2**, còn 10 file chưa có nguồn chia sẻ hợp lệ. Đây là tình trạng file nhận được, không tự kết luận thành viên chưa kiểm. Gate của L2 được Dương mô tả trong PR; receipt gate riêng chưa đính kèm nên không ghi là máy Hải đã chạy gate thay Dương.
+Hiện đã nhận **4/12 snapshot vòng 2**, còn 8 file chưa có nguồn chia sẻ hợp lệ. Đây là tình trạng file nhận được, không tự kết luận thành viên chưa kiểm. Gate của L2 được Dương mô tả trong PR; receipt gate riêng chưa đính kèm nên không ghi là máy Hải đã chạy gate thay Dương.
 
 Khi thành viên push hoặc cung cấp thư mục/file qua nguồn truy cập được, tiếp tục gom đúng phần việc: kiểm tên, schema, frame, class, ID, hash và provenance từng lượt; nhận audit/gate thực tế đi kèm. Không cần thành viên gán lại nhãn chỉ để chuyển file. Không giả lập 12 snapshot từ r1, không ghi lùi thời gian xuất và không sửa audit gốc đang được Lead giữ nguyên.

@@ -1,0 +1,30 @@
+{
+  "part": "L1",
+  "round": 2,
+  "confirmation_source": "Lead HAI in chat",
+  "recorded_utc": "2026-12-11T08:47:33.914869+00:00",
+  "human_reviews": {
+    "K1": "HUNG",
+    "K2": "DUONG"
+  },
+  "errors_reported": 0,
+  "no_annotation_changes_or_reverts_in_either_review": true,
+  "both_reviewers_inspected_and_kept_all_eight_flags": true,
+  "review_times_as_reported": {
+    "K1": "approximately 10 minutes before initial Lead confirmation",
+    "K2": "approximately 3 minutes before initial Lead confirmation"
+  },
+  "delayed_exports": true,
+  "intermediate_K1_capture_at_review_time_available": false,
+  "provenance": "K1 unchanged state relies on Lead confirmation; current API captures verify final saved labels against T.",
+  "role": "K2",
+  "reviewer": "DUONG",
+  "snapshot": "r2_L1_K2.csv",
+  "sha256": "8191e17ee67ff9e51d54037a6b6047e02e56958b728eef07743d4485f75e5b68",
+  "cuboids": 92,
+  "frames": 6,
+  "export_utc": "2026-12-11T08:48:37.005212+00:00",
+  "checker_flags": 8,
+  "kept_flags": 8,
+  "qc5": "PENDING_CONFIRMATION_FOR_FINAL_R2_HASH"
+}
