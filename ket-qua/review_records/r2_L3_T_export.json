@@ -1,0 +1,40 @@
+{
+  "part": "L3",
+  "stage": "r2_T",
+  "author": "HUNG",
+  "reviewer": "HUNG",
+  "task": 43,
+  "job": 43,
+  "snapshot": "r2_L3_T.csv",
+  "sha256": "746cc718134996cfb9965f0fa71ef37f7472a924c7b7779fdb2a9a583bbaa1c0",
+  "cuboids": 92,
+  "frame_count": 6,
+  "per_frame": {
+    "s01f57": 25,
+    "s03f24": 10,
+    "s03f37": 6,
+    "s04f26": 21,
+    "s04f29": 16,
+    "s05f03": 14
+  },
+  "per_class": {
+    "Bus": 4,
+    "Car": 74,
+    "Cyclist": 11,
+    "Pedestrian": 2,
+    "Truck": 1
+  },
+  "export_utc": "2026-12-11T20:05:54.319840+00:00",
+  "review_completion_time": "unknown",
+  "review_confirmation_source": "HUNG directly confirmed in active chat that he checked four flags and kept all four",
+  "official_exporter": "scripts/export_snapshot.py via scripts/day24_helper.py and prep/snapshot_quick.py",
+  "checks": "ket-qua/checks.py",
+  "checks_sha256": "c9ab12914007f6720e0a020e62d53af0efbb01c46b5890a64b24ed47b1fd3307",
+  "gate": "ACCEPTED_WITH_REVIEWER_DECISIONS",
+  "gate_flags_total": 4,
+  "gate_flags_kept_with_reason": 4,
+  "late_export": true,
+  "labels_between_reviews": "owner confirmed unchanged and saved",
+  "intermediate_capture_at_review_time_available": false,
+  "provenance_limit": "Late current-state exports have matching hashes; historical review-time states were not independently captured."
+}
