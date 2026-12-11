@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visual QC local</title><link rel="stylesheet" href="/qc.css"></head>
+<body><header><strong>Visual QC · local · tác giả</strong><span id="loading">Đang tải…</span></header>
+<p class="notice">Cờ script cần người kiểm xác nhận. Không phải audit, không tự sửa nhãn. Giữ riêng khỏi K1/K2 trước lượt kiểm độc lập. Dữ liệu chỉ đọc từ máy này.</p>
+<section id="summary"></section>
+<nav><label>Phiên bản <select id="version"><option value="current">Hiện tại</option><option value="r0">r0 (lịch sử)</option></select></label>
+<button id="prevFrame">← Frame</button><label>Frame <select id="frame"></select></label><button id="nextFrame">Frame →</button>
+<label>Bộ lọc <select id="filter"><option value="flagged">Hộp có cờ</option><option value="all">Tất cả hộp</option><option value="E2">E2</option><option value="E3">E3</option><option value="E6">E6</option></select></label>
+<button id="prevBox">← Hộp</button><label>Hộp <select id="box"></select></label><button id="nextBox">Hộp →</button></nav>
+<p class="help">J/K: hộp trước/sau · [/]: frame trước/sau · lăn chuột: phóng to · kéo: di chuyển · click hộp ở toàn cảnh để chọn. QC01… là ký hiệu trong trang này, không phải số Objects của CVAT. Hộp đang chọn có viền và vòng tròn vàng trong Top/Toàn cảnh. Bấm “Mở và chọn hộp trong CVAT”, rồi xem số Objects ngay trong CVAT; không cần tìm ID lớn. Trục Top: +x sang phải, +y lên trên; camera bên dưới chưa có hộp chồng lên.</p>
+<section id="detail"><h2 id="boxTitle">Chọn hộp</h2><div id="facts"></div><ul id="reasons"></ul><a id="cvat" target="_blank" rel="noreferrer">Mở và chọn hộp trong CVAT</a></section>
+<div class="pair"><section><h2>Top · hướng +X của hộp có mũi tên</h2><canvas id="top" width="640" height="440"></canvas></section><section><h2>Side · dọc trục hộp</h2><canvas id="side" width="640" height="440"></canvas></section></div>
+<section><div class="row"><h2>Toàn cảnh · rà E5 bằng mắt</h2><button id="resetView">Phạm vi ±50 m</button><button id="fullView">Toàn bộ LiDAR</button><label><input type="checkbox" id="ground" checked>Hiện cả mặt đất</label><label><input type="checkbox" id="compare">Chồng r0 nét đứt</label></div>
+<p id="frameInfo"></p><canvas id="overview" width="1200" height="680"></canvas><p class="help">Mặc định ±50 m. “Toàn bộ LiDAR” mở rộng đến các điểm hữu hạn; phóng to từng vùng và đối chiếu camera. Không có cờ không chứng minh hết E5.</p></section>
+<section><div class="row"><h2>Camera cùng timestamp · đối chiếu che khuất / thiếu vật</h2><select id="camera"></select><button id="showCamera">Hiện camera</button><button id="hideCamera">Ẩn để tiết kiệm RAM</button></div><p>Camera gốc, chưa chiếu cuboid; không suy hướng đầu xe từ PCA.</p><img id="cameraImage" alt="Chọn Hiện camera để tải đúng một ảnh" hidden></section>
+<section><h2>Ghi nhớ riêng của Hải</h2><p>Chỉ lưu trên trình duyệt theo hash snapshot; không tạo audit hay xác nhận lỗi tự động.</p><label>Hộp đã chọn <select id="review"><option value="pending">Chưa xem</option><option value="seen">Đã xem</option><option value="question">Cần xem lại</option></select></label>
+<label>Frame <select id="sweep"><option value="pending">Chưa quét E5</option><option value="seen">Đã quét bằng mắt</option><option value="question">Còn phân vân</option></select></label><textarea id="note" rows="3" placeholder="Bằng chứng / điều còn phân vân (bản nháp riêng)"></textarea></section>
+<section><h2>Danh sách cờ của frame đang chọn</h2><table><thead><tr><th>Ký hiệu QC</th><th>Class</th><th>Vị trí Top</th><th>Điểm trong hộp</th><th>Cờ</th></tr></thead><tbody id="queue"></tbody></table></section>
+<script src="/qc.js"></script></body></html>

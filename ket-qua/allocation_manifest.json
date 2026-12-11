@@ -1,0 +1,60 @@
+{
+  "team": "NHOM47",
+  "level": "L2",
+  "members": [
+    "HAI",
+    "DUONG",
+    "HUNG",
+    "HA"
+  ],
+  "seed": "NHOM47-DAY24-20261210",
+  "coach_assignment_confirmed": false,
+  "allocation_source": "group",
+  "frames_sha256": "aca897ef43811ff30c5b7abeb3b0d35e910a37270fafb201f86f6739a6323a0b",
+  "schedule_sha256": {
+    "schedule.csv": "eb5ddf0f48d849b325f486e436969832b4c01fe930b77c9f8ff7cd8a4d450a2a",
+    "schedule_r2.csv": "1adf254182d4310d29a2010597f33d7e477c7ff9d60c131a010596b4d5955f19"
+  },
+  "algorithm": "sha256-rank-v1: sort by SHA256(UTF8(seed + LF + frame)), tie by frame; take first 24",
+  "utc": "2026-12-10T04:38:38.079460+00:00",
+  "authorization": "Lead Phase 2: group may randomly allocate 24 frames; seed chosen by group, not Coach",
+  "candidate_count": 300,
+  "candidate_pool_sha256": "e09f7f54f1a934d6d1fca085f57f688cfac4f7f4a2a5c87e3ad376bc96e9020a",
+  "frames": [
+    "s05f05",
+    "s05f43",
+    "s04f17",
+    "s01f48",
+    "s03f02",
+    "s02f04",
+    "s01f05",
+    "s02f06",
+    "s03f41",
+    "s01f46",
+    "s02f26",
+    "s03f06",
+    "s03f24",
+    "s01f57",
+    "s03f37",
+    "s04f29",
+    "s04f26",
+    "s05f03",
+    "s04f55",
+    "s01f08",
+    "s05f42",
+    "s05f10",
+    "s04f18",
+    "s02f55"
+  ],
+  "dataset_revision": {
+    "source": "Data-VF.zip already present locally; Lead authorizes this revision in Phase 2",
+    "archive_sha256": "d480cecea787435bc5abd904ae653447d811ff64b68bd637f72555d52410ca6f",
+    "files_count": 2405,
+    "file_manifest_sha256": "6899d93572395901232a034bd0e44de03e1a8e0ec9a75d7ca7391b8ea4abfaf1",
+    "manifest_algorithm": "SHA256 UTF8 sorted relative POSIX path + TAB + SHA256(file bytes) + LF",
+    "bins": 300,
+    "camera_images": 2100,
+    "calibration_entries": 35,
+    "coach_revision_confirmation": "PENDING"
+  }
+}

@@ -1,0 +1,3 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L4,s04f55,7496,Car,HA,HAI,2,E1,nhe,co,T,[Rule ID: R-NHOM47-04] quan sát thấy hơi lệch
+1,L4,s05f10,7520,Car,HA,HAI,2,E1,nhe,co,T,[Rule ID: R-NHOM47-04] hơi lệch 1 chút

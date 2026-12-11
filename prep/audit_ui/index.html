@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="audit-token" content="__AUDIT_TOKEN__"><title>NHOM47 · Audit local</title><link rel="stylesheet" href="/audit.css"><script defer src="/audit.js"></script></head>
+<body><main><h1>Phiếu kiểm nhãn · NHOM47</h1><p>Kiểm trong CVAT, ghi từng lỗi tại đây. Không cần đọc file CSV. Hộp đúng thì chuyển tiếp, không tạo dòng lỗi.</p>
+<p><strong>Phần việc: L1 — Hải · L2 — Dương · L3 — Hùng · L4 — Hạ.</strong> Kiểm trên máy tác giả.</p>
+<section class="grid"><label>Phần việc<select id="part"><option value="L1">L1 — Hải</option><option value="L2">L2 — Dương</option><option value="L3">L3 — Hùng</option><option value="L4">L4 — Hạ</option></select></label><label>Vòng<select id="round"><option>1</option><option>2</option></select></label><label>Lượt<select id="turn"><option value="2">2 · K1 kiểm bản T</option><option value="3">3 · K2 kiểm bản K1</option></select></label><button id="load" type="button">Mở lượt / tải lại</button></section>
+<p id="assignment"></p>
+<details><summary>Xem tên snapshot và thông tin kỹ thuật</summary><p id="context" role="status"></p></details><p id="status" role="status" aria-live="polite"></p>
+<section id="candidate_panel" class="help" hidden><h2>Gợi ý từ script — chờ người kiểm xác nhận</h2><p id="candidate_text"></p><p>Lượt kiểm có tham khảo script. Chỉ ghi audit sau khi trực tiếp xem hộp và mô tả bằng chứng. Không tự đánh dấu mọi cờ là lỗi.</p><button id="use_candidate" type="button">Nạp hộp này vào phiếu</button></section>
+<input id="candidate_source" type="hidden">
+<form id="audit"><fieldset><legend>1. Đang kiểm hộp nào?</legend><section class="grid">
+<label>Người đang kiểm<select id="reviewer" required><option value="">Chọn tên của mình</option><option value="HAI">Hải</option><option value="DUONG">Dương</option><option value="HUNG">Hùng</option><option value="HA">Hạ</option></select></label>
+<label>Frame VF<select id="frame" required></select></label>
+<label>Số Objects trong CVAT<input id="object_number" type="number" min="1" step="1" placeholder="Ví dụ: 48" autocomplete="off"></label>
+<input id="box_id" type="hidden"><datalist id="boxes" hidden></datalist>
+<label>Link hộp từ CVAT<input id="object_url" type="url" placeholder="Dán Copy object URL của hộp đang chọn" autocomplete="off"></label>
+<button id="resolve_object" type="button">Chọn hộp từ link CVAT</button>
+<a id="open_object" target="_blank" rel="noreferrer" hidden>Mở hộp đã chọn trong CVAT</a>
+<p id="object_hint">Chọn hộp trong CVAT → menu ⋮ → Copy object URL → dán link ở đây. Nhập số nhỏ đang thấy trong Objects; không nhập ID lớn. Công cụ lấy mã nguồn từ link để xuất đúng CSV, không tự suy số Objects.</p>
+<label>Loại vật trong bản trước kiểm<select id="class" required><option value="">Chọn loại vật</option><option>Car</option><option>Truck</option><option>Bus</option><option>Cyclist</option><option>Pedestrian</option></select></label>
+</section><p class="help">Thiếu vật chưa có hộp? Chọn E5 ở bước 2, rồi chọn frame và loại vật; để trống số Objects và link.</p></fieldset>
+<fieldset><legend>2. Hộp sai ở đâu?</legend><section class="grid">
+<label>Chọn mô tả phù hợp<select id="ma_loi" required><option value="">Chọn chỗ sai đã nhìn thấy</option><option value="E1">Hướng hộp / đầu xe sai · E1</option><option value="E2">Đáy hộp lơ lửng hoặc chìm · E2</option><option value="E3">Hộp quá dài, rộng, cao hoặc quá nhỏ · E3</option><option value="E4">Gán sai loại vật · E4</option><option value="E5">Có vật nhưng thiếu hộp · E5</option><option value="E6">Hộp thừa hoặc trùng cùng vật · E6</option><option value="E7">Tâm hộp bị lệch khỏi vật · E7</option><option value="E8">Thuộc tính sai · E8</option></select></label>
+<label>Mức độ<select id="muc" required><option value="">Chọn mức</option><option value="nang">Nặng</option><option value="chinh">Chính</option><option value="nhe">Nhẹ</option></select></label>
+<label>Quy tắc guideline liên quan<input id="rule_id" list="rules" required maxlength="120" placeholder="Chọn quy tắc nhóm đã chốt"><datalist id="rules"></datalist></label>
+</section><p id="error_help" class="help" aria-live="polite">Chọn mô tả lỗi để xem tiêu chí Day 24. Đối chiếu camera và các view trong CVAT trước khi kết luận.</p>
+<label>Viết ngắn: nhìn ở view nào, thấy sai gì?<textarea id="evidence" required maxlength="4000" rows="3" placeholder="Ví dụ minh họa, không phải kết quả thật: Ở Side, đáy hộp cao hơn mặt đường khoảng 0,4 m. Đã hạ đáy và xem lại camera."></textarea></label></fieldset>
+<fieldset><legend>3. Đã xử lý thế nào?</legend><section class="grid">
+<label>Lỗi đến từ đâu?<select id="nguon_loi" required><option value="">Chọn theo bằng chứng</option><option value="T">Tác giả gán nhãn · T</option><option value="K1">Người kiểm K1 gây ra · K1</option><option value="PL">Có từ pre-label và chưa sửa · PL</option></select></label>
+<label>Đã sửa lỗi này trong CVAT chưa?<select id="da_sua" required><option value="">Chọn tình trạng thật</option><option value="co">Đã sửa</option><option value="khong">Chưa sửa</option></select></label>
+<label id="flag_field" hidden>Có bị script cờ (vòng 2)<select id="co_bi_script_co"><option value="">Chọn theo quan sát</option><option value="co">Có</option><option value="khong">Không</option></select></label>
+</section><p class="help">Chưa đủ bằng chứng về nguồn lỗi thì cần phân xử, không đoán từ tên lượt kiểm.</p>
+<label class="confirm"><input id="confirmed" type="checkbox" required> Tôi là người kiểm đúng lịch và đã trực tiếp xác nhận bằng chứng này.</label>
+<div class="actions"><button id="record" type="submit">Ghi lỗi · Ctrl+Enter</button><button id="new" type="button">Dòng mới · Alt+N</button><button id="export" type="button">Tải phiếu CSV · Alt+X</button><button id="snapshot" type="button">Kết thúc lượt: xem lệnh xuất snapshot</button></div></fieldset></form>
+<p>Alt+1: số Objects · Alt+2: frame · Alt+3: bằng chứng. E5 chưa có hộp: để trống số Objects và link hộp. Rule ID được ghép vào ghi_chu, không thêm cột CSV.</p>
+<details><summary>Lệnh snapshot</summary><pre id="command"></pre><p>Chạy lệnh trong terminal trên máy tác giả sau Save thật. Vòng 2 cần QC gate đã được duyệt. Giao diện audit không sửa hoặc export annotation.</p></details>
+<h2 id="count">Chưa có dòng</h2><div class="scroll"><table><thead><tr><th>Frame</th><th>Box</th><th>Lỗi</th><th>Mức</th><th>Bằng chứng</th><th></th></tr></thead><tbody id="entries"></tbody></table></div>
+<p>Nháp được lưu vào local/audit trên máy này; đóng trình duyệt rồi mở lại để tiếp tục. Export tạo file mới, không sửa audit tổng hoặc snapshot. K1/K2 ghi trên máy tác giả.</p></main></body></html>

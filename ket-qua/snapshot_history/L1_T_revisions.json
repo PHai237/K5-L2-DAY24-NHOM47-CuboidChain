@@ -1,0 +1,55 @@
+{
+  "part": "L1",
+  "round": 1,
+  "stage": "T",
+  "author": "HAI",
+  "history": [
+    {
+      "path": "snapshot_history/r1_L1_T_20261210T091120Z.csv",
+      "sha256": "55a9d214db6f11f958dff4120de888d89dca839cfb083f5a79bed53c8e293dc4",
+      "cuboids": 93,
+      "exported_utc": "2026-12-10T09:11:20.948744+00:00"
+    },
+    {
+      "path": "snapshot_history/r1_L1_T_20261210T101717Z.csv",
+      "sha256": "03666526f2f5174e070d6facaa9fc15837b5227e8389d512c9191256298d5508",
+      "cuboids": 93,
+      "exported_utc": "2026-12-10T10:17:17.723185+00:00"
+    }
+  ],
+  "active": {
+    "path": "snapshots/r1_L1_T.csv",
+    "sha256": "5f28866f9aedc9dfe2673a7178de64c4020ee29d8684572a7de9f1eb0a0320ee",
+    "cuboids": 92,
+    "export_receipt_utc": "2026-12-10T17:08:26.647280+00:00"
+  },
+  "previous_revision_record": {
+    "part": "L1",
+    "round": 1,
+    "stage": "T",
+    "author": "HAI",
+    "reviewer_next": "DUONG",
+    "reason": "Lead confirmed latest saved author labels as K1 input before review; previous export retained unchanged.",
+    "confirmed_at": "2026-12-10T10:20:24.936071+00:00",
+    "previous": {
+      "path": "snapshot_history/r1_L1_T_20261210T091120Z.csv",
+      "sha256": "55a9d214db6f11f958dff4120de888d89dca839cfb083f5a79bed53c8e293dc4",
+      "cuboids": 93,
+      "exported_utc": "2026-12-10T09:11:20.948744+00:00"
+    },
+    "active": {
+      "path": "snapshots/r1_L1_T.csv",
+      "sha256": "03666526f2f5174e070d6facaa9fc15837b5227e8389d512c9191256298d5508",
+      "cuboids": 93,
+      "exported_utc": "2026-12-10T10:17:17.723185+00:00"
+    },
+    "changed_boxes": 6,
+    "added_boxes": 0,
+    "deleted_boxes": 0
+  },
+  "reason": "Lead confirms two changes were made by HAI before K1; DUONG found no errors and made no corrections. Verified official export captured after K1 is used for both reconciled author baseline and K1; no backdated export.",
+  "confirmed_at": "2026-12-10T17:12:53.610915+00:00",
+  "changed_boxes": 1,
+  "added_boxes": 0,
+  "deleted_boxes": 1
+}
