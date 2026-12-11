@@ -24,7 +24,7 @@ Checker cấu trúc không thay thế việc đọc các báo cáo PENDING hoặ
 1. T4 đã có checks.py sáu luật, test synthetic và số đo chính thức trên tám T/K1: recall 9/19, precision tối thiểu 9/104. Luật occlusion có 0/14 cờ khớp audit, còn thiếu ví dụ VF bắt đúng được xác nhận. Chưa có ca cờ nhầm được người kiểm xác nhận. Không dùng K2 để đo recall lỗi đã sửa.
 2. Hoàn thiện báo cáo v0 của Hải/Hùng/Hạ và mục tiêu cải thiện trước vòng 2; Dương đã bổ sung phần của mình. Giữ căn cứ CR/miễn duyệt theo nguồn thành viên đã báo, không tự thêm phê duyệt.
 3. Thực hiện vòng 2 đúng lịch đổi K1/K2, QC gate, audit và 12 snapshot thực tế. Không sao chép vòng 1 để giả làm vòng 2.
-4. Lead báo nhóm đã rà nhãn và không phát hiện lỗi, nhưng chưa lập danh sách QC5. Cần khóa v1, lập mẫu QC5 và frame sweep có ID/frame/số lượng thực, rồi ra Decision và báo cáo cải thiện. Không suy rà nhãn vòng 1 thành QC5 của v1.
+4. HAI xác nhận trực tiếp kiểm khoảng 11h ngày 11/12/2026: xem toàn bộ hộp và rà vật thiếu ở frame CVAT 0–1 của mỗi phần việc, không phát hiện lỗi/E5. Số ban đầu báo 60; r1 K2 tham chiếu của tám frame có 115 hộp, 109 trong 50 m. Đã ghi `review_records/qc5_HAI_20261211.md`; chờ đối chiếu đúng bộ v1 và mẫu số, chưa tự suy 0/109 hay bốc mẫu mới thay lịch sử kiểm.
 5. Gold chỉ điền số Coach cung cấp; hoàn thiện `gold_report.md` khi có nguồn. `present.pdf` hiện có đủ 5 slide số liệu thật vòng 1, nêu rõ các bước chưa thực hiện; cập nhật kết quả vòng 2/QC5/Gold khi có bằng chứng.
 6. PR #1 đã merge vào main theo Lead duyệt, commit `7c338d21bffd2ce8aa442154c44950b6c87f0e78`. Tiếp tục bổ sung qua PR mới, chạy lại `round-1`, `qc`, `submit`; từng thành viên nộp URL fork trên LMS theo yêu cầu lớp.
 
