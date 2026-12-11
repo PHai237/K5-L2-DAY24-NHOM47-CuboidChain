@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exit ticket Day 24 · NHOM47</title>
+<style>
+body{font:17px/1.55 system-ui,sans-serif;max-width:900px;margin:28px auto;padding:0 20px;color:#172c3e;background:#f4f7fa}
+main{padding:24px;background:white;border-radius:12px}h1{font-size:27px}fieldset{margin:24px 0;padding:18px;border:1px solid #b5c7d7;border-radius:8px}
+legend{font-weight:650}label.answer{display:block;padding:9px;margin:4px 0;background:#f1f5f8;border-radius:5px;cursor:pointer}input[type=radio]{margin-right:10px}
+button,select{font:inherit;padding:9px;margin:5px 8px 5px 0}button{cursor:pointer}small,#status{color:#405d72}a{color:#175b92}button:disabled{cursor:default;opacity:.5}
+@media print{body{background:white;margin:0;font-size:12pt}main{padding:0}.actions,#status,small{display:none}fieldset{break-inside:avoid}label.answer{background:white;padding:3px}}
+</style>
+<main>
+<h1>Exit ticket Day 24 · NHOM47</h1>
+<p>Mỗi người tự làm 3 câu, tối đa 7 điểm. Nội dung lấy từ <a href="lab-day24.html#exit">mục 12 của đề chính thức</a>. Phiếu này hỗ trợ điền và tải bài; Coach thu theo kênh của lớp.</p>
+<label>Người làm: <select id="member"><option value="">Chọn tên của mình</option><option value="HAI">Phạm Hải · HAI</option><option value="DUONG">Dương · DUONG</option><option value="HUNG">Hùng · HUNG</option><option value="HA">Hạ · HA</option></select></label>
+<p><small>Lưu nháp riêng theo tên trên trình duyệt này. Không có chấm điểm hoặc chọn sẵn đáp án.</small></p>
+<form id="ticket">
+<fieldset><legend>Câu 1</legend>
+<p>Hai hộp cùng kích thước và cùng tâm, yaw của hộp A là 10°, hộp B là 200°. Theo quy ước của lab, đây là lỗi gì?</p>
+<label class="answer"><input type="radio" name="q1" value="A">A. Không có lỗi, yaw chỉ khác nhau 190°</label>
+<label class="answer"><input type="radio" name="q1" value="B">B. E1 ngược đầu, vì yaw lệch quá 90°</label>
+<label class="answer"><input type="radio" name="q1" value="C">C. E7 lệch tâm</label>
+<label class="answer"><input type="radio" name="q1" value="D">D. E3 sai kích thước</label></fieldset>
+<fieldset><legend>Câu 2</legend>
+<p>K1 sửa một hộp Car từ đúng sang sai kích thước, K2 phát hiện và sửa lại. Khi đối chiếu Gold, kết quả của lượt K1 được tính vào loại nào?</p>
+<label class="answer"><input type="radio" name="q2" value="A">A. Bắt thật +1</label>
+<label class="answer"><input type="radio" name="q2" value="B">B. Gây thêm +1</label>
+<label class="answer"><input type="radio" name="q2" value="C">C. Bỏ lọt +1</label>
+<label class="answer"><input type="radio" name="q2" value="D">D. Không ghi nhận gì, vì K2 đã sửa</label></fieldset>
+<fieldset><legend>Câu 3</legend>
+<p>Cả 3 người trong dây chuyền đều giữ nguyên một hộp pre-label, nhật ký không có dòng nào cho hộp đó, IAA giữa các lượt rất cao. Điều nào chắc chắn đúng?</p>
+<label class="answer"><input type="radio" name="q3" value="A">A. Hộp đúng, vì ba người đồng ý</label>
+<label class="answer"><input type="radio" name="q3" value="B">B. Hộp có thể sai: đồng thuận cao chỉ đo sự giống nhau giữa các lượt, không đo độ đúng so với gold</label>
+<label class="answer"><input type="radio" name="q3" value="C">C. Hộp sai, vì pre-label luôn sai</label>
+<label class="answer"><input type="radio" name="q3" value="D">D. Cần thêm người thứ tư kiểm lại thì mới biết</label></fieldset>
+</form>
+<p id="status" role="status">Chọn tên, tự đọc và trả lời ba câu.</p>
+<div class="actions"><button id="download" type="button" disabled>Tải phiếu đã trả lời (.txt)</button><button id="print" type="button">In / lưu PDF</button></div>
+<p class="actions">Mỗi thành viên nộp phiếu riêng cho Coach và URL <a href="https://github.com/PHai237/K5-L2-DAY24-NHOM47-CuboidChain">fork nhóm</a> trên LMS theo hướng dẫn lớp. Tải phiếu không đồng nghĩa đã nộp LMS.</p>
+</main>
+<script src="exit-ticket.js"></script>
+</html>

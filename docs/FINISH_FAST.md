@@ -1,5 +1,7 @@
 # Hoàn tất phần còn lại · NHOM47
 
+[Exit ticket cá nhân](exit-ticket.html) · [Gom file và nộp nhanh](NOP_NHANH.md). Phiếu exit ticket lưu nháp riêng theo tên, không chấm hoặc chọn đáp án thay người làm.
+
 Hiện đã đủ vòng 1, checks.py sáu luật, số đo script và present.pdf 5 slide báo cáo hiện trạng. Lead báo đã rà nhãn, chưa lập danh sách QC5. Không cần thêm qc5.pdf nếu dùng decision.md; vẫn cần qc5.csv và qc5-frames.csv theo đề.
 
 ## Vòng 2 trên máy tác giả
@@ -39,6 +41,16 @@ K1/K2 vẫn ghi audit tại công cụ audit local, chọn vòng 2 và đúng va
 
 ## QC5 và nộp
 
-Sau đủ bốn bản r2 K2, khóa hash/commit v1. Lập mẫu ít nhất 60 hộp duy nhất, ít nhất 10 mỗi phần việc, các quota khoảng cách/class/frame khó theo đề; ghi kết quả quan sát từng hộp trong ket-qua/qc5.csv. Chốt ít nhất một frame mỗi phần việc và quét vật thiếu, ghi ket-qua/qc5-frames.csv. Có thể mở docs/qc5.html để tính quyết định theo số liệu đã ghi. Không tự đánh tất cả hộp là đúng từ kết quả vòng 1.
+Sau đủ bốn bản r2 K2, khóa hash/commit v1. Công cụ stdlib dưới đây chuẩn bị mẫu chưa kiểm, đúng schema, không ghi kết quả thay người kiểm. Lưu danh sách frame khó Coach chỉ định vào `local/qc5-hard-frames.txt` (mỗi dòng một mã). Nếu chưa có danh sách, giữ quota này chưa xác minh; không tự gọi frame nhóm chọn là Coach chỉ định.
 
-Ghi Decision từ kết quả mẫu/quét thực. Gold chỉ dùng số Coach cung cấp; chưa có thì ghi đúng giới hạn. Cập nhật PDF bằng số liệu vòng 2/QC5/Gold khi có. Chạy round-1, qc, submit; chỉ chốt hoàn thành khi đọc cả nội dung và checkpoint. Review PR #1 trước merge main; từng người nộp URL fork lên LMS.
+```powershell
+$V1Commit = git rev-parse HEAD # Commit đã chứa đúng bốn r2 K2, schedule_r2 và guideline_v1
+$SampleDir = 'local/qc5_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+.venv/Scripts/python.exe prep/qc5_sample.py --output $SampleDir --hard-frames local/qc5-hard-frames.txt --hard-frame-source 'Điền căn cứ thực của danh sách frame khó' --seed NHOM47-QC5-20261211 --v1-commit $V1Commit
+```
+
+Seed trên là đề xuất nhóm cho QC5, không phải seed Coach. Thuật toán xếp hạng SHA256 trên JSON `[seed, phần việc, frame, id]`, lấy không hoàn lại: ≥10 mỗi phần, ≥6 hộp ở frame khó, Truck/Bus và dải >30–50 m nếu có, rồi bù đến ≥60. Thiếu quota, sai bản khóa hoặc đã có thư mục đầu ra thì dừng. Chỉ nhận v1 r2 K2; không lấy r1 thay. Manifest lưu seed/hash/commit/phạm vi và trạng thái `UNREVIEWED`.
+
+Mở `qc5.csv` trong thư mục mẫu, quan sát từng hộp và điền kết quả thật. `box_id` là khóa CSV của đề; dùng `locators.csv` (class/tâm/frame) để tìm vật trong CVAT, rồi đối chiếu Copy object URL. Số Objects trên UI không đồng nhất khóa CSV. `qc5-frames.csv` chốt một frame mỗi phần, ưu tiên thưa/không hộp; các trường kết quả vẫn trống. Quét cả frame để tìm E5, không chỉ xem hộp trong mẫu. Chỉ đưa phiếu đã kiểm vào `ket-qua/`; giữ manifest và bản mẫu gốc để đối chiếu. Có thể mở docs/qc5.html để tính quyết định theo số liệu đã ghi. Không tự đánh tất cả hộp là đúng từ kết quả vòng 1.
+
+Ghi Decision từ kết quả mẫu/quét thực. Gold chỉ dùng số Coach cung cấp; chưa có thì ghi đúng giới hạn. Cập nhật PDF bằng số liệu vòng 2/QC5/Gold khi có. Chạy round-1, qc, submit; chỉ chốt hoàn thành khi đọc cả nội dung và checkpoint. PR #1 đã merge theo Lead duyệt; phần bổ sung đi PR tiếp theo, không tự merge. Từng người nộp URL fork lên LMS.
