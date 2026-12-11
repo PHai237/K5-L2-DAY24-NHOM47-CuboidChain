@@ -5,3 +5,6 @@ ket-qua/schedule_r2.csv -text
 ket-qua/snapshots/*.csv -text whitespace=cr-at-eol
 ket-qua/snapshot_history/*.csv -text whitespace=cr-at-eol
 ket-qua/checks.py -text
+ket-qua/qc5.csv -text whitespace=cr-at-eol
+ket-qua/qc5-frames.csv -text whitespace=cr-at-eol
+ket-qua/review_records/qc5_scope_manifest.json -text whitespace=cr-at-eol
