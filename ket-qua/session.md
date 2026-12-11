@@ -23,9 +23,9 @@
 | Phần việc | Tác giả / máy | Sáu frame đúng thứ tự | Task / r0 |
 | --- | --- | --- | --- |
 | L1 | HAI / máy Hải | s05f05 s05f43 s04f17 s01f48 s03f02 s02f04 | Task 88, Job 77; [r0_L1.csv](snapshots/r0_L1.csv), 166 cuboid; [T](snapshots/r1_L1_T.csv), [K1](snapshots/r1_L1_K1.csv), [K2](snapshots/r1_L1_K2.csv), mỗi bản 92 cuboid |
-| L2 | DUONG / máy tác giả | s01f05 s02f06 s03f41 s01f46 s02f26 s03f06 | PENDING |
-| L3 | HUNG / máy tác giả | s03f24 s01f57 s03f37 s04f29 s04f26 s05f03 | PENDING |
-| L4 | HA / máy tác giả | s04f55 s01f08 s05f42 s05f10 s04f18 s02f55 | PENDING |
+| L2 | DUONG / máy tác giả | s01f05 s02f06 s03f41 s01f46 s02f26 s03f06 | PR #2: r0 197 hộp; r1 T/K1/K2 mỗi bản 69 hộp; audit 6 dòng |
+| L3 | HUNG / máy tác giả | s03f24 s01f57 s03f37 s04f29 s04f26 s05f03 | PR #3: r0 189 hộp; r1 T/K1/K2 mỗi bản 92 hộp; audit 13 dòng |
+| L4 | HA / máy tác giả | s04f55 s01f08 s05f42 s05f10 s04f18 s02f55 | PR #4: r0 175 hộp; r1 T/K1/K2 mỗi bản 75 hộp; audit 2 dòng |
 
 [Lịch vòng 1](schedule.csv) và [lịch dự kiến vòng 2](schedule_r2.csv) do session.py chính thức sinh. Giữ T và frame, đổi K1/K2 ở vòng 2. Vai phụ trách xem TEAM.md, còn chờ nhóm xác nhận. Không tạo task L2–L4 trên máy Hải.
 
@@ -39,4 +39,6 @@ K1: **DUONG**, thời điểm chốt Lead đính chính **17h37**, không phát 
 
 Khóa v1 / QC5 / frame sweep / Decision / Gold: PENDING. Validation export chỉ kiểm cấu trúc, không phải xác nhận nhãn đúng hoặc nghiệm thu toàn bộ phần việc.
 
-Job L1 local: http://localhost:8080/tasks/88/jobs/77. r0 SHA256 `7104c3d19687d125eb9be0159fe05c6a7bc97171dd363720937f8da6756dc20d`; prediction/import/export = 166/166/166. [Báo cáo pre-label](prelabel_L1_report.md). Các task L2–L4 chờ tạo trên máy tương ứng; không tạo trên máy Hải.
+Job L1 local: http://localhost:8080/tasks/88/jobs/77. r0 SHA256 `7104c3d19687d125eb9be0159fe05c6a7bc97171dd363720937f8da6756dc20d`; prediction/import/export = 166/166/166. [Báo cáo pre-label](prelabel_L1_report.md). L2–L4 được bàn giao từ nhánh thành viên, task vẫn nằm trên máy tác giả.
+
+Rà soát ngày 11/12/2026: đủ 16 snapshot r0/r1 của bốn phần việc; audit vòng 1 gom bằng helper chính thức có 21 dòng, còn 2 dòng E5 của L2 đánh dấu chưa sửa. Checkpoint `round-1` đạt cấu trúc; `qc` và `submit` chưa đạt. Xem [trạng thái nộp](submission_status.md). Không mở lại hoặc sửa snapshot vòng 1 để xóa lỗi tồn đọng; xử lý trong workflow vòng 2 và giữ dấu vết.

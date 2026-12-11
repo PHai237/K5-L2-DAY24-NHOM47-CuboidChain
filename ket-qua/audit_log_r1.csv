@@ -1,1 +1,22 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L2,s02f06,,Bus,DUONG,HUNG,2,E5,nang,khong,T,[Rule ID: R-NHOM47-02] Bus ở phía sau Box 74 chưa được label
+1,L2,s02f06,,Bus,DUONG,HUNG,2,E5,chinh,khong,T,[Rule ID: R-NHOM47-02] Bus ở phía sau Box 44 chưa được label
+1,L2,s01f05,460,Truck,DUONG,HA,3,E8,nhe,co,T,"[Rule ID: R-NHOM47-01] xe tải phía sau hàng rào, chưa bật occluded"
+1,L2,s02f06,75,Car,DUONG,HA,3,E8,nhe,co,T,[Rule ID: R-NHOM47-01] xe phía bên kia đường bị che bởi dải phân cách
+1,L2,s02f06,81,Car,DUONG,HA,3,E8,nhe,co,T,[Rule ID: R-NHOM47-01] xe bị che bởi cây nhưng chưa gán occluded
+1,L2,s02f06,83,Car,DUONG,HA,3,E8,nhe,co,T,[Rule ID: R-NHOM47-01] xe bị che bởi cây nhưng chưa gán occluded
+1,L3,s01f57,8432,Pedestrian,HUNG,HA,2,E8,nhe,co,T,[Rule ID: R-NHOM47-01] Cần bật occluded cho người đi bộ.
+1,L3,s01f57,8433,Pedestrian,HUNG,HA,2,E8,nhe,co,T,[Rule ID: R-NHOM47-01] Cần bật occluded cho người đi bộ.
+1,L3,s01f57,8428,Car,HUNG,HA,2,E4,chinh,co,T,"[Rule ID: R-NHOM47-05] Hộp Car cao 2,60 m, vượt ngưỡng 2,42 m. Nhìn Front thấy dư khoảng trống dưới cụm điểm nên sửa lại đó là bus vì xe đó là mini bus"
+1,L3,s03f24,8272,Car,HUNG,HA,2,E2,chinh,co,PL,"[Rule ID: R-NHOM47-04] Nhìn Side và Front, đáy hộp thấp hơn nền ước tính 0,41 m."
+1,L3,s03f24,8280,Car,HUNG,HA,2,E2,chinh,co,PL,"[Rule ID: R-NHOM47-04] Đáy hộp cao hơn nền ước tính 0,39 m. Hộp có 56 điểm LiDAR. Sau Save, độ lệch đáy còn 0,06 m."
+1,L3,s04f26,8363,Car,HUNG,HA,2,E2,chinh,co,PL,"[Rule ID: R-NHOM47-04] Đáy hộp cao hơn dải điểm mặt đường khoảng 0,35 m. Sau Save, độ lệch đáy còn 0,04 m."
+1,L3,s04f29,8381,Car,HUNG,HA,2,E2,chinh,co,PL,"[Rule ID: R-NHOM47-04] Side và Front đều thấy đáy hộp hở khoảng 0,51 m so với mặt đường. Sau Save, độ lệch đáy còn 0,04 m."
+1,L3,s04f29,8440,Bus,HUNG,HA,2,E1,chinh,co,T,"[Rule ID: R-NHOM47-03] Hướng đầu xe bị sai do trục x, y của vật thể bị đảo lộn với nhau. Hộp ghi dài 2,96 m và rộng 11,09 m."
+1,L3,s05f03,8418,Car,HUNG,HA,2,E2,chinh,co,PL,"[Rule ID: R-NHOM47-04] Đáy hộp cao hơn nền ước tính 0,33 m. Hộp chỉ có 18 điểm LiDAR. Sau Save, độ lệch đáy còn 0,08 m."
+1,L3,s05f03,8421,Truck,HUNG,HA,2,E3,chinh,co,T,"[Rule ID: R-NHOM47-06] Hộp xe tải rộng 3,15 m, vượt ngưỡng 2,99 m. Nhìn Front thấy dư hai mép."
+1,L3,s03f24,8272,Car,HUNG,HAI,3,E2,chinh,co,PL,"[Rule ID: R-NHOM47-04] Đã nâng đáy lên z −1,44 m. Sau Save, đáy thấp hơn nền ước tính 0,29 m và vẫn giữ đủ 297 điểm LiDAR."
+1,L3,s01f57,8428,Truck,HUNG,HAI,3,E4,chinh,co,K1,"[Rule ID: R-NHOM47-05] K1 đổi hộp từ Car sang Truck. Theo review, đây là xe buýt nhỏ chở khách, cần đổi lớp sang Bus. Sau Save, CVAT đã đổi lớp từ Truck sang Bus."
+1,L3,s03f24,8273,Car,HUNG,HAI,3,E1,nang,co,PL,"[Rule ID: R-NHOM47-03] Vạch hướng của hộp chỉ về phía sau xe gắn LiDAR. Camera cam01/cam03 thấy đuôi các xe ở phía trước. Cần đối chiếu đúng xe để xác nhận hộp có quay ngược gần 180° hay không. Sau Save, hộp đã xoay đầu khoảng 177°."
+1,L4,s04f55,7496,Car,HA,HAI,2,E1,nhe,co,T,[Rule ID: R-NHOM47-04] quan sát thấy hơi lệch
+1,L4,s05f10,7520,Car,HA,HAI,2,E1,nhe,co,T,[Rule ID: R-NHOM47-04] hơi lệch 1 chút

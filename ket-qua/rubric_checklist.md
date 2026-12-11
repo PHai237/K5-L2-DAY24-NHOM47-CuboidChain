@@ -1,6 +1,6 @@
 # Checklist rubric · NHOM47
 
-Tất cả ô chưa đánh dấu là PENDING. Đã có phân bổ, pre-label L1, xác nhận T1 và snapshot T của L1; các lượt kiểm và hồ sơ toàn nhóm chưa hoàn tất. Tổng rubric 100 điểm.
+Tất cả ô chưa đánh dấu là PENDING. Đã gom PR thành viên: đủ r0 và ba snapshot vòng 1 của L1–L4, audit vòng 1 có 21 dòng; checkpoint `round-1` đạt cấu trúc. Vòng 2 và hồ sơ cuối buổi chưa hoàn tất; xem submission_status.md. Tổng rubric 100 điểm.
 
 | Mục | Điểm | Bằng chứng cần đủ |
 | --- | ---: | --- |
