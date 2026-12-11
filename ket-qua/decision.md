@@ -4,6 +4,8 @@
 
 Người kiểm: **HAI**, khoảng **11h ngày 11/12/2026** (giờ Việt Nam). Hải xác nhận xem toàn bộ hộp và rà E5 ở frame CVAT 0–1 của bốn phần việc, không phát hiện lỗi hoặc E5. Ban đầu báo 60 hộp; đối chiếu tám frame theo r1 K2 đang có đếm được 115 hộp, trong đó 109 trong 50 m. Chưa tự chuyển mẫu số kết quả sang 109 vì chưa đối chiếu đúng bộ nhãn lúc kiểm. Chi tiết: [ghi nhận của Hải](review_records/qc5_HAI_20261211.md). Không suy kết quả này thành xác nhận bộ v1 hoặc quyết định Release.
 
+Đã xác minh bản xuất hiện tại Task 88 L1 khớp r1 K2 (92 hộp/sáu frame, cùng SHA256; 32 hộp thuộc frame CVAT 0–1). L2–L4 chưa có bản xuất mới để khớp trạng thái. Không dùng lần xuất mới này để tạo ngược ba snapshot lịch sử r2.
+
 | Căn cứ | Giá trị |
 | --- | --- |
 | Bộ r2 K2 v1 / SHA256 từng file / commit khóa | PENDING |
