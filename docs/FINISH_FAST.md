@@ -2,7 +2,9 @@
 
 [Exit ticket cá nhân](exit-ticket.html) · [Gom file và nộp nhanh](NOP_NHANH.md). Phiếu exit ticket lưu nháp riêng theo tên, không chấm hoặc chọn đáp án thay người làm.
 
-Hiện đã đủ vòng 1, checks.py sáu luật, số đo script và present.pdf năm slide. Đã gom đủ vòng 2 L1 và L2; còn sáu CSV r2 T/K1/K2 của L3/L4. ZIP current của Hùng/Hạ trong Downloads chưa chứa các file này; cần snapshot và căn cứ từng lượt từ máy tác giả, không cần gán lại chỉ để chuyển file. QC5 **0/318 hộp, 0/24 frame E5** là xác nhận lịch sử trên nhãn r1 K2; sau khi mở lại QC L1 và nhận nhãn mới, không tự chuyển kết quả đó sang v1 mới. Bản ban đầu 109 hộp/tám frame giữ nguyên trong lịch sử. Không cần thêm qc5.pdf nếu dùng decision.md.
+Đã đủ vòng 1 và **12/12 snapshot vòng 2**. Bộ v1 khóa tại commit `62c570c7249fab66fa0ab0bbffc967d9231a13d6`: **330 hộp/24 frame**, hash trong `ket-qua/review_records/v1_lock_manifest.json`. QC5 bản mới do **DUONG** kiểm, Lead HAI xác nhận **0 lỗi/320 hộp trong 50 m, 0/24 frame phát hiện E5** và chốt nghiệm thu; thời điểm kiểm không xác định. Phiếu QC5 318 hộp cũ giữ nguyên byte trong lịch sử. Decision và present.pdf đã cập nhật; không cần thêm qc5.pdf. Gold vẫn chờ số Coach, việc nộp LMS cần từng người xác nhận.
+
+Các lệnh dưới đây giữ làm hướng dẫn tái sử dụng khi thực sự cần một lượt hoặc phiên bản mới; **không chạy lại để ghi đè bộ đã khóa**, không yêu cầu thành viên gán/kiểm lại chỉ để chuyển file.
 
 ## Vòng 2 trên máy tác giả
 
@@ -41,7 +43,7 @@ K1/K2 vẫn ghi audit tại công cụ audit local, chọn vòng 2 và đúng va
 
 ## QC5 và nộp
 
-Lượt kiểm toàn bộ 24 frame trước đây giữ nguyên làm lịch sử. Đối với v1 mới, sau đủ bốn bản r2 K2 cần khóa hash/commit và ghi nhận phạm vi QC thực tế trên đúng phiên bản cuối. Công cụ bốc mẫu dưới đây chỉ chuẩn bị mẫu chưa kiểm, không ghi kết quả thay người kiểm. Khi thực sự bốc mẫu, lưu danh sách frame khó Coach chỉ định vào `local/qc5-hard-frames.txt`; không tự gọi frame nhóm chọn là Coach chỉ định.
+V1 hiện đã khóa và được nhóm nghiệm thu theo lượt DUONG kiểm toàn bộ 320 hộp trong 50 m/24 frame, Lead HAI xác nhận trong chat. Không bốc một mẫu khác để thay kết quả đã làm. Nếu cần một lượt QC mới trên phiên bản khác, công cụ dưới đây chỉ chuẩn bị mẫu chưa kiểm, không ghi kết quả thay người kiểm. Khi thực sự bốc mẫu, lưu danh sách frame khó Coach chỉ định vào `local/qc5-hard-frames.txt`; không tự gọi frame nhóm chọn là Coach chỉ định.
 
 ```powershell
 $V1Commit = git rev-parse HEAD # Commit đã chứa đúng bốn r2 K2, schedule_r2 và guideline_v1

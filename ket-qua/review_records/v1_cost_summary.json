@@ -1,0 +1,123 @@
+{
+  "source_commit": "62c570c7249fab66fa0ab0bbffc967d9231a13d6",
+  "comparison": "r1 K2 (v0) -> r2 K2 (v1)",
+  "official_script": "scripts/prelabel.py cost",
+  "metrics": {
+    "L1": {
+      "author": "HAI",
+      "v0_cuboids": 92,
+      "v1_cuboids": 92,
+      "within_50m": 92,
+      "excluded": 0,
+      "exact_changed_boxes": 13,
+      "exact_added": 0,
+      "exact_deleted": 0,
+      "official_cost": {
+        "frames": 6,
+        "prelabel": 92,
+        "final": 92,
+        "kept": 83,
+        "edited": 9,
+        "deleted": 0,
+        "added": 0,
+        "chi_phi_sua": 4.5,
+        "chi_phi_ve_tu_dau": 92,
+        "tiet_kiem": 0.951
+      },
+      "classes": {
+        "Car": 77,
+        "Cyclist": 9,
+        "Pedestrian": 1,
+        "Bus": 1,
+        "Truck": 4
+      }
+    },
+    "L2": {
+      "author": "DUONG",
+      "v0_cuboids": 69,
+      "v1_cuboids": 71,
+      "within_50m": 71,
+      "excluded": 0,
+      "exact_changed_boxes": 13,
+      "exact_added": 2,
+      "exact_deleted": 0,
+      "official_cost": {
+        "frames": 6,
+        "prelabel": 69,
+        "final": 71,
+        "kept": 61,
+        "edited": 8,
+        "deleted": 0,
+        "added": 2,
+        "chi_phi_sua": 6.0,
+        "chi_phi_ve_tu_dau": 71,
+        "tiet_kiem": 0.915
+      },
+      "classes": {
+        "Car": 50,
+        "Pedestrian": 3,
+        "Truck": 2,
+        "Bus": 7,
+        "Cyclist": 9
+      }
+    },
+    "L3": {
+      "author": "HUNG",
+      "v0_cuboids": 92,
+      "v1_cuboids": 92,
+      "within_50m": 82,
+      "excluded": 10,
+      "exact_changed_boxes": 0,
+      "exact_added": 0,
+      "exact_deleted": 0,
+      "official_cost": {
+        "frames": 6,
+        "prelabel": 92,
+        "final": 92,
+        "kept": 92,
+        "edited": 0,
+        "deleted": 0,
+        "added": 0,
+        "chi_phi_sua": 0.0,
+        "chi_phi_ve_tu_dau": 92,
+        "tiet_kiem": 1.0
+      },
+      "classes": {
+        "Car": 74,
+        "Cyclist": 11,
+        "Bus": 4,
+        "Pedestrian": 2,
+        "Truck": 1
+      }
+    },
+    "L4": {
+      "author": "HA",
+      "v0_cuboids": 75,
+      "v1_cuboids": 75,
+      "within_50m": 75,
+      "excluded": 0,
+      "exact_changed_boxes": 3,
+      "exact_added": 0,
+      "exact_deleted": 0,
+      "official_cost": {
+        "frames": 6,
+        "prelabel": 75,
+        "final": 75,
+        "kept": 74,
+        "edited": 1,
+        "deleted": 0,
+        "added": 0,
+        "chi_phi_sua": 0.5,
+        "chi_phi_ve_tu_dau": 75,
+        "tiet_kiem": 0.993
+      },
+      "classes": {
+        "Car": 71,
+        "Truck": 1,
+        "Cyclist": 3
+      }
+    }
+  },
+  "total_cost": 11.0,
+  "note": "Cost thresholds differ from exact CSV field changes; these are not measured minutes or Gold errors."
+}
