@@ -2,16 +2,16 @@
 
 PENDING — thành viên tự chọn điểm yếu sau audit r1. Không xếp hạng người kiểm.
 
-Nguồn audit / hash / số dòng / số lỗi sau lượt 3: PENDING.
+Nguồn: audit_log_r1.csv, SHA256 `42f78f94947851bc3f55c9461d8b12dcc391b0e87bb157904e6c8167474ef54d`, 21 dòng. Bảng dưới lấy từ audit_report.py, chỉ đếm nguồn T và khử trùng theo định nghĩa chính thức; 0 nghĩa là không có dòng tương ứng, không kết luận nhãn hoàn hảo.
 
 | Tác giả | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HAI | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
+| HAI | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | DUONG | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 4 | 6 |
-| HUNG | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
-| HA | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
+| HUNG | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 5 |
+| HA | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 
-Bảng K1 bỏ lọt (K2 mới bắt) theo E1–E8 / gây thêm / snapshot chứng minh: PENDING. `audit_report.py` đếm lỗi nguồn T theo tác giả và lỗi T/PL còn sau K1; không tự dùng các số này làm kết luận đúng/sai theo Gold.
+Theo audit_report.py, lỗi T/PL K2 mới ghi: K1 HUNG còn 4 E8; K1 HA còn 1 E1 và 1 E2. Có 1 dòng E4 nguồn K1 ở L3. Đây là thống kê audit, không tự kết luận theo Gold. `audit_report.py` đếm lỗi nguồn T theo tác giả và lỗi T/PL còn sau K1; không tự dùng các số này làm kết luận đúng/sai theo Gold.
 
 | Thành viên | Một điểm yếu có số / tử-mẫu | Một hành động đo được | Định nghĩa / đơn vị / cơ sở | Số vòng 1 | Mục tiêu khác vòng 1 | Giờ chốt trước vòng 2 |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -4,3 +4,4 @@ ket-qua/schedule.csv -text
 ket-qua/schedule_r2.csv -text
 ket-qua/snapshots/*.csv -text whitespace=cr-at-eol
 ket-qua/snapshot_history/*.csv -text whitespace=cr-at-eol
+ket-qua/checks.py -text
