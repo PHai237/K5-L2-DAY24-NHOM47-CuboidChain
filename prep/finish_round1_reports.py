@@ -113,9 +113,9 @@ def main(evidence_dir=None):
       ('5 · Quyết định và phần còn thiếu',[
        'Checkpoint round-1 PASS cấu trúc. qc/submit chưa PASS.',
        'Repo thiếu 12 snapshot vòng 2; nhóm báo đã kiểm xong, không phát hiện lỗi.',
-       'Hải kiểm mắt và rà E5 ở 8 frame, khoảng 11h ngày 11/12; không phát hiện lỗi/E5.',
-       'r1 K2 tham chiếu: 109 hộp trong 50 m ở 8 frame; chưa đối chiếu đúng bộ v1.',
-       'Chưa có căn cứ Release/Rework. Chưa khóa bộ v1 để so Gold.',
+       'Hải kiểm khoảng 11h ngày 11/12: 0/109 hộp lỗi, 0/8 frame phát hiện E5; Lead xác nhận nguồn r1 K2 giữ nguyên.',
+       'Phiếu đã có ID/hash: L1/L2/L3/L4 = 32/30/29/18; 5 Truck/Bus, 33 hộp >30–50 m.',
+       'Hold về hồ sơ: chưa khóa bộ r2 K2 v1, quota frame khó và cách lấy mẫu theo đề.',
        'Chưa nhận số Gold: chưa có bài học định lượng từ Gold.',
        'Cần gom đúng hồ sơ theo lượt và hoàn tất exit ticket cá nhân.'])]
     with PdfPages(OUT/'present.pdf') as pdf:
@@ -138,7 +138,7 @@ PDF gồm 5 slide, dựng từ số liệu thật vòng 1 và số đo evaluator
 2. Dây chuyền thật, 16 snapshot vòng 1 và 21 dòng audit.
 3. Thống kê nguồn T, mục tiêu Dương đã báo; chưa có kết quả vòng 2.
 4. Sáu luật, recall 9/19 và precision tối thiểu 9/104; hạn chế occlusion.
-5. Trạng thái checkpoint và phần còn thiếu; Hải báo kiểm mắt/rá E5 ở 8 frame khoảng 11h ngày 11/12, không phát hiện lỗi. r1 tham chiếu có 109 hộp trong 50 m, chưa khớp bộ v1. Chưa đưa quyết định nghiệm thu hay số Gold.
+5. Phiếu 109 hộp và tám frame, 0 lỗi/E5 theo Hải; nguồn r1 K2 Lead xác nhận giữ nguyên, có ID/hash. Đủ quota số lượng/mỗi phần/class/khoảng cách; Hold về hồ sơ vì chưa khóa bộ r2 K2 v1 và thiếu căn cứ frame khó/lấy mẫu theo đề. Chưa có số Gold.
 
 Tái lập: `python prep/finish_round1_reports.py --evidence-dir local/submission_review_ug0vei7o` sau khi có các JSON bằng chứng. Không thay số liệu nhãn hoặc audit.
 ''')

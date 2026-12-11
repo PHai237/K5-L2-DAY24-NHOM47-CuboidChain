@@ -27,6 +27,6 @@ Nhập mật khẩu trực tiếp trong terminal, không gửi chat hoặc commi
 
 ## Kết quả kiểm đã báo và nộp
 
-Hải xác nhận kiểm khoảng 11h ngày 11/12/2026, xem toàn bộ hộp và rà vật thiếu ở frame CVAT 0–1 của cả bốn phần việc, không phát hiện lỗi/E5. Báo cáo đã lưu tại `ket-qua/review_records/qc5_HAI_20261211.md`; 109 hộp trong 50 m là số tham chiếu r1, chưa khẳng định bộ v1 đã khóa. Gold chỉ ghi số thực Coach cung cấp, chưa có thì giữ PENDING.
+Hải xác nhận kiểm khoảng 11h ngày 11/12/2026, xem toàn bộ hộp và rà vật thiếu ở frame CVAT 0–1 của cả bốn phần việc, không phát hiện lỗi/E5. Lead xác nhận nhãn L2–L4 giữ nguyên r1 K2 đã push; L1 mới xuất cũng khớp. Đã ghi phiếu 109 hộp trong 50 m và tám dòng quét frame, nguồn/hash rõ trong `ket-qua/review_records/qc5_scope_manifest.json`. Đây chưa phải bộ r2 K2 v1 đã khóa; Decision còn Hold về hồ sơ. Gold chỉ ghi số thực Coach cung cấp, chưa có thì giữ PENDING.
 
 Mỗi thành viên nộp URL `https://github.com/PHai237/K5-L2-DAY24-NHOM47-CuboidChain` trên LMS theo thông báo lớp. Trước gửi kiểm tra main chứa các file muốn nộp: PR #1 đã merge; PR bổ sung chưa merge không tự xuất hiện trên main. Lead quyết định merge từng PR. Hồ sơ còn thiếu phải ghi rõ, không đánh dấu toàn bộ bài hoàn thành chỉ vì đã push. Giữ thời điểm commit/xuất thực tế, không lùi ngày.
