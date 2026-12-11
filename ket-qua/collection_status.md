@@ -1,6 +1,6 @@
 # Tình trạng gom hồ sơ · NHOM47
 
-Đã gom vào repo các file đã được chia sẻ qua PR/nhánh: **16 snapshot r0/r1, audit r1 tổng hợp, phiếu QC5 109 hộp và tám frame sweep**. Các file CSV được giữ nguyên nguồn và hash; không yêu cầu Lead tự gom lại phần đã nhận.
+Đã gom vào repo các file đã được chia sẻ qua PR/nhánh: **16 snapshot r0/r1, audit r1 tổng hợp, phiếu QC5 318 hộp và 24 frame sweep**. Lead xác nhận kiểm toàn bộ sáu frame mỗi phần việc, không phát hiện lỗi/E5, nhãn giữ nguyên K2 đã push. Bản QC5 ban đầu 109 hộp/tám frame được lưu nguyên byte trong lịch sử. Không yêu cầu Lead tự gom lại phần đã nhận.
 
 | Máy tác giả | Phần việc | Đã có trong repo / máy Hải | Nguồn vòng 2 hiện được biết |
 | --- | --- | --- | --- |

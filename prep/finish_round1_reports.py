@@ -100,8 +100,8 @@ def main(evidence_dir=None):
       ('3 · Điểm yếu → hành động → kết quả',[
        'Nguồn T trong audit: DUONG 4 E8 + 2 E5; HUNG 2 E8 + 1 E1 + 1 E3 + 1 E4; HA 2 E1; HAI 0 dòng.',
        'Dương đã đề xuất mở camera kiểm occluded từng hộp: từ 4/69 × 10 = 0,58 lỗi/10 hộp, mục tiêu ≤0,3.',
-       'Kết quả QC5 L1/L2/L3/L4: 0/32, 0/30, 0/29, 0/18 hộp lỗi theo xác nhận Lead.',
-       'QC5 khác phạm vi/stage T vòng 2; chưa dùng để tự tính tỷ lệ đạt mục tiêu cải thiện.',
+       'QC5 đủ sáu frame mỗi người: L1/L2/L3/L4 = 0/92, 0/69, 0/82, 0/75 hộp lỗi theo Lead.',
+       'QC5 kiểm toàn bộ lô sau K2; chưa dùng để thay số lỗi nguồn T tại T vòng 2.',
        'Mục tiêu của các thành viên còn lại cần tự xác nhận; không xếp hạng người kiểm.']),
       ('4 · Script QC: số đo vòng 1',[
        'Sáu luật: đáy, kích thước, số điểm, đảo trục kích thước, nghi vấn class, occlusion hình học.',
@@ -113,9 +113,9 @@ def main(evidence_dir=None):
       ('5 · Quyết định và phần còn thiếu',[
        'Checkpoint round-1 PASS cấu trúc. qc/submit chưa PASS.',
        'Repo thiếu 12 snapshot vòng 2; nhóm báo đã kiểm xong, không phát hiện lỗi.',
-       'Nhóm đã chốt QC5: Hải kiểm khoảng 11h ngày 11/12, 0/109 hộp lỗi và 0/8 frame phát hiện E5.',
-       'Phiếu đã có ID/hash: L1/L2/L3/L4 = 32/30/29/18; 5 Truck/Bus, 33 hộp >30–50 m.',
-       'Kết quả kiểm nhóm đã chốt; đối chiếu hồ sơ còn thiếu bộ r2 K2 v1, căn cứ frame khó/cách lấy mẫu.',
+       'Nhóm đã nghiệm thu QC5 đủ 24 frame: 0/318 hộp lỗi trong 50 m, 0/24 frame phát hiện E5.',
+       'Độ phủ 100%: L1/L2/L3/L4 = 92/69/82/75; 13 Truck/Bus, 101 hộp >30–50 m.',
+       'Kiểm toàn bộ thay bốc mẫu; lịch sử 109 hộp/tám frame được giữ nguyên. Còn cần hồ sơ theo lượt r2.',
        'Chưa nhận số Gold: chưa có bài học định lượng từ Gold.',
        'Cần gom đúng hồ sơ theo lượt và hoàn tất exit ticket cá nhân.'])]
     with PdfPages(OUT/'present.pdf') as pdf:
@@ -136,9 +136,9 @@ PDF gồm 5 slide, dựng từ số liệu thật vòng 1 và số đo evaluator
 
 1. Frame/pre-label: 727 hộp r0, 328 hộp r1 K2; L1 cost chính thức.
 2. Dây chuyền thật, 16 snapshot vòng 1 và 21 dòng audit.
-3. Thống kê nguồn T, mục tiêu Dương đã báo và kết quả QC5 từng phần; không thay số T vòng 2 bằng tập QC5 khác phạm vi.
+3. Thống kê nguồn T, mục tiêu Dương đã báo và kết quả QC5 toàn bộ lô từng phần; không thay số T vòng 2 bằng số sau K2.
 4. Sáu luật, recall 9/19 và precision tối thiểu 9/104; hạn chế occlusion.
-5. Nhóm đã chốt QC5: phiếu 109 hộp và tám frame, 0 lỗi/E5 theo Hải; nguồn r1 K2 Lead xác nhận giữ nguyên, có ID/hash. Đủ quota số lượng/mỗi phần/class/khoảng cách. Phần đối chiếu hồ sơ vẫn thiếu bộ r2 K2 v1 và căn cứ frame khó/lấy mẫu theo đề; không phủ nhận kết quả kiểm nhóm đã chốt. Chưa có số Gold.
+5. Nhóm đã nghiệm thu QC5 toàn bộ lô: 318/318 hộp trong 50 m, 24/24 frame, không phát hiện lỗi/E5 theo Hải; nguồn K2 Lead xác nhận giữ nguyên, có ID/hash. Kiểm toàn bộ thay bốc mẫu; lịch sử ban đầu 109 hộp/tám frame giữ nguyên. Hồ sơ theo từng lượt r2 và Gold còn cần nguồn.
 
 Tái lập: `python prep/finish_round1_reports.py --evidence-dir local/submission_review_ug0vei7o` sau khi có các JSON bằng chứng. Không thay số liệu nhãn hoặc audit.
 ''')
