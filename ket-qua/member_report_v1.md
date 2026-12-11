@@ -1,6 +1,6 @@
 # Báo cáo cải thiện v1 · NHOM47
 
-PENDING — chưa thực hành vòng 2. Giữ cùng định nghĩa, đơn vị và cơ sở so sánh với v0.
+PENDING số đo và snapshot vòng 2 — Lead báo nhóm đã kiểm xong và không phát hiện lỗi. Repo chưa có CSV/audit theo từng lượt vòng 2 để đối chiếu các chỉ số dưới đây. Không kết luận nhóm chưa kiểm chỉ từ việc chưa có file. Giữ cùng định nghĩa, đơn vị và cơ sở so sánh với v0.
 
 | Thành viên | Chỉ số / tử-mẫu | Vòng 1 | Mục tiêu chốt trước vòng 2 | Vòng 2 | Tỷ lệ đạt 0…1 | Hành động đã làm / bằng chứng |
 | --- | --- | --- | --- | --- | --- | --- |

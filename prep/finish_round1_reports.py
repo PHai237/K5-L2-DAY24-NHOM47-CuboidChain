@@ -62,7 +62,7 @@ def main(evidence_dir=None):
     lines += ['', 'Ví dụ cờ nhầm được người kiểm xác nhận: chưa cung cấp, không tự điền. File cờ chi tiết giữ local, không commit.', '',
       '## Lệnh tái lập', '', '```powershell',
       '.venv/Scripts/python.exe scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r1.csv --snapshots ket-qua/snapshots --data-vf data/Data-VF --round 1 --schedule ket-qua/schedule.csv --out local/eval_r1_new.json --flags-out local/eval_r1_new_flags.csv', '```', '',
-      'Dùng tên mới cho mỗi lần đo. `null` chỉ khi mẫu số bằng 0; chưa đo thì không thay bằng 0. Vòng 2 và QC gate: chưa thực hành, chưa có số đo. Sáu luật chỉ sinh cờ, không thay guideline hay tự sửa nhãn. Các luật PCA/duplicate nghiên cứu trước đây vẫn không được dùng trên VF.']
+      'Dùng tên mới cho mỗi lần đo. `null` chỉ khi mẫu số bằng 0; chưa đo thì không thay bằng 0. Lead báo nhóm đã kiểm xong; chưa có snapshot/audit/gate vòng 2 để đo theo từng lượt. Sáu luật chỉ sinh cờ, không thay guideline hay tự sửa nhãn. Các luật PCA/duplicate nghiên cứu trước đây vẫn không được dùng trên VF.']
     lines += ['', 'Hai dòng audit L4 ghi E1 mức nhẹ, dùng Rule ID về đáy và mô tả “hơi lệch”; cần người kiểm làm rõ góc và Rule ID vì E1 theo bảng Day 24 dùng mức chính/nặng. Giữ nguyên dòng gốc, không tự sửa bằng chứng hoặc mức.']
     write(OUT/'script_report.md','\n'.join(lines))
     counts={(x['tac_gia'],x['ma_loi']):x['so_loi'] for x in audit['loi_tac_gia']}
@@ -100,7 +100,7 @@ def main(evidence_dir=None):
       ('3 · Điểm yếu → hành động → kết quả',[
        'Nguồn T trong audit: DUONG 4 E8 + 2 E5; HUNG 2 E8 + 1 E1 + 1 E3 + 1 E4; HA 2 E1; HAI 0 dòng.',
        'Dương đã đề xuất mở camera kiểm occluded từng hộp: từ 4/69 × 10 = 0,58 lỗi/10 hộp, mục tiêu ≤0,3.',
-       'Hai ca E5 L2 chưa sửa cần xử lý có bằng chứng trong vòng 2.',
+       'Audit r1 L2 ghi hai E5 chưa sửa; chưa có CSV vòng 2 để đối chiếu kết quả xử lý.',
        'Chưa có snapshot vòng 2: chưa tính được kết quả cải thiện.',
        'Mục tiêu của các thành viên còn lại cần tự xác nhận; không xếp hạng người kiểm.']),
       ('4 · Script QC: số đo vòng 1',[
@@ -112,10 +112,12 @@ def main(evidence_dir=None):
        'Hai E5 không có hộp nằm ngoài mẫu recall; cờ không khớp chưa tự coi là nhầm.']),
       ('5 · Quyết định và phần còn thiếu',[
        'Checkpoint round-1 PASS cấu trúc. qc/submit chưa PASS.',
-       'Chưa có 12 snapshot vòng 2. Lead báo đã rà nhãn, không phát hiện lỗi; chưa lập danh sách QC5.',
+       'Repo thiếu 12 snapshot vòng 2; nhóm báo đã kiểm xong, không phát hiện lỗi.',
+       'Hải kiểm mắt và rà E5 ở 8 frame, khoảng 11h ngày 11/12; không phát hiện lỗi/E5.',
+       'r1 K2 tham chiếu: 109 hộp trong 50 m ở 8 frame; chưa đối chiếu đúng bộ v1.',
        'Chưa có căn cứ Release/Rework. Chưa khóa bộ v1 để so Gold.',
        'Chưa nhận số Gold: chưa có bài học định lượng từ Gold.',
-       'Cần thực hành các bước còn thiếu trước khi kết luận hoàn thành toàn bài.'])]
+       'Cần gom đúng hồ sơ theo lượt và hoàn tất exit ticket cá nhân.'])]
     with PdfPages(OUT/'present.pdf') as pdf:
         for index,(title,items) in enumerate(slides,1):
             fig=plt.figure(figsize=(13.333,7.5),facecolor='#f5f8fb')
@@ -130,13 +132,13 @@ def main(evidence_dir=None):
             pdf.savefig(fig);plt.close(fig)
     write(OUT/'present_outline.md','''# Nguồn present.pdf
 
-PDF gồm 5 slide, dựng từ số liệu thật vòng 1 và số đo evaluator. Không có ảnh VF/CVAT/BEV hoặc Gold thô. Các phần vòng 2/QC5/Gold chưa có bằng chứng được nêu rõ là chưa thực hiện, không trình bày như kết quả hoàn tất.
+PDF gồm 5 slide, dựng từ số liệu thật vòng 1 và số đo evaluator. Không có ảnh VF/CVAT/BEV hoặc Gold thô. Nhóm báo đã kiểm xong; phần vòng 2/QC5/Gold chưa đủ file được nêu rõ là chưa xác minh hồ sơ, không suy chưa có file thành chưa thực hiện.
 
 1. Frame/pre-label: 727 hộp r0, 328 hộp r1 K2; L1 cost chính thức.
 2. Dây chuyền thật, 16 snapshot vòng 1 và 21 dòng audit.
 3. Thống kê nguồn T, mục tiêu Dương đã báo; chưa có kết quả vòng 2.
 4. Sáu luật, recall 9/19 và precision tối thiểu 9/104; hạn chế occlusion.
-5. Trạng thái checkpoint và phần còn thiếu; Lead báo đã rà nhãn, chưa lập danh sách QC5. Chưa đưa quyết định nghiệm thu hay số Gold.
+5. Trạng thái checkpoint và phần còn thiếu; Hải báo kiểm mắt/rá E5 ở 8 frame khoảng 11h ngày 11/12, không phát hiện lỗi. r1 tham chiếu có 109 hộp trong 50 m, chưa khớp bộ v1. Chưa đưa quyết định nghiệm thu hay số Gold.
 
 Tái lập: `python prep/finish_round1_reports.py --evidence-dir local/submission_review_ug0vei7o` sau khi có các JSON bằng chứng. Không thay số liệu nhãn hoặc audit.
 ''')

@@ -48,6 +48,6 @@ Ví dụ cờ nhầm được người kiểm xác nhận: chưa cung cấp, kh�
 .venv/Scripts/python.exe scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r1.csv --snapshots ket-qua/snapshots --data-vf data/Data-VF --round 1 --schedule ket-qua/schedule.csv --out local/eval_r1_new.json --flags-out local/eval_r1_new_flags.csv
 ```
 
-Dùng tên mới cho mỗi lần đo. `null` chỉ khi mẫu số bằng 0; chưa đo thì không thay bằng 0. Vòng 2 và QC gate: chưa thực hành, chưa có số đo. Sáu luật chỉ sinh cờ, không thay guideline hay tự sửa nhãn. Các luật PCA/duplicate nghiên cứu trước đây vẫn không được dùng trên VF.
+Dùng tên mới cho mỗi lần đo. `null` chỉ khi mẫu số bằng 0; chưa đo thì không thay bằng 0. Lead báo nhóm đã kiểm xong; chưa có snapshot/audit/gate vòng 2 để đo theo từng lượt. Sáu luật chỉ sinh cờ, không thay guideline hay tự sửa nhãn. Các luật PCA/duplicate nghiên cứu trước đây vẫn không được dùng trên VF.
 
 Hai dòng audit L4 ghi E1 mức nhẹ, dùng Rule ID về đáy và mô tả “hơi lệch”; cần người kiểm làm rõ góc và Rule ID vì E1 theo bảng Day 24 dùng mức chính/nặng. Giữ nguyên dòng gốc, không tự sửa bằng chứng hoặc mức.
