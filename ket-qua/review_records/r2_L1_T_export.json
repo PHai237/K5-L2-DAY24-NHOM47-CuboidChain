@@ -1,0 +1,27 @@
+{
+  "stage": "r2_T",
+  "part": "L1",
+  "author": "HAI",
+  "task": 88,
+  "job": 77,
+  "cuboids": 92,
+  "frame_count": 6,
+  "api_frame_order": [
+    "s01f48",
+    "s02f04",
+    "s03f02",
+    "s04f17",
+    "s05f05",
+    "s05f43"
+  ],
+  "sha256": "8191e17ee67ff9e51d54037a6b6047e02e56958b728eef07743d4485f75e5b68",
+  "export_utc": "2026-12-11T08:32:07.678559+00:00",
+  "official_exporter": "scripts/export_snapshot.py",
+  "gate": "ACCEPTED_WITH_AUTHOR_DECISIONS",
+  "checks_sha256": "c9ab12914007f6720e0a020e62d53af0efbb01c46b5890a64b24ed47b1fd3307",
+  "next_roles": {
+    "K1": "HUNG",
+    "K2": "DUONG"
+  },
+  "qc5": "PENDING_REVIEW_OF_FINAL_R2_K2"
+}
