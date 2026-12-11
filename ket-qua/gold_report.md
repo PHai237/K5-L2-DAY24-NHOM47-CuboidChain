@@ -1,6 +1,6 @@
 # Gold report · NHOM47
 
-PENDING — chỉ điền số Coach công bố sau khi mở Gold. Không nhận, truy tìm hoặc lưu Gold thô vào fork. QC5 và Gold dùng chính bộ v1 K2 đã khóa; hash/commit: PENDING.
+PENDING — chỉ điền số Coach công bố sau khi mở Gold. Không nhận, truy tìm hoặc lưu Gold thô vào fork. QC5 và Gold dùng chính bộ v1 K2 đã khóa; hash theo `review_records/v1_lock_manifest.json`, commit khóa `62c570c7249fab66fa0ab0bbffc967d9231a13d6`. Số Gold vẫn PENDING, không suy từ QC5.
 
 | Lớp | Số Gold (trọng số) | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |

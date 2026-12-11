@@ -1,0 +1,10 @@
+{
+  "source_commit": "62c570c7249fab66fa0ab0bbffc967d9231a13d6",
+  "files_sha256": {
+    "qc5.csv": "7abc6ccfdb3ec6852179be7ebf035d6f7a3b944481b8c9dd2c6e3e631bd26cfa",
+    "qc5-frames.csv": "648100fe8394b612e56ab39c495993641ffca30788ec7e98a124846cc5c6b497",
+    "qc5_scope_manifest.json": "79b858129cce1956d18b6bdc3fe127ab9f444b09fe481abebdbf2f91d6366e10",
+    "qc5_HAI_20261211.md": "7836f8dfe3c3df7916e6685d7d0e4564ac0913806e0e7380e2f31af7a37c8970"
+  },
+  "purpose": "Preserve the previous confirmed 318-box QC5 on r1 K2 sources without transferring its results to changed labels."
+}

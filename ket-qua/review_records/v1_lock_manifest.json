@@ -1,0 +1,140 @@
+{
+  "version": "v1",
+  "source_commit": "62c570c7249fab66fa0ab0bbffc967d9231a13d6",
+  "recorded_utc": "2026-12-11T20:46:51.790145+00:00",
+  "definition": "Four r2 K2 snapshots from all four parts; labels frozen before report generation",
+  "snapshots_sha256": {
+    "r2_L1_K2.csv": "8191e17ee67ff9e51d54037a6b6047e02e56958b728eef07743d4485f75e5b68",
+    "r2_L2_K2.csv": "6b567cf0bc0c7a9701198a142a8724bf374953feba96b6d431b362dceae99faa",
+    "r2_L3_K2.csv": "746cc718134996cfb9965f0fa71ef37f7472a924c7b7779fdb2a9a583bbaa1c0",
+    "r2_L4_K2.csv": "732b6673584bc445b1bfb2793908546fc0503a5ebb49a506d9f50be615d86430"
+  },
+  "inputs_sha256": {
+    "schedule_r2.csv": "1adf254182d4310d29a2010597f33d7e477c7ff9d60c131a010596b4d5955f19",
+    "guideline_v1.md": "83e5c3cc66e5b45c3320c900fb986a6640a75045448655db86786074974b4bc2",
+    "checks.py": "c9ab12914007f6720e0a020e62d53af0efbb01c46b5890a64b24ed47b1fd3307"
+  },
+  "total_cuboids": 330,
+  "total_frames": 24,
+  "population_within_50m": 320,
+  "per_part": {
+    "L1": {
+      "author": "HAI",
+      "v0_cuboids": 92,
+      "v1_cuboids": 92,
+      "within_50m": 92,
+      "excluded": 0,
+      "exact_changed_boxes": 13,
+      "exact_added": 0,
+      "exact_deleted": 0,
+      "official_cost": {
+        "frames": 6,
+        "prelabel": 92,
+        "final": 92,
+        "kept": 83,
+        "edited": 9,
+        "deleted": 0,
+        "added": 0,
+        "chi_phi_sua": 4.5,
+        "chi_phi_ve_tu_dau": 92,
+        "tiet_kiem": 0.951
+      },
+      "classes": {
+        "Car": 77,
+        "Cyclist": 9,
+        "Pedestrian": 1,
+        "Bus": 1,
+        "Truck": 4
+      }
+    },
+    "L2": {
+      "author": "DUONG",
+      "v0_cuboids": 69,
+      "v1_cuboids": 71,
+      "within_50m": 71,
+      "excluded": 0,
+      "exact_changed_boxes": 13,
+      "exact_added": 2,
+      "exact_deleted": 0,
+      "official_cost": {
+        "frames": 6,
+        "prelabel": 69,
+        "final": 71,
+        "kept": 61,
+        "edited": 8,
+        "deleted": 0,
+        "added": 2,
+        "chi_phi_sua": 6.0,
+        "chi_phi_ve_tu_dau": 71,
+        "tiet_kiem": 0.915
+      },
+      "classes": {
+        "Car": 50,
+        "Pedestrian": 3,
+        "Truck": 2,
+        "Bus": 7,
+        "Cyclist": 9
+      }
+    },
+    "L3": {
+      "author": "HUNG",
+      "v0_cuboids": 92,
+      "v1_cuboids": 92,
+      "within_50m": 82,
+      "excluded": 10,
+      "exact_changed_boxes": 0,
+      "exact_added": 0,
+      "exact_deleted": 0,
+      "official_cost": {
+        "frames": 6,
+        "prelabel": 92,
+        "final": 92,
+        "kept": 92,
+        "edited": 0,
+        "deleted": 0,
+        "added": 0,
+        "chi_phi_sua": 0.0,
+        "chi_phi_ve_tu_dau": 92,
+        "tiet_kiem": 1.0
+      },
+      "classes": {
+        "Car": 74,
+        "Cyclist": 11,
+        "Bus": 4,
+        "Pedestrian": 2,
+        "Truck": 1
+      }
+    },
+    "L4": {
+      "author": "HA",
+      "v0_cuboids": 75,
+      "v1_cuboids": 75,
+      "within_50m": 75,
+      "excluded": 0,
+      "exact_changed_boxes": 3,
+      "exact_added": 0,
+      "exact_deleted": 0,
+      "official_cost": {
+        "frames": 6,
+        "prelabel": 75,
+        "final": 75,
+        "kept": 74,
+        "edited": 1,
+        "deleted": 0,
+        "added": 0,
+        "chi_phi_sua": 0.5,
+        "chi_phi_ve_tu_dau": 75,
+        "tiet_kiem": 0.993
+      },
+      "classes": {
+        "Car": 71,
+        "Truck": 1,
+        "Cyclist": 3
+      }
+    }
+  },
+  "human_review_provenance": "Member receipts and completion records; delayed exports have no independently captured intermediate historical states.",
+  "qc5_confirmation": "Lead HAI confirms DUONG reviewed the full current v1, zero errors in 320 eligible boxes and zero E5 in all 24 frames; Lead accepts.",
+  "qc5_completion_time": null,
+  "completion_time_note": "Not supplied; reviewer/Lead do not recall the time. No time inferred from export or confirmation."
+}
