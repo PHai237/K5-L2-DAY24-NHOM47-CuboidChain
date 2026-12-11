@@ -26,6 +26,6 @@ Checker cấu trúc không thay thế việc đọc các báo cáo PENDING hoặ
 3. Thực hiện vòng 2 đúng lịch đổi K1/K2, QC gate, audit và 12 snapshot thực tế. Không sao chép vòng 1 để giả làm vòng 2.
 4. Lead báo nhóm đã rà nhãn và không phát hiện lỗi, nhưng chưa lập danh sách QC5. Cần khóa v1, lập mẫu QC5 và frame sweep có ID/frame/số lượng thực, rồi ra Decision và báo cáo cải thiện. Không suy rà nhãn vòng 1 thành QC5 của v1.
 5. Gold chỉ điền số Coach cung cấp; hoàn thiện `gold_report.md` khi có nguồn. `present.pdf` hiện có đủ 5 slide số liệu thật vòng 1, nêu rõ các bước chưa thực hiện; cập nhật kết quả vòng 2/QC5/Gold khi có bằng chứng.
-6. Chạy lại `round-1`, `qc`, `submit`, review PR #1 trước merge main; từng thành viên nộp URL fork trên LMS theo yêu cầu lớp.
+6. PR #1 đã merge vào main theo Lead duyệt, commit `7c338d21bffd2ce8aa442154c44950b6c87f0e78`. Tiếp tục bổ sung qua PR mới, chạy lại `round-1`, `qc`, `submit`; từng thành viên nộp URL fork trên LMS theo yêu cầu lớp.
 
 Hiện có thể bàn giao **mốc vòng 1**. Chưa xác nhận hoàn thành toàn bộ bài hoặc nộp LMS.
