@@ -1,31 +1,39 @@
 {
-  "status": "HUMAN_REVIEW_RECORDED_ON_CONFIRMED_R1_SOURCES_NOT_FROZEN_R2_V1",
+  "status": "FULL_CENSUS_CONFIRMED_BY_LEAD_ON_UNCHANGED_K2_SOURCES_HISTORY_R2_PENDING",
   "reviewer": "HAI",
-  "reported_time": "khoảng 11h ngày 11/12/2026, giờ Việt Nam",
-  "confirmation": "Lead xác nhận toàn bộ hộp và rà E5 ở CVAT 0–1 mỗi phần; L2–L4 giữ nguyên nhãn r1 K2 đã push. L1 API/export khớp r1 K2.",
+  "confirmation": "Lead xác nhận đã kiểm bằng mắt và rà vật thiếu đủ 24 frame, không phát hiện lỗi, nhãn giữ nguyên K2 đã push; cả nhóm đã chốt QC5.",
+  "reported_time_initial_scope": "khoảng 11h ngày 11/12/2026, giờ Việt Nam",
+  "reported_time_full_scope": null,
+  "reported_time_full_scope_note": "Chưa cung cấp thời điểm hoàn tất phạm vi mở rộng; không lùi giờ kiểm mới về giờ ban đầu.",
   "frame_order": "lexicographical as official task tooling; L1 API verified",
-  "method": "census of all eligible boxes in the first two CVAT frames of each part; not a random draw",
+  "method": "full census of all eligible boxes within horizontal distance <=50m in all 24 allocated frames",
   "random_seed": null,
-  "random_seed_reason": "Không bốc mẫu ngẫu nhiên; không gán seed hồi tố.",
+  "random_seed_reason": "Kiểm toàn bộ lô; không bốc mẫu và không gán seed hồi tố.",
   "source_sha256": {
     "r1_L1_K2.csv": "5f28866f9aedc9dfe2673a7178de64c4020ee29d8684572a7de9f1eb0a0320ee",
     "r1_L2_K2.csv": "bf1b12159937d8710bef10a07bb99f38577ee07287475f5cff47520a29bb68e4",
     "r1_L3_K2.csv": "746cc718134996cfb9965f0fa71ef37f7472a924c7b7779fdb2a9a583bbaa1c0",
     "r1_L4_K2.csv": "0ebfa410d4a77fd0c083d590e61d4b453666e3cdd1eff5ed56da787e61ae477b"
   },
-  "sample_size": 109,
+  "sample_size": 318,
   "per_part": {
-    "L1": 32,
-    "L2": 30,
-    "L3": 29,
-    "L4": 18
+    "L1": 92,
+    "L2": 69,
+    "L3": 82,
+    "L4": 75
   },
   "population_within_50m": 318,
+  "excluded_outside_50m": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 10,
+    "L4": 0
+  },
   "errors_reported": 0,
-  "frames_swept": 8,
+  "frames_swept": 24,
   "frames_with_E5_reported": 0,
-  "truck_bus": 5,
-  "far_30_50m": 33,
+  "truck_bus": 13,
+  "far_30_50m": 101,
   "frames": [
     {
       "lat": "L1",
@@ -38,6 +46,26 @@
       "cvat_index": 1
     },
     {
+      "lat": "L1",
+      "frame": "s03f02",
+      "cvat_index": 2
+    },
+    {
+      "lat": "L1",
+      "frame": "s04f17",
+      "cvat_index": 3
+    },
+    {
+      "lat": "L1",
+      "frame": "s05f05",
+      "cvat_index": 4
+    },
+    {
+      "lat": "L1",
+      "frame": "s05f43",
+      "cvat_index": 5
+    },
+    {
       "lat": "L2",
       "frame": "s01f05",
       "cvat_index": 0
@@ -46,6 +74,26 @@
       "lat": "L2",
       "frame": "s01f46",
       "cvat_index": 1
+    },
+    {
+      "lat": "L2",
+      "frame": "s02f06",
+      "cvat_index": 2
+    },
+    {
+      "lat": "L2",
+      "frame": "s02f26",
+      "cvat_index": 3
+    },
+    {
+      "lat": "L2",
+      "frame": "s03f06",
+      "cvat_index": 4
+    },
+    {
+      "lat": "L2",
+      "frame": "s03f41",
+      "cvat_index": 5
     },
     {
       "lat": "L3",
@@ -58,6 +106,26 @@
       "cvat_index": 1
     },
     {
+      "lat": "L3",
+      "frame": "s03f37",
+      "cvat_index": 2
+    },
+    {
+      "lat": "L3",
+      "frame": "s04f26",
+      "cvat_index": 3
+    },
+    {
+      "lat": "L3",
+      "frame": "s04f29",
+      "cvat_index": 4
+    },
+    {
+      "lat": "L3",
+      "frame": "s05f03",
+      "cvat_index": 5
+    },
+    {
       "lat": "L4",
       "frame": "s01f08",
       "cvat_index": 0
@@ -66,15 +134,49 @@
       "lat": "L4",
       "frame": "s02f55",
       "cvat_index": 1
+    },
+    {
+      "lat": "L4",
+      "frame": "s04f18",
+      "cvat_index": 2
+    },
+    {
+      "lat": "L4",
+      "frame": "s04f55",
+      "cvat_index": 3
+    },
+    {
+      "lat": "L4",
+      "frame": "s05f10",
+      "cvat_index": 4
+    },
+    {
+      "lat": "L4",
+      "frame": "s05f42",
+      "cvat_index": 5
     }
   ],
+  "hard_frame_coverage": "All allocated frames were reviewed; any Coach-designated hard frames within this lot are included. No separate Coach hard-frame list supplied.",
+  "historical_initial_review": {
+    "qc5-frames.csv": {
+      "path": "review_records/history/qc5_initial_109_8/qc5-frames.csv",
+      "sha256": "f091d1301142576aa92225ccb2f91e2a27a7e97aeab53de45339ac9e4937ef7f"
+    },
+    "qc5.csv": {
+      "path": "review_records/history/qc5_initial_109_8/qc5.csv",
+      "sha256": "777136d247d320086dd87cf7fba98563f417733f1120682f0ddbe7965f0f6f0b"
+    },
+    "qc5_scope_manifest.json": {
+      "path": "review_records/history/qc5_initial_109_8/qc5_scope_manifest.json",
+      "sha256": "9a8674c18ce3efca81dffd530be5997a26fb9d6484b41e0629de2afd2bf26baf"
+    }
+  },
   "unverified_requirements": [
-    "frozen round-2 K2 v1",
-    "Coach-designated hard-frame quota",
-    "random stratified sample"
+    "round-2 T/K1/K2 historical snapshots and gate provenance",
+    "formal frozen r2 K2 v1 naming/commit for Coach evaluation"
   ],
   "output_sha256": {
-    "qc5.csv": "777136d247d320086dd87cf7fba98563f417733f1120682f0ddbe7965f0f6f0b",
-    "qc5-frames.csv": "f091d1301142576aa92225ccb2f91e2a27a7e97aeab53de45339ac9e4937ef7f"
+    "qc5.csv": "7abc6ccfdb3ec6852179be7ebf035d6f7a3b944481b8c9dd2c6e3e631bd26cfa",
+    "qc5-frames.csv": "648100fe8394b612e56ab39c495993641ffca30788ec7e98a124846cc5c6b497"
   }
 }

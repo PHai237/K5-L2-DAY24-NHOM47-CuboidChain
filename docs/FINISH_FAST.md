@@ -2,7 +2,7 @@
 
 [Exit ticket cá nhân](exit-ticket.html) · [Gom file và nộp nhanh](NOP_NHANH.md). Phiếu exit ticket lưu nháp riêng theo tên, không chấm hoặc chọn đáp án thay người làm.
 
-Hiện đã đủ vòng 1, checks.py sáu luật, số đo script và present.pdf 5 slide báo cáo hiện trạng. Đã ghi 109 hộp và tám frame Lead xác nhận đã kiểm, không phát hiện lỗi/E5; nguồn là các bản r1 K2 được Lead xác nhận giữ nguyên. Decision ghi Hold về hồ sơ do chưa khóa đúng bộ r2 K2 v1/căn cứ quota. Không cần thêm qc5.pdf nếu dùng decision.md. Giữ phiếu thực tế đã ghi; không lấy mẫu mới để thay lịch sử kiểm.
+Hiện đã đủ vòng 1, checks.py sáu luật, số đo script và present.pdf năm slide. Lead xác nhận đã kiểm toàn bộ lô và nhóm nghiệm thu QC5: **0/318 hộp trong 50 m, 0/24 frame phát hiện E5**, nhãn giữ nguyên K2 đã push. Phiếu/manifest có đủ ID/hash; bản ban đầu 109 hộp/tám frame giữ nguyên trong lịch sử. Không cần thêm qc5.pdf nếu dùng decision.md. Hồ sơ theo từng lượt r2 vẫn cần nguồn máy tác giả; không lấy mẫu mới để thay lượt kiểm đã làm.
 
 ## Vòng 2 trên máy tác giả
 
@@ -41,7 +41,7 @@ K1/K2 vẫn ghi audit tại công cụ audit local, chọn vòng 2 và đúng va
 
 ## QC5 và nộp
 
-Sau đủ bốn bản r2 K2, khóa hash/commit v1. Công cụ stdlib dưới đây chuẩn bị mẫu chưa kiểm, đúng schema, không ghi kết quả thay người kiểm. Lưu danh sách frame khó Coach chỉ định vào `local/qc5-hard-frames.txt` (mỗi dòng một mã). Nếu chưa có danh sách, giữ quota này chưa xác minh; không tự gọi frame nhóm chọn là Coach chỉ định.
+Nhóm hiện đã kiểm toàn bộ 24 frame nên không cần bốc một mẫu khác để thay lịch sử. Công cụ bốc mẫu dưới đây dành cho lượt QC mới nếu cần: sau đủ bốn bản r2 K2, khóa hash/commit v1; công cụ chỉ chuẩn bị mẫu chưa kiểm, không ghi kết quả thay người kiểm. Khi thực sự bốc mẫu, lưu danh sách frame khó Coach chỉ định vào `local/qc5-hard-frames.txt`; không tự gọi frame nhóm chọn là Coach chỉ định.
 
 ```powershell
 $V1Commit = git rev-parse HEAD # Commit đã chứa đúng bốn r2 K2, schedule_r2 và guideline_v1

@@ -1,0 +1,80 @@
+{
+  "status": "HUMAN_REVIEW_RECORDED_ON_CONFIRMED_R1_SOURCES_NOT_FROZEN_R2_V1",
+  "reviewer": "HAI",
+  "reported_time": "khoảng 11h ngày 11/12/2026, giờ Việt Nam",
+  "confirmation": "Lead xác nhận toàn bộ hộp và rà E5 ở CVAT 0–1 mỗi phần; L2–L4 giữ nguyên nhãn r1 K2 đã push. L1 API/export khớp r1 K2.",
+  "frame_order": "lexicographical as official task tooling; L1 API verified",
+  "method": "census of all eligible boxes in the first two CVAT frames of each part; not a random draw",
+  "random_seed": null,
+  "random_seed_reason": "Không bốc mẫu ngẫu nhiên; không gán seed hồi tố.",
+  "source_sha256": {
+    "r1_L1_K2.csv": "5f28866f9aedc9dfe2673a7178de64c4020ee29d8684572a7de9f1eb0a0320ee",
+    "r1_L2_K2.csv": "bf1b12159937d8710bef10a07bb99f38577ee07287475f5cff47520a29bb68e4",
+    "r1_L3_K2.csv": "746cc718134996cfb9965f0fa71ef37f7472a924c7b7779fdb2a9a583bbaa1c0",
+    "r1_L4_K2.csv": "0ebfa410d4a77fd0c083d590e61d4b453666e3cdd1eff5ed56da787e61ae477b"
+  },
+  "sample_size": 109,
+  "per_part": {
+    "L1": 32,
+    "L2": 30,
+    "L3": 29,
+    "L4": 18
+  },
+  "population_within_50m": 318,
+  "errors_reported": 0,
+  "frames_swept": 8,
+  "frames_with_E5_reported": 0,
+  "truck_bus": 5,
+  "far_30_50m": 33,
+  "frames": [
+    {
+      "lat": "L1",
+      "frame": "s01f48",
+      "cvat_index": 0
+    },
+    {
+      "lat": "L1",
+      "frame": "s02f04",
+      "cvat_index": 1
+    },
+    {
+      "lat": "L2",
+      "frame": "s01f05",
+      "cvat_index": 0
+    },
+    {
+      "lat": "L2",
+      "frame": "s01f46",
+      "cvat_index": 1
+    },
+    {
+      "lat": "L3",
+      "frame": "s01f57",
+      "cvat_index": 0
+    },
+    {
+      "lat": "L3",
+      "frame": "s03f24",
+      "cvat_index": 1
+    },
+    {
+      "lat": "L4",
+      "frame": "s01f08",
+      "cvat_index": 0
+    },
+    {
+      "lat": "L4",
+      "frame": "s02f55",
+      "cvat_index": 1
+    }
+  ],
+  "unverified_requirements": [
+    "frozen round-2 K2 v1",
+    "Coach-designated hard-frame quota",
+    "random stratified sample"
+  ],
+  "output_sha256": {
+    "qc5.csv": "777136d247d320086dd87cf7fba98563f417733f1120682f0ddbe7965f0f6f0b",
+    "qc5-frames.csv": "f091d1301142576aa92225ccb2f91e2a27a7e97aeab53de45339ac9e4937ef7f"
+  }
+}

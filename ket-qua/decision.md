@@ -1,8 +1,10 @@
 # Quyết định lô · NHOM47
 
-**Đã ghi kết quả kiểm mắt: 0 lỗi / 109 hộp; 0 frame phát hiện E5 / 8 frame đã quét. Đối chiếu điều kiện nghiệm thu: HOLD về hồ sơ.**
+**Nhóm đã nghiệm thu QC5 trên bộ nhãn giữ nguyên K2 đã push: không phát hiện lỗi trong 318 hộp trong 50 m và đủ 24 frame đã kiểm, theo xác nhận Lead HAI.**
 
-Người kiểm: **HAI**, khoảng **11h ngày 11/12/2026** (giờ Việt Nam). Hải xác nhận xem toàn bộ hộp và rà E5 ở frame CVAT 0–1 của bốn phần việc, không phát hiện lỗi hoặc E5; cả nhóm cùng chốt theo xác nhận Lead. Ban đầu báo 60 hộp; sau khi Lead xác nhận nhãn L2–L4 giữ nguyên các bản r1 K2 đã push và L1 xuất mới khớp r1 K2, đã xác định 115 hộp ở tám frame, **109 trong phạm vi 50 m**. Kết quả đúng theo phạm vi đã xác nhận: nặng 0, chính 0, nhẹ 0; tỷ lệ lỗi chính quan sát **0/109 = 0%**, E5 **0/8 frame**. Không khẳng định cả 24 frame đều đúng hoặc đây là kết quả so Gold.
+Kết quả kiểm của nhóm đã chốt; không ghi thành đang chờ kiểm hoặc chốt lại. Lead xác nhận đã kiểm bằng mắt và rà vật thiếu đủ sáu frame của mỗi phần việc, không phát hiện lỗi, nhãn giữ nguyên K2 đã push. Đây là kiểm toàn bộ lô trong phạm vi 50 m, không còn chỉ là tập hai frame đầu. Căn cứ snapshot/gate từng lượt r2 và mốc khóa bộ v1 để chấm theo đề còn cần gom từ máy tác giả; không tự tái tạo lịch sử hoặc suy đã đủ toàn bộ rubric.
+
+Người kiểm: **HAI**, theo xác nhận Lead. Mốc ban đầu hai frame mỗi người hoàn tất khoảng 11h ngày 11/12/2026; thời điểm hoàn tất phạm vi mở rộng đủ 24 frame chưa được cung cấp, không ghi lùi về 11h. Bốn bản nguồn có 328 hộp; **318 hộp trong 50 m** được ghi QC5, 10 hộp L3 ngoài 50 m không tính mẫu số. Kết quả theo xác nhận người kiểm: nặng 0, chính 0, nhẹ 0; tỷ lệ lỗi chính quan sát **0/318 = 0%**, E5 **0/24 frame**. Đây là kết quả kiểm mắt của nhóm, không phải số Gold hoặc xác nhận độc lập của Coach.
 
 Phiếu: [qc5.csv](qc5.csv), [qc5-frames.csv](qc5-frames.csv). Nguồn/hash/cách chọn: [manifest](review_records/qc5_scope_manifest.json). Chi tiết xác nhận: [ghi nhận của Hải](review_records/qc5_HAI_20261211.md).
 
@@ -12,14 +14,16 @@ Phiếu: [qc5.csv](qc5.csv), [qc5-frames.csv](qc5-frames.csv). Nguồn/hash/các
 | --- | --- |
 | Bộ r2 K2 v1 / SHA256 từng file / commit khóa | PENDING |
 | Guideline v1 / lịch / phạm vi / frame khó Coach chỉ định | Có guideline v1, schedule_r2; phạm vi tâm ≤50 m. Chưa có căn cứ frame khó Coach chỉ định |
-| Seed bốc mẫu QC5 và danh sách quét chốt trước | Xem toàn bộ hộp ở hai frame đầu mỗi task, chọn theo thứ tự, không bốc ngẫu nhiên; không gán seed hồi tố |
-| Cuboid duy nhất đã kiểm / toàn bộ hộp trong phạm vi | **109 / 318** hộp trong 50 m của bốn bản r1 K2 đã xác nhận nguồn; chưa khóa r2 K2 v1 |
-| Mỗi L ≥10; tổng ≥60 | **Đủ số lượng:** L1 32, L2 30, L3 29, L4 18; tổng 109 |
-| Frame khó ≥6; Truck/Bus và 30–50 m nếu có | Có **5 Truck/Bus**, **33 hộp >30–50 m**; quota frame khó chưa xác minh |
+| Cách chọn hộp và frame | Kiểm toàn bộ 24 frame và mọi hộp trong 50 m, không bốc mẫu; seed không áp dụng cho kiểm toàn bộ, không gán seed hồi tố |
+| Cuboid duy nhất đã kiểm / toàn bộ hộp trong phạm vi | **318 / 318 = 100%** hộp trong 50 m của nguồn K2 Lead xác nhận giữ nguyên; stage lịch sử r2 còn chờ file |
+| Mỗi L ≥10; tổng ≥60 | **Đủ số lượng:** L1 92, L2 69, L3 82, L4 75; tổng 318 |
+| Frame khó; Truck/Bus và 30–50 m nếu có | Đã xem mọi frame thuộc lô, gồm mọi frame khó nếu nằm trong 24 frame được giao; chưa có danh sách Coach gắn riêng. Có **13 Truck/Bus**, **101 hộp >30–50 m** |
 | Lỗi nặng / chính / nhẹ; ca chờ phân xử | Theo xác nhận Hải: 0 / 0 / 0; không có ca lỗi được báo còn chờ. Phiếu đã có ID; vấn đề phiên bản/quota là phần hồ sơ riêng |
-| Frame có E5 xác minh / frame đã quét; đủ ≥1 frame mỗi L | **0 / 8** theo Hải; hai frame mỗi phần việc |
+| Frame có E5 xác minh / frame đã quét; đủ ≥1 frame mỗi L | **0 / 24** theo Hải; sáu frame mỗi phần việc, đủ toàn bộ lô |
 | Số E5 nặng ≤30 m / E5 chính >30–50 m | Hải báo không phát hiện E5 |
-| Quyết định đối chiếu quy tắc và lý do | **HOLD về hồ sơ:** chưa khóa/khớp đúng bộ r2 K2 v1, thiếu căn cứ frame khó và bốc mẫu ngẫu nhiên theo đề; không kết luận Rework chỉ vì thiếu file |
-| Người ký / thời điểm / hành động tiếp theo | Người kiểm HAI, khoảng 11h ngày 11/12/2026; cả nhóm chốt kết quả kiểm theo Lead; chưa có chữ ký nghiệm thu cuối được cung cấp. Gom file theo lượt và bổ sung căn cứ còn thiếu |
+| Quyết định nhóm trên bộ nhãn đã kiểm | **CHẤP THUẬN kết quả kiểm QC5**, không phát hiện lỗi trong toàn bộ phạm vi 318 hộp/24 frame theo xác nhận Lead. Không ghi thành đã được Coach chấm hoặc đã đủ snapshot/gate r2 |
+| Người xác nhận chốt / thời điểm / hành động tiếp theo | Lead HAI xác nhận cả nhóm đã chốt. Thời điểm hoàn tất phạm vi mở rộng chưa được cung cấp; không gán giờ/chữ ký. Tiếp tục gom file theo lượt từ máy tác giả và đối chiếu bộ v1 |
+
+Bản 109 hộp/tám frame ban đầu và manifest được giữ nguyên byte tại `review_records/history/qc5_initial_109_8/`. Phiếu hiện tại giữ nguyên các dòng cũ và bổ sung các hộp/frame còn lại; không sửa audit r1 theo yêu cầu Lead.
 
 Áp đúng thứ tự mục 8.5: chưa xác minh phạm vi → Hold; lỗi nặng mẫu hoặc E5 nặng đã xác minh → Rework; phiếu mâu thuẫn/ngoài phạm vi/thiếu trường → Hold; thiếu quota → Hold; lỗi chính >5% cuboid đã kiểm → Rework; quét chưa đủ/còn chờ phân xử → Hold; còn lại Release. E5 báo riêng theo frame, không cộng vào mẫu số cuboid. Mỗi hộp tính một lần theo mức cao nhất. Ngưỡng 5% là quy ước QC5, không khẳng định chắc chắn toàn lô ≤5%.
